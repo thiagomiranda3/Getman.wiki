@@ -1,0 +1,34 @@
+### Getman Wiki
+
+**Start here**
+- [[Home]]
+- [[Getting Started]]
+- [[The Interface]]
+
+**Core**
+- [[Building Requests]]
+- [[Authentication]]
+- [[Responses]]
+- [[Collections]]
+
+**Variables & automation**
+- [[Environments and Variables]]
+- [[Tests and Chaining]]
+
+**More features**
+- [[History]]
+- [[Cookies]]
+- [[Realtime WebSocket and SSE]]
+- [[Code Generation]]
+- [[Command Palette]]
+- [[Keyboard Shortcuts]]
+
+**Configuration**
+- [[Themes and Appearance]]
+- [[Settings]]
+- [[Import Export and Git Workspace]]
+- [[Data Privacy and Storage]]
+
+**Project**
+- [[Building from Source]]
+- [[FAQ and Troubleshooting]]

@@ -1,0 +1,32 @@
+# Keyboard Shortcuts
+
+Getman is built to be driven from the keyboard. On macOS the modifier is **Cmd**;
+on Windows/Linux it's **Ctrl**.
+
+| Action | macOS | Windows / Linux |
+|--------|-------|-----------------|
+| **New tab** | `Cmd + N` | `Ctrl + N` |
+| **Close current tab** | `Cmd + W` | `Ctrl + W` |
+| **Send request** | `Cmd + Enter` | `Ctrl + Enter` |
+| **Save to collection** | `Cmd + S` | `Ctrl + S` |
+| **Beautify JSON body** | `Cmd + B` | `Ctrl + B` |
+| **Command palette** | `Cmd + K` | `Ctrl + K` |
+| **Focus URL bar** | `Cmd + L` | `Ctrl + L` |
+| **Next tab** | `Ctrl + Tab` | `Ctrl + Tab` |
+| **Previous tab** | `Ctrl + Shift + Tab` | `Ctrl + Shift + Tab` |
+| **Jump to tab 1–9** | `Cmd + 1` … `Cmd + 9` | `Ctrl + 1` … `Ctrl + 9` |
+
+## Notes
+
+- **Send** resolves the active [[Environments and Variables|environment]] before dispatching, just like the SEND button.
+- **Save** updates the linked request if there is one, otherwise prompts you to save into a [[Collections|collection]].
+- **Beautify** pretty-prints the request body when it's JSON.
+- **Next/Previous tab** wrap around the ends.
+- **Jump to tab N** activates the Nth tab (no-op if there aren't that many).
+- **Focus URL** jumps the cursor into the active tab's URL field.
+
+## In-editor shortcuts
+
+The request-body and response code editors also support **`Cmd/Ctrl + F`** to open a find panel.
+
+See also: [[Command Palette]] for fuzzy navigation, and [[The Interface]] for mouse/drag tab actions.
