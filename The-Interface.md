@@ -37,6 +37,7 @@ After you let go, the new size is persisted to [[Settings]].
 - Tabs persist across restarts (saved a few seconds after you stop editing, and on close). After a restart no tab is left in a "sending" state.
 - Up to 5 tab views stay "live" in memory at once for instant switching; older ones are rebuilt on demand without losing saved state.
 - A tab can be **linked** to a saved collection request (saving updates that request) or **unlinked** (a scratch tab — e.g. one opened from [[History]] or a saved [[Collections|example]]).
+- **Hover a tab** (desktop) for a moment and a tooltip appears showing the tab's name on top and, beneath it in a lighter color, its full URL — handy when several tabs share a similar title or the title is truncated.
 
 ### Tab actions
 
