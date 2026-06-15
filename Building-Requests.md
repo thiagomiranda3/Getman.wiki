@@ -64,6 +64,7 @@ No request body. Shows "THIS REQUEST HAS NO BODY". No `Content-Type` is forced.
 A full code editor for free-form text — typically JSON.
 
 - **Syntax highlighting** for JSON (line-by-line).
+- **Collapse / expand** JSON objects and arrays — click the ▾/▸ chevron in the gutter (next to the line numbers) to fold a region, like VS Code or Postman. Click again to unfold.
 - **Find panel** with `Cmd/Ctrl + F`.
 - **Beautify** with `Cmd/Ctrl + B` (or the wand button) — pretty-prints JSON off the UI thread.
 - `{{variables}}` are resolved at send time.

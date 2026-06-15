@@ -13,6 +13,9 @@ Below them are four tabs: **BODY · HEADERS · COOKIES · TESTS**. While a reque
 ### Pretty vs Raw
 A **PRETTY / RAW** toggle sits above the viewer. **PRETTY** formats and syntax-highlights JSON; **RAW** shows the body exactly as received. The body is read-only.
 
+### Collapse / expand
+In the highlighted viewer, JSON objects and arrays can be folded — click the ▾/▸ chevron in the gutter (next to the line numbers) to collapse a region down to a single line, like VS Code or Postman. Click again to unfold. (Folding lives in the editor view, so it isn't available in the plain-text large-response viewer.)
+
 ### Actions
 - **Copy** (copy icon) — copies the exact body text to the clipboard ("Response copied").
 - **Save response to file** (save icon) — opens a save dialog (default `response.json`); allowed extensions are **`.json`** and **`.txt`**. Saves the verbatim body.
