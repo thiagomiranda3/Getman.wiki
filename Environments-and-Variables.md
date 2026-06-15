@@ -80,6 +80,17 @@ In the URL bar (and other variable-aware fields), `{{tokens}}` are coloured as y
 
 Colours follow the active theme. This makes it obvious at a glance whether a variable will resolve.
 
+## Hover to see the resolved value
+
+Hover the mouse over a `{{variable}}` token — in the **URL bar** or in a **params / headers value** field — to see, in a small popover, exactly what it will resolve to under the active environment:
+
+- **Resolved** → the value, with a *from &lt;Environment&gt;* source line.
+- **Secret** → the value is **masked** (`•••••• (secret)`) with an eye toggle to reveal it, so secrets aren't exposed on a casual hover.
+- **Dynamic** (`{{$timestamp}}`, `{{$guid}}`, …) → labelled *Generated per request* with a freshly-generated sample.
+- **Unresolved** → *Not defined in &lt;Environment&gt;*, or *No active environment* when none is active.
+
+The popover reads the current active environment, so switching environments updates what you see. (Hovering is a desktop/mouse affordance.)
+
 ## Capturing values automatically
 
 You can extract values from one response into environment variables to chain requests together — see **[[Tests and Chaining]]**.
