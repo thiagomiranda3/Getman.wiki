@@ -1,13 +1,54 @@
 # Import / Export and Git Workspace
 
-Three ways to get data in and out of Getman: Postman import, Postman export, and
-a git-friendly workspace mirror.
+Several ways to get data in and out of Getman: import from an **OpenAPI /
+Swagger** spec, **Postman** import, Postman export, and a git-friendly workspace
+mirror.
+
+## OpenAPI / Swagger import
+
+Turn an existing API specification into a ready-to-use collection in seconds —
+the fastest way to migrate from another client.
+
+**Supported:** OpenAPI **3.0 / 3.1** and **Swagger 2.0**, as **JSON or YAML**.
+(HAR capture import isn't supported yet.)
+
+**Open it:** in the COLLECTIONS tab, open the **IMPORT** (upload) menu and choose
+**FROM OPENAPI / SWAGGER**. The **IMPORT API SPEC** dialog offers three sources:
+
+- **FILE** — pick a `.json`, `.yaml`, or `.yml` file (**PICK FILE**).
+- **PASTE** — paste the raw spec text and press **PARSE**.
+- **URL** — enter a remote spec URL (e.g. `https://api.example.com/openapi.json`) and press **FETCH**.
+
+**Preview & select:** once the spec parses, you get a checkbox tree of folders →
+requests. Untick anything you don't want; ticking/unticking a folder toggles all
+its requests. A summary line shows how many environments will be created. Use
+**LOAD ANOTHER** to start over, **IMPORT** to commit, or **CANCEL** to discard.
+
+**What gets created:**
+
+- **One collection** named after the spec's title. Requests are grouped into
+  **folders by tag**; operations with no tag are grouped by their first path
+  segment.
+- **One environment per declared server**, each with a `{{baseUrl}}` variable;
+  every request URL is templated as `{{baseUrl}}/path`. Switch the active
+  environment to point the whole import at dev / staging / prod. See
+  [[Environments and Variables]].
+- **Path parameters** like `/users/{id}` become `{{id}}` tokens.
+- **Query/header params and JSON bodies** are pre-filled from the spec's
+  `example`/`default` values, or a small stub generated from the schema.
+- **Auth:** the auth **type** (Bearer / Basic / API key) is set from the spec's
+  security, with the secret **value left blank** and a labeled **secret
+  variable** seeded into each environment for you to fill in. OAuth2 / OpenID
+  schemes are recognized but left as **None** for now (a note appears after
+  import). See [[Authentication]].
+- Imported nodes get **fresh IDs**, so they never collide with what you already
+  have.
 
 ## Postman import
 
 Bring in existing **Postman v2.1** collections and environments.
 
-- **Collections:** in the COLLECTIONS tab, use the **IMPORT FROM POSTMAN** (upload) button and pick one or more `.json` files. Each file is parsed and added; failures are reported per file.
+- **Collections:** in the COLLECTIONS tab, open the **IMPORT** (upload) menu and choose **FROM POSTMAN**, then pick one or more `.json` files. Each file is parsed and added; failures are reported per file.
 - **Environments:** import Postman environment exports the same way (single object or an array).
 - Imported nodes get **fresh IDs**, so they never collide with what you already have.
 - Body types are preserved: `raw`, `urlencoded`, `formdata` (multipart, including file rows), and `file` (binary).
