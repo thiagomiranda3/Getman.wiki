@@ -11,6 +11,7 @@ on Windows/Linux it's **Ctrl**.
 | **Save to collection** | `Cmd + S` | `Ctrl + S` |
 | **Beautify JSON body** | `Cmd + B` | `Ctrl + B` |
 | **Command palette** | `Cmd + K` | `Ctrl + K` |
+| **Switch environment** | `Cmd + E` | `Ctrl + E` |
 | **Focus URL bar** | `Cmd + L` | `Ctrl + L` |
 | **Next tab** | `Ctrl + Tab` | `Ctrl + Tab` |
 | **Previous tab** | `Ctrl + Shift + Tab` | `Ctrl + Shift + Tab` |
@@ -21,6 +22,7 @@ on Windows/Linux it's **Ctrl**.
 - **Send** resolves the active [[Environments and Variables|environment]] before dispatching, just like the SEND button.
 - **Save** updates the linked request if there is one, otherwise prompts you to save into a [[Collections|collection]].
 - **Beautify** pretty-prints the request body when it's JSON.
+- **Switch environment** opens the **SWITCH ENVIRONMENT** overlay — an arrow-key navigable list of **No Environment** plus your environments; Enter (or click) switches the active one, Esc cancels. See [[Environments and Variables]].
 - **Next/Previous tab** wrap around the ends.
 - **Jump to tab N** activates the Nth tab (no-op if there aren't that many).
 - **Focus URL** jumps the cursor into the active tab's URL field.

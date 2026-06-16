@@ -20,6 +20,7 @@ In the highlighted viewer, JSON objects and arrays can be folded — click the �
 - **Copy** (copy icon) — copies the exact body text to the clipboard ("Response copied").
 - **Save response to file** (save icon) — opens a save dialog (default `response.json`); allowed extensions are **`.json`** and **`.txt`**. Saves the verbatim body.
 - **Save as example** (bookmark icon) — only shown when the tab is **linked to a saved request** and a response exists. Captures the request + response as a reusable [[Collections|example]] under that collection node. You're prompted for a name (default like `200 · 14:32`).
+- **Compare response** — diffs this response against a saved example or a recent matching history entry. Shown only when a response exists; disabled when there's nothing to compare against. See [[Response Diff]].
 
 ### Large responses
 To stay fast, big bodies are handled specially:

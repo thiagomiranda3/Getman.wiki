@@ -9,6 +9,7 @@
 - [[Building Requests]]
 - [[Authentication]]
 - [[Responses]]
+- [[Response Diff]]
 - [[Collections]]
 
 **Variables & automation**

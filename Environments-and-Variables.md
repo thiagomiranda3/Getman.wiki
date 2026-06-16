@@ -47,6 +47,15 @@ The **environment selector** shows the current environment (icon + name on wide 
 
 Pick one to make it active. With **No Environment**, only [[#Dynamic variables|dynamic variables]] resolve; your named variables stay verbatim. The active environment is remembered across restarts.
 
+### Quick switch (Cmd/Ctrl + E)
+
+For a keyboard-fast switch without opening the menu, press **`Cmd/Ctrl + E`** to open the **SWITCH ENVIRONMENT** overlay:
+
+- An arrow-key navigable list of **No Environment** plus every environment, with the **active one marked**.
+- **↑ / ↓** moves the highlight (it opens on the currently-active row); **Enter** or a **click** switches the active environment; **Esc** closes without changing anything.
+
+This is a third way to change the active environment, alongside the dropdown selector and the [[Command Palette]] (`Cmd/Ctrl + K`).
+
 ## Dynamic variables
 
 These built-ins resolve at send time **without any environment** (a leading `$`). Each occurrence resolves independently.

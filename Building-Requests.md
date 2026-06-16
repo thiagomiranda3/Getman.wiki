@@ -53,6 +53,23 @@ A key/value editor for request headers (a map — last value wins for a repeated
 
 Note: you rarely need to set `Content-Type` by hand — the body type sets an appropriate one for you (see below). A header you set explicitly always wins over an automatic one.
 
+## Bulk edit (params & headers)
+
+On both the PARAMS and HEADERS tabs there's a toggle to edit many entries at once as plain text — handy for pasting a block from somewhere else.
+
+- The toggle is labelled **Bulk edit** (switches to text mode) and **Edit as rows** (switches back).
+- In bulk mode you get a single multiline text field where each line is `key: value`:
+  - The line is split on the **first** colon; the key and value are each **trimmed**.
+  - **Blank lines are ignored.**
+  - A line with **no colon** becomes a key with an empty value.
+- Switching back to rows turns the text into the usual key/value rows (and vice-versa) — bulk and row modes are two views of the same data.
+
+Notes:
+
+- Bulk edit is available on **Params and Headers only**. The environment-variable editor doesn't have it (it has secret toggles instead — see [[Environments and Variables]]).
+- The mode is a **transient view preference**: it resets to rows when the tab reloads.
+- `{{token}}` highlighting isn't shown in bulk mode (it's plain text); it returns in row mode.
+
 ## BODY tab
 
 Pick a body type with the chips: **NONE · RAW · FORM · MULTIPART · BINARY**.
