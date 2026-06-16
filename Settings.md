@@ -16,8 +16,9 @@ here saves immediately. On narrow widths it opens full-screen.
 | Setting | Type | Default | What it does |
 |---------|------|---------|--------------|
 | **DARK MODE** | toggle | off | Light ↔ dark variant of the active theme. |
-| **THEME** | dropdown | BRUTALIST | Pick BRUTALIST / EDITORIAL / ARCANE QUEST. See [[Themes and Appearance]]. |
+| **THEME** | dropdown | BRUTALIST | Pick BRUTALIST / EDITORIAL / ARCANE QUEST / DRACULA / LIQUID GLASS. See [[Themes and Appearance]]. |
 | **COMPACT MODE** | toggle | off | Denser spacing, smaller fonts/icons. |
+| **REDUCE VISUAL EFFECTS** | toggle | off | Disables backdrop blur & animations for performance. Primarily affects LIQUID GLASS (disables backdrop blur and animated wallpaper) and ARCANE QUEST (disables animated starfield background and tap sparkles). Useful on lower-powered machines or the web build. |
 
 ## Network
 
