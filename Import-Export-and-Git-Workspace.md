@@ -52,6 +52,7 @@ Bring in existing **Postman v2.1** collections and environments.
 - **Environments:** import Postman environment exports the same way (single object or an array).
 - Imported nodes get **fresh IDs**, so they never collide with what you already have.
 - Body types are preserved: `raw`, `urlencoded`, `formdata` (multipart, including file rows), and `file` (binary).
+- **Collection & folder variables** are imported from the Postman `variable` arrays (collection-level and per-folder); `secret`-typed values come in masked. See [[Environments and Variables#Collection variables]].
 - Only Postman **v2.1** schema is accepted; malformed files are rejected with a clear error.
 
 ## Postman export
@@ -59,6 +60,7 @@ Bring in existing **Postman v2.1** collections and environments.
 - **A collection or request:** from a node's menu, choose **EXPORT TO POSTMAN**. You get a `*.postman_collection.json` (schema v2.1) you can hand to anyone using Postman.
 - **Environments:** export a single environment or all of them.
 - **Secret variables** are masked on export (empty value, `type: "secret"`). See [[Environments and Variables]].
+- **Collection & folder variables** are exported into the Postman `variable` arrays (collection-level and per-folder); secret values are masked the same way. See [[Environments and Variables#Collection variables]].
 - **Saved examples are not exported** — they're a local convenience that carries captured response data. See [[Collections]].
 
 ## Git-friendly workspace (desktop)
@@ -71,7 +73,7 @@ Mirror a collection to a folder of **readable JSON files** you can commit and re
 - It's **best-effort** — write failures are logged, never crash your session.
 
 ### Layout
-Each request is a `*.req.json` file; each folder is a directory with a `.folder.json` (name, favorite, child order); a `.getman/workspace.json` records the root order. Names are slugified into stable, collision-free filenames.
+Each request is a `*.req.json` file; each folder is a directory with a `.folder.json` (name, favorite, child order, and any **collection variables** — secret values masked); a `.getman/workspace.json` records the root order. Names are slugified into stable, collision-free filenames.
 
 ### What's omitted (on purpose)
 - **Response data** (body/headers/status/duration) — to avoid leaking responses into git and creating churny diffs.

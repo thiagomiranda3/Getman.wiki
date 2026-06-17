@@ -30,6 +30,7 @@ Open a node's menu — **right-click / three-dot menu** on desktop, **long-press
 | **RENAME** | all | Rename (prompt, "SAVE") |
 | **EDIT DESCRIPTION** | all | Free-text notes; multi-line; empty clears it |
 | **ADD SUBFOLDER** | folders | Create a child folder ("ADD") |
+| **VARIABLES** | folders | Collection-scoped `{{variables}}` for this folder and the requests inside it (see [[Environments and Variables#Collection variables]]) |
 | **MOVE TO…** | all (phone) | Pick a destination folder or **ROOT (TOP LEVEL)** |
 | **EXPORT TO POSTMAN** | all | Save as a Postman v2.1 `.json` (see [[Import Export and Git Workspace]]) |
 | **DELETE** | all | Confirmed delete ("Delete folder?" / "Delete request?") |
@@ -41,6 +42,10 @@ Create a top-level folder with the **NEW FOLDER** button in the side-menu header
 ## Descriptions
 
 Both folders and requests can carry free-text notes via **EDIT DESCRIPTION** (multi-line; saving an empty value clears it). Handy for documenting what a request does or noting required variables.
+
+## Variables
+
+Any folder can define **collection-scoped variables** (`{{base_url}}`, `{{api_version}}`, …) via its menu's **VARIABLES** action. Requests inside the folder — and its sub-folders — resolve those `{{tokens}}` at send time, with a **deeper folder overriding a shallower one** and the **active environment overriding** all of them. Variables support **secret** flags and travel with the collection on Postman export/import and the git workspace mirror. Full details, precedence, and secrets are in **[[Environments and Variables#Collection variables]]**.
 
 ## Drag-and-drop (desktop)
 

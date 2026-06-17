@@ -56,6 +56,18 @@ For a keyboard-fast switch without opening the menu, press **`Cmd/Ctrl + E`** to
 
 This is a third way to change the active environment, alongside the dropdown selector and the [[Command Palette]] (`Cmd/Ctrl + K`).
 
+## Collection variables
+
+Beyond environments, **any folder** in your [[Collections]] tree can define its own variables — handy for values that belong to a specific collection or sub-folder (a base URL, an API version) rather than a global environment.
+
+- **Edit them:** open a **folder's** menu (right-click / three-dot on desktop, long-press on phone) → **VARIABLES**. You get the same key/value editor as environments, including per-row **secret** toggles. Press **SAVE** to apply.
+- **Scope & inheritance:** a request inherits the merged variables of **every folder on its path** — a variable set on a parent folder is visible to requests in its sub-folders. When the same name is set at more than one level, the **deepest (nearest) folder wins**.
+- **Precedence vs. environments:** the **active environment wins** over collection variables (matching Postman), so collection variables act as built-in defaults an environment can override. Resolution order, highest priority first: **active environment → nearest folder → … → outermost folder → [[#Dynamic variables|dynamic variables]]**.
+- **Secrets:** collection variables support the same **lock / reveal** affordance as environment variables, and are masked the same way on export.
+- **Sharing:** collection variables travel with the collection — they're included in **Postman v2.1 export/import** and in the **git workspace mirror** (secret *values* are masked in both; key names and non-secret values round-trip). See [[Import Export and Git Workspace]].
+
+Only **folders** hold variables; to give a single request its own value, set it on the folder that contains it.
+
 ## Dynamic variables
 
 These built-ins resolve at send time **without any environment** (a leading `$`). Each occurrence resolves independently.
@@ -84,7 +96,7 @@ Mark a variable secret to hide its value:
 
 In the URL bar (and other variable-aware fields), `{{tokens}}` are coloured as you type:
 
-- **Resolved** (exists in the active environment, or is a dynamic variable) → the "resolved" colour.
+- **Resolved** (defined in the active environment, in a [[#Collection variables|collection variable]] for the open request, or a dynamic variable) → the "resolved" colour.
 - **Unresolved** (unknown name) → the "unresolved/warning" colour.
 
 Colours follow the active theme. This makes it obvious at a glance whether a variable will resolve.
@@ -93,7 +105,7 @@ Colours follow the active theme. This makes it obvious at a glance whether a var
 
 Hover the mouse over a `{{variable}}` token — in the **URL bar** or in a **params / headers value** field — to see, in a small popover, exactly what it will resolve to under the active environment:
 
-- **Resolved** → the value, with a *from &lt;Environment&gt;* source line.
+- **Resolved** → the value, with a source line: *from &lt;Environment&gt;* for an environment value, or *from Collection* for a [[#Collection variables|collection variable]].
 - **Secret** → the value is **masked** (`•••••• (secret)`) with an eye toggle to reveal it, so secrets aren't exposed on a casual hover.
 - **Dynamic** (`{{$timestamp}}`, `{{$guid}}`, …) → labelled *Generated per request* with a freshly-generated sample.
 - **Unresolved** → *Not defined in &lt;Environment&gt;*, or *No active environment* when none is active.
