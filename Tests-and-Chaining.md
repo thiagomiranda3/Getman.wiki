@@ -51,6 +51,8 @@ Each result in the TESTS tab shows a ✓/✗, a readable label, and the actual v
 
 Click **ADD EXTRACTION**. Each rule reads a value from the response and writes it to an environment variable.
 
+> **Shortcut:** in the response **BODY** pane's [[Responses#tree-view|TREE]] view, open any node's **⋮** menu and choose **Extract to {{var}}** — it adds a JSON-path extraction rule for that exact node (with a suggested variable name) without hand-typing the path. Refine the variable name here in the RULES tab.
+
 ### Sources
 
 | Kind | Expression | Reads |

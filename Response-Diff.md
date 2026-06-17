@@ -17,8 +17,12 @@ existing Copy / Save response to file / Save as example actions (see [[Responses
 
 ## Choosing what to compare against
 
-Clicking **Compare response** opens a picker with two sections of targets:
+Clicking **Compare response** opens a picker with up to three sections of targets:
 
+- **PREVIOUS RESPONSES (this tab)** — earlier responses from this tab's
+  [[Responses#response-history-time-travel|time-travel history]] (shown only
+  when the tab has more than one recent response). Lets you diff "now vs. my
+  last call" without re-sending.
 - **SAVED EXAMPLES** — the [[Collections|saved examples]] of this request's
   collection node (each captured response).
 - **RECENT (this request)** — recent [[History|history]] entries whose **HTTP

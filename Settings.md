@@ -10,6 +10,8 @@ here saves immediately. On narrow widths it opens full-screen.
 | **HISTORY LIMIT** | number | 100 | Max [[History]] entries kept; lowering it trims older ones. |
 | **SAVE RESPONSE** | toggle | off | Store response bodies in history (not just request metadata). |
 | **ALWAYS PRETTIFY LARGE RESPONSES** | toggle | off | Auto-format & highlight large [[Responses|response]] bodies instead of plain text (may be slow). |
+| **RESPONSE HISTORY (PER TAB)** | number | 5 | How many recent responses to keep per tab for [[Responses#response-history-time-travel|time-travel]]. Set to **0** to turn it off (max 50). |
+| **SAVE LARGE RESPONSES IN HISTORY** | toggle | on | When off, responses over ~512 KB are kept in history as metadata only (no body), to bound storage. |
 
 ## Appearance
 
