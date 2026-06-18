@@ -24,6 +24,7 @@
 - [[Code Generation]]
 - [[Command Palette]]
 - [[Keyboard Shortcuts]]
+- [[Auto-Update]]
 
 **Configuration**
 - [[Themes and Appearance]]

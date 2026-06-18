@@ -15,6 +15,11 @@ same tabs along the top.
 | **ALWAYS PRETTIFY LARGE RESPONSES** | toggle | off | Auto-format & highlight large [[Responses|response]] bodies instead of plain text (may be slow). |
 | **RESPONSE HISTORY (PER TAB)** | number | 5 | How many recent responses to keep per tab for [[Responses#response-history-time-travel|time-travel]]. Set to **0** to turn it off (max 50). |
 | **SAVE LARGE RESPONSES IN HISTORY** | toggle | on | When off, responses over ~512 KB are kept in history as metadata only (no body), to bound storage. |
+| **CHECK FOR UPDATES ON STARTUP** | toggle | on | Check GitHub for a newer version at launch and prompt if one's found. **Desktop only.** See [[Auto-Update]]. |
+
+The General tab also has an **UPDATES** row showing the current version with a
+**CHECK FOR UPDATES** button for an on-demand check (desktop only) — see
+[[Auto-Update]].
 
 ## Appearance
 
