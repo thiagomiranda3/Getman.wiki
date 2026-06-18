@@ -1,7 +1,10 @@
 # Settings
 
-Open the **SETTINGS** dialog from the side-menu header (gear button). Everything
-here saves immediately. On narrow widths it opens full-screen.
+Open the **SETTINGS** dialog from the side-menu header (gear button). Settings
+are organized into four tabs across the top — **GENERAL**, **APPEARANCE**,
+**NETWORK**, and **WORKSPACE** — and the dialog opens on GENERAL. Everything
+here saves immediately. On narrow widths the dialog opens full-screen with the
+same tabs along the top.
 
 ## General
 
@@ -24,7 +27,9 @@ here saves immediately. On narrow widths it opens full-screen.
 
 ## Network
 
-All timeouts are in **milliseconds**.
+The **NETWORK** tab holds the connection settings below plus the
+**Client certificate (mTLS)** and **Cookies** controls. All timeouts are in
+**milliseconds**.
 
 | Setting | Type | Default | What it does |
 |---------|------|---------|--------------|
@@ -36,7 +41,7 @@ All timeouts are in **milliseconds**.
 | **VERIFY SSL** | toggle | on | Validate TLS certificates. Turn off **only for testing** self-signed/invalid certs. |
 | **PROXY (host:port)** | text | — | Route traffic through an HTTP proxy, e.g. `127.0.0.1:8888`. Empty = no proxy. |
 
-## Client certificate (mTLS)
+### Client certificate (mTLS)
 
 For servers that require a client certificate. **Desktop/mobile only** (the web build shows "Available in the desktop/mobile app." — browsers manage client certs themselves).
 
@@ -47,12 +52,14 @@ For servers that require a client certificate. **Desktop/mobile only** (the web 
 
 Getman reads the files at send time and applies them to the TLS connection. The settings store file **paths** (and the passphrase), not the key material itself.
 
-## Cookies
+### Cookies
 
 - **MANAGE** — open the [[Cookies|cookie manager]] (inspect/delete per cookie).
 - **CLEAR** — empty the whole cookie jar (confirmed).
 
-## Collections
+## Workspace
+
+The **WORKSPACE** tab holds a single control:
 
 - **Workspace settings** — configure a [[Import Export and Git Workspace|git-friendly workspace]] folder (desktop only) that mirrors your collections to readable JSON files.
 
