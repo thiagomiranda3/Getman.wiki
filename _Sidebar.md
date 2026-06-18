@@ -11,6 +11,7 @@
 - [[Responses]]
 - [[Response Diff]]
 - [[Collections]]
+- [[Panels]]
 
 **Variables & automation**
 - [[Environments and Variables]]

@@ -16,6 +16,9 @@ on Windows/Linux it's **Ctrl**.
 | **Next tab** | `Ctrl + Tab` | `Ctrl + Tab` |
 | **Previous tab** | `Ctrl + Shift + Tab` | `Ctrl + Shift + Tab` |
 | **Jump to tab 1–9** | `Cmd + 1` … `Cmd + 9` | `Ctrl + 1` … `Ctrl + 9` |
+| **New panel** | `Cmd + Shift + N` | `Ctrl + Shift + N` |
+| **Next / previous panel** | `Cmd + Shift + ]` / `Cmd + Shift + [` | `Ctrl + Shift + ]` / `Ctrl + Shift + [` |
+| **Jump to panel 1–9** | `Cmd + Shift + 1` … `Cmd + Shift + 9` | `Ctrl + Shift + 1` … `Ctrl + Shift + 9` |
 
 ## Notes
 
@@ -25,6 +28,7 @@ on Windows/Linux it's **Ctrl**.
 - **Switch environment** opens the **SWITCH ENVIRONMENT** overlay — an arrow-key navigable list of **No Environment** plus your environments; Enter (or click) switches the active one, Esc cancels. See [[Environments and Variables]].
 - **Next/Previous tab** wrap around the ends.
 - **Jump to tab N** activates the Nth tab (no-op if there aren't that many).
+- **Panels** group your tabs into virtual-desktop workspaces — the panel shortcuts mirror the tab ones with **Shift** added (next/previous wrap around; jump-to-panel-N is a no-op past the last panel). See [[Panels]].
 - **Focus URL** jumps the cursor into the active tab's URL field.
 
 ## In-editor shortcuts

@@ -5,7 +5,7 @@ panels and how the layout changes.
 
 ## The main areas
 
-- **Tab bar** (top) — one tab per open request. Click `+` for a new tab, drag to reorder, click the `×` (or `Cmd/Ctrl+W`) to close. A dirty marker shows unsaved changes.
+- **Tab bar** (top) — one tab per open request, grouped into [[Panels]] you switch between via the **panel selector** at its left. Click `+` for a new tab, drag to reorder, click the `×` (or `Cmd/Ctrl+W`) to close. A dirty marker shows unsaved changes.
 - **Environment selector** (top-right) — pick the active [[Environments and Variables|environment]] (or "No Environment").
 - **Side menu** (left, on wide screens) — two tabs: **COLLECTIONS** and **HISTORY**. Its header has **NEW FOLDER** and **SETTINGS** buttons and the **GETMAN** title.
 - **Request panel** — the URL bar plus the **PARAMS / HEADERS / BODY / AUTH / RULES** tabs.
@@ -41,7 +41,7 @@ After you let go, the new size is persisted to [[Settings]].
 
 ### Tab actions
 
-Right-click a tab (desktop) for: close, close others, close to the right, and duplicate. Keyboard: see [[Keyboard Shortcuts]].
+Right-click a tab (desktop) for: close, close others, close to the right, duplicate, copy URL, and **move to panel** (see [[Panels]]). Keyboard: see [[Keyboard Shortcuts]].
 
 ## Themes
 
