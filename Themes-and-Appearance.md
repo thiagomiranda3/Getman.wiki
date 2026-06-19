@@ -1,6 +1,6 @@
 # Themes and Appearance
 
-Getman ships five full visual themes, each with light/dark and a density toggle.
+Getman ships six full visual themes, each with light/dark and a density toggle.
 Change them in **[[Settings]]** or via the **[[Command Palette]]** (`Cmd/Ctrl+K`).
 Theme changes apply instantly (no restart).
 
@@ -8,13 +8,14 @@ Theme changes apply instantly (no restart).
 
 | Theme (picker label) | Vibe |
 |----------------------|------|
-| **BRUTALIST** (default) | Thick borders, hard shadows, uppercase display type |
+| **CLASSIC** (default) | Calm, native desktop-tool look — neutral gray surfaces, hairline borders, soft small radii, tight padding, and a single muted-indigo accent. In the spirit of Postman/Bruno. |
+| **BRUTALIST** | Thick borders, hard shadows, uppercase display type |
 | **EDITORIAL** | Quieter, long-form reading aesthetic |
 | **ARCANE QUEST** | Tongue-in-cheek fantasy RPG skin |
 | **DRACULA** | The popular dark palette — clean, flat, purple-and-pink accents |
 | **LIQUID GLASS** | Apple-inspired theme — translucent frosted-glass panels with real backdrop blur, generous rounded corners, hairline highlight edges, and Apple system-blue accent. Ships a light **Clear** variant and a dark **Smoked** variant. |
 
-All five share the same engine and features — only the look changes. The chosen theme is remembered across restarts.
+All six share the same engine and features — only the look changes. The chosen theme is remembered across restarts. (Existing installs keep whatever theme you last selected; only fresh installs default to **CLASSIC**.)
 
 > **Tip:** On lower-powered machines or the web build, enable **REDUCE VISUAL EFFECTS** in Settings to disable the backdrop blur and animated wallpaper that LIQUID GLASS uses by default.
 
