@@ -17,7 +17,24 @@ Theme changes apply instantly (no restart).
 
 All six share the same engine and features — only the look changes. The chosen theme is remembered across restarts. (Existing installs keep whatever theme you last selected; only fresh installs default to **CLASSIC**.)
 
-> **Tip:** On lower-powered machines or the web build, enable **REDUCE VISUAL EFFECTS** in Settings to disable the backdrop blur and animated wallpaper that LIQUID GLASS uses by default.
+## Reactive effects
+
+Themes don't just sit there — they **react to your requests**. When you send a request and a response comes back, the active theme plays an effect scaled to its personality. Sending, success (2xx/3xx), client errors (4xx), server/network errors (5xx), and cancellations each look different.
+
+| Theme | Sending | Success | Error |
+|-------|---------|---------|-------|
+| **LIQUID GLASS** | a liquid ripple from the SEND button; the wallpaper carries a soft highlight that follows your cursor | a clean concentric ripple + accent bloom | the glass cracks, then heals |
+| **ARCANE QUEST** | a spinning rune ring around SEND; shooting stars and constellations drift through the starfield | a golden sparkle shower + shimmer sweep ("spell lands") | a crimson runic crack + a brief screen shake |
+| **BRUTALIST** | the SEND button slams down with a hard offset | a giant status-code ink-stamp (e.g. **200**) thuds onto the screen | a glitch-shake + bold code stamp |
+| **CLASSIC / EDITORIAL / DRACULA** | a gentle press | a slim green status-pulse along the top edge | a slim red pulse + a tiny shake |
+
+The calm themes (Classic/Editorial/Dracula) stay deliberately quiet — no background motion — which is part of what makes the loud themes stand out. Changing themes also plays a brief **sweep transition**.
+
+## Themed sound
+
+Turn on **THEME SOUNDS** in Settings (off by default) to add short, themed audio cues on send and response. It's independent of the visual toggle below, so you can have silent visuals or quiet sound as you prefer. See [[Settings]].
+
+> **Tip:** On lower-powered machines or the web build, enable **REDUCE VISUAL EFFECTS** in Settings. It turns off all the heavy motion — the backdrop blur and animated wallpaper LIQUID GLASS uses, the ARCANE QUEST starfield, and every reaction effect, screen shake, and theme-switch sweep across all themes — leaving a clean, static UI. (Sound is controlled separately by **THEME SOUNDS**.)
 
 ## Dark mode
 

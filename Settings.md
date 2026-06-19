@@ -26,9 +26,10 @@ The General tab also has an **UPDATES** row showing the current version with a
 | Setting | Type | Default | What it does |
 |---------|------|---------|--------------|
 | **DARK MODE** | toggle | off | Light ↔ dark variant of the active theme. |
-| **THEME** | dropdown | BRUTALIST | Pick BRUTALIST / EDITORIAL / ARCANE QUEST / DRACULA / LIQUID GLASS. See [[Themes and Appearance]]. |
+| **THEME** | dropdown | CLASSIC | Pick CLASSIC / BRUTALIST / EDITORIAL / ARCANE QUEST / DRACULA / LIQUID GLASS. See [[Themes and Appearance]]. |
 | **COMPACT MODE** | toggle | off | Denser spacing, smaller fonts/icons. |
-| **REDUCE VISUAL EFFECTS** | toggle | off | Disables backdrop blur & animations for performance. Primarily affects LIQUID GLASS (disables backdrop blur and animated wallpaper) and ARCANE QUEST (disables animated starfield background and tap sparkles). Useful on lower-powered machines or the web build. |
+| **REDUCE VISUAL EFFECTS** | toggle | off | Disables backdrop blur & animations for performance. Turns off LIQUID GLASS's backdrop blur and animated wallpaper, the ARCANE QUEST starfield, and **all per-theme reaction effects** — the success/error animations, send rituals, screen shake, and theme-switch sweep across every theme (see [[Themes and Appearance#reactive-effects]]). Useful on lower-powered machines or the web build. |
+| **THEME SOUNDS** | toggle | off | Play themed sound effects on send & response. Independent of REDUCE VISUAL EFFECTS. See [[Themes and Appearance#themed-sound]]. |
 
 ## Network
 
