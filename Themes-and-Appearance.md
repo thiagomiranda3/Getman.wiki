@@ -19,16 +19,20 @@ All six share the same engine and features — only the look changes. The chosen
 
 ## Reactive effects
 
-Themes don't just sit there — they **react to your requests**. When you send a request and a response comes back, the active theme plays an effect scaled to its personality. Sending, success (2xx/3xx), client errors (4xx), server/network errors (5xx), and cancellations each look different.
+Themes don't just sit there — they **react to your requests**. When you send a request the active theme plays an effect scaled to its personality, and the wait itself is expressive: the longer a request is in flight, the more the SEND ritual builds, and the longer a response took, the heavier its arrival lands. Sending, success (2xx/3xx), client errors (4xx), server/network errors (5xx), and cancellations each look different.
 
-| Theme | Sending | Success | Error |
+| Theme | While sending (builds with the wait) | Success | Error |
 |-------|---------|---------|-------|
-| **LIQUID GLASS** | a liquid ripple from the SEND button; the wallpaper carries a soft highlight that follows your cursor | a clean concentric ripple + accent bloom | the glass cracks, then heals |
-| **ARCANE QUEST** | a spinning rune ring around SEND; shooting stars and constellations drift through the starfield | a golden sparkle shower + shimmer sweep ("spell lands") | a crimson runic crack + a brief screen shake |
-| **BRUTALIST** | the SEND button slams down with a hard offset | a giant status-code ink-stamp (e.g. **200**) thuds onto the screen | a glitch-shake + bold code stamp |
-| **CLASSIC / EDITORIAL / DRACULA** | a gentle press | a slim green status-pulse along the top edge | a slim red pulse + a tiny shake |
+| **LIQUID GLASS** | a liquid level rises in the SEND button as you wait (plus a ripple on press); the wallpaper carries a soft highlight that follows your cursor | a clean concentric ripple + accent bloom — bigger and longer for slower responses | the glass cracks, then heals |
+| **ARCANE QUEST** | a rune ring around SEND spins and fills as you wait; shooting stars and constellations drift through the starfield | a golden sparkle shower + shimmer sweep ("spell lands"), more lavish for slower responses | a crimson runic crack + a brief screen shake |
+| **BRUTALIST** | the SEND button slams on press and a hard marching bar fills along its edge while waiting | a giant status-code ink-stamp (e.g. **200**) thuds onto the screen, heavier for slower responses | a glitch-shake + bold code stamp |
+| **CLASSIC / EDITORIAL / DRACULA** | a gentle press (no build-up — calm by design) | a slim green status-pulse along the top edge, a touch stronger for slower responses | a slim red pulse |
 
-The calm themes (Classic/Editorial/Dracula) stay deliberately quiet — no background motion — which is part of what makes the loud themes stand out. Changing themes also plays a brief **sweep transition**.
+### Status-code personalities
+
+Beyond the broad success/error split, the loud themes give notable HTTP status codes their own cue, each in the theme's own idiom — for example **201 Created** a spawn flourish, **204 No Content** a quiet poof, **304 Not Modified** a déjà-vu echo, **401/403** a barrier/ward, **404** a scatter/dissolve, **408** a slow sag, **429 Too Many Requests** a repeated throttle pulse, **500** the heaviest crash, and **503** a flicker/brown-out. Codes without a special cue fall back to the broad success/error effect. The calm themes echo this quietly in the pulse bar: **304** double-blinks and **429** triple-blinks.
+
+The calm themes (Classic/Editorial/Dracula) stay deliberately quiet — no background motion, no build-up, no shake — which is part of what makes the loud themes stand out. Changing themes also plays a brief **sweep transition**.
 
 ## Themed sound
 
