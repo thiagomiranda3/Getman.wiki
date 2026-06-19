@@ -10,6 +10,8 @@ Once a tab has more than one recent response, a **HISTORY** dropdown joins the c
 
 Below them are four tabs: **BODY · HEADERS · COOKIES · TESTS**. While a request is in flight you'll see a loading skeleton; before any send, an empty "no response yet" state.
 
+> When a response arrives, the active theme plays a **reaction** scaled to the outcome — a success flourish for 2xx/3xx, an error effect for 4xx/5xx — and the same for network failures and cancellations. See [[Themes and Appearance#reactive-effects]] (and **THEME SOUNDS** in [[Settings]] for optional audio cues).
+
 ## BODY tab
 
 ### Pretty / Raw / Tree

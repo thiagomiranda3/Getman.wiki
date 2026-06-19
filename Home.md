@@ -4,7 +4,7 @@
 
 # Getman Wiki
 
-**Getman** is a fast, native, local-first HTTP client for **macOS, Windows, Linux** (and a web build), built with Flutter and wrapped in three deliberately opinionated visual themes. No account, no cloud, no telemetry — everything lives in a local database on your machine.
+**Getman** is a fast, native, local-first HTTP client for **macOS, Windows, Linux** (and a web build), built with Flutter and wrapped in six visual themes that **react to your requests** with motion and (optional) sound. No account, no cloud, no telemetry — everything lives in a local database on your machine.
 
 - **Live demo:** https://thiagomiranda3.github.io/Getman/
 - **Download:** [latest release](https://github.com/thiagomiranda3/Getman/releases/latest)
@@ -30,7 +30,7 @@ This wiki documents **every feature** and how to use it. Use the sidebar (→) o
 | **[[Code Generation]]** | Export requests as cURL, JS fetch, Node axios, Python requests, Go net/http, Java OkHttp |
 | **[[Command Palette]]** | `Cmd/Ctrl+K` fuzzy jump to requests, environments, themes |
 | **[[Keyboard Shortcuts]]** | Fully keyboard-driven workflow |
-| **[[Themes and Appearance]]** | Brutalist / Editorial / Arcane Quest, dark + compact modes |
+| **[[Themes and Appearance]]** | Six themes (Classic, Brutalist, Editorial, Arcane Quest, Dracula, Liquid Glass) that **react to requests** with motion + optional sound; dark + compact modes |
 | **[[Settings]]** | Timeouts, redirects, SSL verify, proxy, mTLS client certs, and more |
 | **[[Import Export and Git Workspace]]** | Postman v2.1 import/export + git-friendly workspace mirror |
 | **[[Data Privacy and Storage]]** | What's stored, where, and the privacy model |
