@@ -1,6 +1,6 @@
 # Themes and Appearance
 
-Getman ships six full visual themes, each with light/dark and a density toggle.
+Getman ships seven full visual themes, each with light/dark and a density toggle.
 Change them in **[[Settings]]** or via the **[[Command Palette]]** (`Cmd/Ctrl+K`).
 Theme changes apply instantly (no restart).
 
@@ -14,8 +14,9 @@ Theme changes apply instantly (no restart).
 | **ARCANE QUEST** | Tongue-in-cheek fantasy RPG skin |
 | **DRACULA** | The popular dark palette — clean, flat, purple-and-pink accents |
 | **LIQUID GLASS** | Apple-inspired theme — translucent frosted-glass panels with real backdrop blur, generous rounded corners, hairline highlight edges, and Apple system-blue accent. Ships a light **Clear** variant and a dark **Smoked** variant. |
+| **AURIS** | Augmentation-era sci-fi **HUD** — warm amber on a near-black void, chamfered/angled panels, glowing targeting brackets, drifting scanlines, and technical monospace readouts. Unlike the other themes, AURIS swaps in a whole different **widget set** (panels, status badges, chamfered switches, and a live terminal-style log) rather than just recolouring — built on the open-source [`auris`](https://pub.dev/packages/auris) UI kit. Light + dark. |
 
-All six share the same engine and features — only the look changes. The chosen theme is remembered across restarts. (Existing installs keep whatever theme you last selected; only fresh installs default to **CLASSIC**.)
+All seven share the same engine and features — only the look changes. The chosen theme is remembered across restarts. (Existing installs keep whatever theme you last selected; only fresh installs default to **CLASSIC**.)
 
 ## Reactive effects
 
@@ -26,6 +27,7 @@ Themes don't just sit there — they **react to your requests**. When you send a
 | **LIQUID GLASS** | a liquid level rises in the SEND button as you wait (plus a ripple on press); the wallpaper carries a soft highlight that follows your cursor | a clean concentric ripple + accent bloom — bigger and longer for slower responses | the glass cracks, then heals |
 | **ARCANE QUEST** | a rune ring around SEND spins and fills as you wait; shooting stars and constellations drift through the starfield | a golden sparkle shower + shimmer sweep ("spell lands"), more lavish for slower responses | a crimson runic crack + a brief screen shake |
 | **BRUTALIST** | the SEND button slams on press and a hard marching bar fills along its edge while waiting | a giant status-code ink-stamp (e.g. **200**) thuds onto the screen, heavier for slower responses | a glitch-shake + bold code stamp |
+| **AURIS** | a targeting reticle charges around SEND and its glow builds as you wait | a teal HUD scanline sweeps the response — bigger and longer for slower responses | a red alarm flash + a brief glitch/shake; timeouts and bad TLS certificates get their own distinct cue |
 | **CLASSIC / EDITORIAL / DRACULA** | a gentle press (no build-up — calm by design) | a slim green status-pulse along the top edge, a touch stronger for slower responses | a slim red pulse |
 
 ### Status-code personalities
@@ -38,7 +40,7 @@ The calm themes (Classic/Editorial/Dracula) stay deliberately quiet — no backg
 
 Turn on **THEME SOUNDS** in Settings (off by default) to add short, themed audio cues on send and response. It's independent of the visual toggle below, so you can have silent visuals or quiet sound as you prefer. See [[Settings]].
 
-> **Tip:** On lower-powered machines or the web build, enable **REDUCE VISUAL EFFECTS** in Settings. It turns off all the heavy motion — the backdrop blur and animated wallpaper LIQUID GLASS uses, the ARCANE QUEST starfield, and every reaction effect, screen shake, and theme-switch sweep across all themes — leaving a clean, static UI. (Sound is controlled separately by **THEME SOUNDS**.)
+> **Tip:** On lower-powered machines or the web build, enable **REDUCE VISUAL EFFECTS** in Settings. It turns off all the heavy motion — the backdrop blur and animated wallpaper LIQUID GLASS uses, the ARCANE QUEST starfield, the AURIS scanline-and-hex ambient, and every reaction effect, screen shake, and theme-switch sweep across all themes — leaving a clean, static UI. (Sound is controlled separately by **THEME SOUNDS**.)
 
 ## Dark mode
 
@@ -60,6 +62,6 @@ The **COMPACT MODE** toggle tightens the UI — smaller fonts, padding, icons, t
 
 ## Why several themes?
 
-They demonstrate that the whole UI reads sizing, colour, shape, and typography from a theme layer — so the app can look dramatically different without changing behavior. If you build from source, adding another theme is a self-contained change (see the project README/CLAUDE notes).
+They demonstrate that the whole UI reads sizing, colour, shape, typography — and, as of **AURIS**, even its component *widgets* — from a theme layer, so the app can look dramatically different without changing behavior. A theme can also build on an external widget kit (AURIS uses `auris`). If you build from source, adding another theme is a self-contained change (see the project README/CLAUDE notes).
 
 Related: [[The Interface]] (how the layout itself adapts to width).
