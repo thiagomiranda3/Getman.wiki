@@ -14,9 +14,23 @@ Theme changes apply instantly (no restart).
 | **ARCANE QUEST** | Tongue-in-cheek fantasy RPG skin |
 | **DRACULA** | The popular dark palette — clean, flat, purple-and-pink accents |
 | **LIQUID GLASS** | Apple-inspired theme — translucent frosted-glass panels with real backdrop blur, generous rounded corners, hairline highlight edges, and Apple system-blue accent. Ships a light **Clear** variant and a dark **Smoked** variant. |
-| **AURIS** | Augmentation-era sci-fi **HUD** — warm amber on a near-black void, chamfered/angled panels, glowing targeting brackets, drifting scanlines, and technical monospace readouts. Unlike the other themes, AURIS swaps in a whole different **widget set** (panels, status badges, chamfered switches, and a live terminal-style log) rather than just recolouring — built on the open-source [`auris`](https://pub.dev/packages/auris) UI kit. Light + dark. |
+| **AURIS** | Augmentation-era sci-fi **HUD** — warm amber on a near-black void, chamfered/angled panels, glowing targeting brackets, drifting scanlines, and technical monospace readouts. AURIS goes furthest: built on the open-source [`auris`](https://pub.dev/packages/auris) UI kit, it swaps in a whole different **widget set** (HUD panels, status badges, chamfered switches, and a live terminal-style log). Light + dark. |
 
 All seven share the same engine and features — only the look changes. The chosen theme is remembered across restarts. (Existing installs keep whatever theme you last selected; only fresh installs default to **CLASSIC**.)
+
+## Original components per theme
+
+Themes don't just recolour the same widgets — **every theme except Classic renders its own bespoke component set** (panels, method/status badges, switches, the realtime log, the response metadata chips, the loading state…), so each can feel like a different product rather than a re-skin:
+
+- **BRUTALIST** — hard "ink-stamp" method/status badges and slab panels with a stuck-on header label, a chunky switch that snaps across its track, printed key/value rows, and a fanfold line-printer realtime log.
+- **ARCANE QUEST** — runic-framed parchment panels, a faceted **gem** status badge, a grimoire-style log, an enchanted-lever toggle, "runestone" metric chips, and a summoning-ring loading spinner.
+- **LIQUID GLASS** — frosted glass tiles, translucent lozenge badges, a switch with a glossy liquid thumb, and a blurred terminal-style log (building on the theme's real backdrop blur).
+- **EDITORIAL** — a print-magazine treatment: hairline "article" panels with serif headings, quiet small-caps tags, footnote-style metrics, reference-list rows, and a restrained dispatch-style log (all static, by design).
+- **DRACULA** — a neon **dev-console**: panels with a `// comment` header and a soft purple glow, neon capsule badges, a REPL-style log (`→ ← ✓ ✗`), and a blinking-cursor "awaiting response" line.
+- **AURIS** — the sci-fi HUD widget set built on the external `auris` kit (see the table above).
+- **CLASSIC** keeps the standard widgets by design — the calm, native default that makes the others stand out.
+
+It's the same app underneath; only the rendering changes. **REDUCE VISUAL EFFECTS** still applies — any motion in these widgets (e.g. the summoning ring, the glass ripple, the Dracula cursor) goes static.
 
 ## Reactive effects
 
@@ -62,6 +76,6 @@ The **COMPACT MODE** toggle tightens the UI — smaller fonts, padding, icons, t
 
 ## Why several themes?
 
-They demonstrate that the whole UI reads sizing, colour, shape, typography — and, as of **AURIS**, even its component *widgets* — from a theme layer, so the app can look dramatically different without changing behavior. A theme can also build on an external widget kit (AURIS uses `auris`). If you build from source, adding another theme is a self-contained change (see the project README/CLAUDE notes).
+They demonstrate that the whole UI reads sizing, colour, shape, typography — and now even its component *widgets* (every theme but Classic ships its own set) — from a theme layer, so the app can look dramatically different without changing behavior. A theme can also build on an external widget kit (AURIS uses `auris`). If you build from source, adding another theme is a self-contained change (see the project README/CLAUDE notes).
 
 Related: [[The Interface]] (how the layout itself adapts to width).
