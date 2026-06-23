@@ -30,43 +30,19 @@ Themes don't just recolour the same widgets — **every theme except Classic ren
 - **AURIS** — the sci-fi HUD widget set built on the external `auris` kit (see the table above).
 - **CLASSIC** keeps the standard widgets by design — the calm, native default that makes the others stand out.
 
-It's the same app underneath; only the rendering changes. **REDUCE VISUAL EFFECTS** still applies — any motion in these widgets (e.g. the summoning ring, the glass ripple, the Dracula cursor) goes static.
-
-## Reactive effects
-
-Themes don't just sit there — they **react to your requests**. When you send a request the active theme plays an effect scaled to its personality, and the wait itself is expressive: the longer a request is in flight, the more the SEND ritual builds, and the longer a response took, the heavier its arrival lands. Sending, success (2xx/3xx), client errors (4xx), server/network errors (5xx), and cancellations each look different.
-
-| Theme | While sending (builds with the wait) | Success | Error |
-|-------|---------|---------|-------|
-| **LIQUID GLASS** | a liquid level rises in the SEND button as you wait (plus a ripple on press); the wallpaper carries a soft highlight that follows your cursor | a clean concentric ripple + accent bloom — bigger and longer for slower responses | the glass cracks, then heals |
-| **ARCANE QUEST** | a rune ring around SEND spins and fills as you wait; shooting stars and constellations drift through the starfield | a golden sparkle shower + shimmer sweep ("spell lands"), more lavish for slower responses | a crimson runic crack + a brief screen shake |
-| **BRUTALIST** | the SEND button slams on press and a hard marching bar fills along its edge while waiting | a giant status-code ink-stamp (e.g. **200**) thuds onto the screen, heavier for slower responses | a glitch-shake + bold code stamp |
-| **AURIS** | a targeting reticle charges around SEND and its glow builds as you wait | a teal HUD scanline sweeps the response — bigger and longer for slower responses | a red alarm flash + a brief glitch/shake; timeouts and bad TLS certificates get their own distinct cue |
-| **CLASSIC / EDITORIAL / DRACULA** | a gentle press (no build-up — calm by design) | a slim green status-pulse along the top edge, a touch stronger for slower responses | a slim red pulse |
-
-On the loud themes the **whole request/response panel reacts while a request is in flight**, not just the SEND button: ARCANE QUEST runs a runic circuit-trace around the panel border, LIQUID GLASS lets the frosted edge gently breathe, BRUTALIST marches an ink bar along the edge, and AURIS sweeps a HUD scanline around the frame. It's continuous motion (never a strobe), and it stops the moment the response lands. The calm themes show no panel frame.
-
-### Status-code personalities
-
-Beyond the broad success/error split, the loud themes give notable HTTP status codes their own cue, each in the theme's own idiom — for example **201 Created** a spawn flourish, **204 No Content** a quiet poof, **304 Not Modified** a déjà-vu echo, **401/403** a barrier/ward, **404** a scatter/dissolve, **408** a slow sag, **429 Too Many Requests** a repeated throttle pulse, **500** the heaviest crash, and **503** a flicker/brown-out. Codes without a special cue fall back to the broad success/error effect. The calm themes echo this quietly in the pulse bar: **304** double-blinks and **429** triple-blinks.
-
-The calm themes (Classic/Editorial/Dracula) stay deliberately quiet — no background motion, no build-up, no shake — which is part of what makes the loud themes stand out. Changing themes also plays a brief **sweep transition**.
+It's the same app underneath; only the rendering changes.
 
 ## Motion across the app
 
-Beyond the response reactions, the loud themes bring the rest of the workspace to life. (All of this is loud-theme-only — the calm themes stay still — and all of it goes away under **REDUCE VISUAL EFFECTS**.)
+The loud themes (Brutalist, Arcane Quest, Liquid Glass, AURIS) bring the workspace to life with ambient backgrounds, while the calm themes (Classic, Editorial, Dracula) stay deliberately still — the contrast is intentional.
 
-- **Tab & panel transitions** — switching the active tab or [[Panels|panel]] plays a themed swap of the content area (ARCANE QUEST scroll-unfurl, LIQUID GLASS frost-dissolve, BRUTALIST slam-in, AURIS HUD wipe), and new tabs animate into the tab strip as they open.
-- **Collections drag-and-drop juice** — dragging a [[Collections|collection]] node shows a themed "carried" chip under the cursor, the folder you're about to drop into lights up and snaps as it accepts, and expanding/collapsing a folder gives a small themed flourish.
-- **Living, interactive backgrounds** — the animated wallpapers respond to you. Your **cursor exerts a gentle force** on the field (ARCANE QUEST motes scatter away, the LIQUID GLASS sheen and blobs lean toward it, BRUTALIST dots shift, AURIS nodes track), and **clicking the background sends a ripple** (a glass ripple, an arcane shockwave, a brutalist ink-splat, an AURIS target-ping). The field also follows your **session rhythm**: it calms and dims when you've been idle, and intensifies during a burst of sends. (Pointer effects are desktop/web only.)
+- **Collections drag-and-drop juice** — dragging a [[Collections|collection]] node shows a themed "carried" chip under the cursor, the folder you're about to drop into lights up and snaps as it accepts, and expanding/collapsing a folder gives a small themed flourish. All themes get this.
+- **Living, interactive backgrounds** — the animated wallpapers on loud themes respond to you. Your **cursor exerts a gentle force** on the field (ARCANE QUEST motes scatter away, the LIQUID GLASS sheen and blobs lean toward it, BRUTALIST dots shift, AURIS nodes track). The field also follows your **session rhythm**: it calms and dims when you've been idle, and intensifies during a burst of sends. (Pointer effects are desktop/web only.)
+- **Theme-switch transition** — changing themes plays a brief sweep transition.
 
-As part of this, two themes that previously had a still background gained a living one: **BRUTALIST** now drifts a faint risograph/halftone dot-grid, and **AURIS** runs a scanning HUD grid with a slow radar sweep.
+The SEND button shows a circular progress indicator while a request is in flight. All themes use the same subtle press effect on interactive elements.
 
-## Themed sound
-
-Turn on **THEME SOUNDS** in Settings (off by default) to add short, themed audio cues on send and response. It's independent of the visual toggle below, so you can have silent visuals or quiet sound as you prefer. See [[Settings]].
-
-> **Tip:** On lower-powered machines or the web build, enable **REDUCE VISUAL EFFECTS** in Settings. It turns off all the heavy motion — the backdrop blur and animated wallpaper LIQUID GLASS uses, the ARCANE QUEST starfield, the AURIS HUD-grid ambient, the BRUTALIST halftone ambient, the cursor-force/click-ripple interactivity and session-rhythm dimming, the in-flight panel frame, the tab/panel and drag-drop transitions, and every reaction effect, screen shake, and theme-switch sweep across all themes — leaving a clean, static UI. (Sound is controlled separately by **THEME SOUNDS**.)
+> **Note:** Calm themes (Classic/Editorial/Dracula) have static backgrounds — no animated wallpaper, no drag-drop flourishes, no session rhythm — by design. The contrast is what makes the loud themes stand out.
 
 ## Dark mode
 
