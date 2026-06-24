@@ -17,6 +17,11 @@ Edit a request, then press **`Cmd/Ctrl + S`** (or the save action):
 - **Tap a request** to open it in a tab. **Tap a folder** to expand/collapse.
 - Expansion state is remembered across edits (it's keyed by node identity, so renaming a sibling won't collapse your tree).
 
+When you focus a tab that was opened from a saved request, Getman highlights
+that request in the collections tree — auto-expanding its folders and scrolling
+it into view — so you can always see which saved request your active tab came
+from. Tabs opened from a saved *example* are unlinked and are not highlighted.
+
 ### Sort order
 Within each level: **favorites first, then folders, then requests**, each group alphabetical (case-insensitive).
 
