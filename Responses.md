@@ -40,6 +40,25 @@ To stay fast, big bodies are handled specially:
 - **Always prettify large responses** — a [[Settings|setting]] that auto-highlights large bodies instead of using the plain viewer.
 - **> ~1 MB:** to avoid bloating local storage, the *persisted* copy is replaced by a placeholder (`[response body over 1 MB was not persisted — re-send the request]`). The full body is still available in the current session for Copy/Save; after a restart, re-send to fetch it again.
 
+### Rich previews (images, media, PDF, CSV, HTML)
+
+When a response isn't text/JSON, Getman renders it instead of dumping raw bytes. The type is detected from the `Content-Type` header (falling back to the URL's file extension), and the BODY tab swaps the PRETTY/RAW/TREE toggle for a **PREVIEW / RAW** switch over a dedicated viewer:
+
+- **Images** (PNG, JPEG, GIF, WebP, BMP) — shown inline; drag to pan, pinch/scroll to zoom.
+- **Video & audio** (MP4, WebM, MKV, MOV, MP3, WAV, OGG, FLAC, AAC, and virtually any other format) — an embedded player. Video shows the picture; audio shows a play/pause control and a seek bar.
+- **PDF** — rendered inline, scrollable and zoomable.
+- **CSV** — parsed into a scrollable table (the first row is treated as the header; very large files show the first 500 rows).
+- **HTML** — the source is shown inline, with an **OPEN IN BROWSER** button (desktop) that opens the page in your real browser for a faithful preview.
+- **Anything else** (e.g. ZIP and other binary types) — a card showing the content type and size with a **SAVE TO FILE** button.
+
+**RAW** for any media response shows that same type + size card with **SAVE TO FILE** — never garbled text.
+
+A few things to know:
+
+- **In-session only.** Media is held in memory for the current session and is **not** saved to disk. After an app restart — or when you flip back to an older response via the [time-travel history](#response-history-time-travel) — a media response shows a *"media not stored this session — re-send to view"* placeholder. Re-send to view it again.
+- **Very large media** (over ~50 MB) isn't buffered into memory; you'll get the type + size card instead of an inline preview.
+- If in-app playback isn't available on your platform, the player falls back to the **SAVE TO FILE** card so you can still grab the file.
+
 ## HEADERS tab
 
 Lists every response header as name → value. Shows "NO RESPONSE HEADERS" when empty.
