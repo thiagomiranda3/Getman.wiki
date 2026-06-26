@@ -21,6 +21,7 @@
 - [[History]]
 - [[Cookies]]
 - [[Realtime WebSocket and SSE]]
+- [[MCP Requests]]
 - [[Code Generation]]
 - [[Command Palette]]
 - [[Keyboard Shortcuts]]
