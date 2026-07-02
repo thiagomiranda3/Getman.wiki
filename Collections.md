@@ -55,6 +55,7 @@ Any folder can define **collection-scoped variables** (`{{base_url}}`, `{{api_ve
 ## Drag-and-drop (desktop)
 
 - Drag a request or folder onto a **folder** to move it inside.
+- Drop it onto **another request** to place it in that request's folder (beside it) — dropping onto an item inside an open folder keeps it in that folder rather than sending it to the root.
 - Drag onto empty space / the list background to move it to the **root**.
 - You can't drop a folder into its own descendant. After a move, the level re-sorts.
 - On phone, use **MOVE TO…** instead.
