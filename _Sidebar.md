@@ -31,6 +31,7 @@
 - [[Themes and Appearance]]
 - [[Settings]]
 - [[Import Export and Git Workspace]]
+- [[Version Control]]
 - [[Data Privacy and Storage]]
 
 **Project**

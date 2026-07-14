@@ -82,10 +82,13 @@ Each request is a `*.req.json` file; each folder is a directory with a `.folder.
 So the committed files describe **requests and structure**, not captured responses — clean diffs your team can review.
 
 ### Using it
-1. Configure the workspace folder under **[[Settings]] → COLLECTIONS → Workspace settings** (desktop).
+1. Configure the workspace folder under **[[Settings]] → WORKSPACE → CHOOSE FOLDER** (desktop).
 2. Commit the folder (including `.getman/`) to git.
 3. Teammates pull, open the same folder, and Getman loads the collections.
 4. You can hand-edit the JSON files and reload the workspace to pick up changes.
+
+You can also **commit, branch, pull, push, and stash** without leaving the app —
+see [[Version Control]].
 
 ## Which should I use?
 
