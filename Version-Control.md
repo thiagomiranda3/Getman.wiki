@@ -50,8 +50,12 @@ chip for the branch & sync menu:
   **REVIEW CHANGES…**, **STASH CHANGES**, or **CANCEL**.
 - **NEW BRANCH…** — create and switch to a new branch (e.g. `feat/my-change`).
 - **PULL (REBASE)** — fetch and rebase your branch onto its upstream, then reload
-  the collections. Disabled as **PULL — NO REMOTE** when the branch has no
-  remote.
+  the collections. If the rebase hits conflicts, Getman opens the **conflict
+  resolver** instead of failing (see **Resolving conflicts** below). Disabled as
+  **PULL — NO REMOTE** when the branch has no remote.
+- **FETCH** — update the ahead/behind counts from the remote without changing
+  your collections (see **Fetch** below). Disabled as **FETCH — NO REMOTE** when
+  the branch has no remote.
 - **PUSH** — push your commits. The first push of a new branch sets its upstream
   automatically. Disabled as **PUSH — NO REMOTE** when there's no remote.
 - **STASHES (n)** — open the stash manager.
@@ -113,12 +117,48 @@ helper. **Nothing is stored in the app**, and Getman never edits your git config
 If a push or pull would normally prompt for authentication on the command line,
 set that up once with your own git tooling and Getman rides on it.
 
-## Conflicts
+## Fetch
 
-A pull that would conflict is **aborted and left for your own git tool** — Getman
-runs `git rebase --abort` so you're never left with a half-rebased tree.
-In-app conflict resolution is not shipped yet; resolve conflicts with your git
-client, then **RELOAD FROM DISK**.
+Git only learns about new commits on the remote when you **fetch**, so the branch
+chip's `↓` (behind) count can go stale. Getman keeps it fresh two ways:
+
+- **Automatically** — while a git workspace is connected, Getman fetches in the
+  background every few minutes. This only updates the ahead/behind counts; it
+  **never changes your collections** (that only happens on an explicit **PULL**).
+  A fetch that fails because you're offline is ignored silently.
+- **Manually** — the **FETCH** item in the branch menu. A manual fetch that fails
+  (e.g. an auth problem) is shown in a **GIT ERROR** dialog.
+
+## Resolving conflicts
+
+When a **PULL (REBASE)** hits merge conflicts, Getman no longer bounces you to
+the command line — it pauses the rebase and opens the **conflict resolver**.
+
+Because collections are stored as one clean file per request and per folder, most
+"conflicts" are edits to *different fields* of the same request and are merged
+**automatically** — you're only asked about fields both sides changed to
+different values. For each remaining conflict the resolver shows the field and
+two choices:
+
+- **TAKE INCOMING** — the version from the branch you're pulling.
+- **KEEP YOURS** — the version from your own commit.
+
+For simple text fields (URL, method, a single header, the body, …) you can also
+**edit** the value directly. Authentication, form-data fields, and secret keys
+are resolved as a whole (Take Incoming / Keep Yours) without showing their
+values. Files where one side deleted a request and the other edited it offer
+**Keep your edited request** vs **Accept the deletion**.
+
+Once every conflict has a choice, **RESOLVE & CONTINUE** applies them and
+continues the rebase — if a later commit also conflicts, the resolver simply
+shows the next batch (the header reads "commit 2 of 3", and so on). **CANCEL**
+aborts the whole rebase and puts your workspace back exactly as it was before the
+pull. When the rebase finishes, your collections reload from disk automatically.
+
+Nothing is committed until the rebase completes, so cancelling is always safe.
+In-app resolution covers pull/rebase conflicts on requests and folders; for
+anything unusual you can still cancel and use your own git client, then
+**RELOAD FROM DISK**.
 
 ## Requirements at a glance
 
