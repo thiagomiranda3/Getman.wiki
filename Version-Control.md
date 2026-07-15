@@ -55,6 +55,7 @@ chip for the branch & sync menu:
 - **PUSH** — push your commits. The first push of a new branch sets its upstream
   automatically. Disabled as **PUSH — NO REMOTE** when there's no remote.
 - **STASHES (n)** — open the stash manager.
+- **PULL REQUESTS…** — open the pull-request panel (see below).
 
 Any git failure is surfaced in a **GIT ERROR** dialog rather than being swallowed.
 
@@ -67,6 +68,43 @@ The **STASHES** dialog lists your stashes, newest first. Each row has:
   with **DROP STASH** ("This discards the stashed changes for good.").
 
 When there are no stashes it shows **No stashes.**
+
+## Pull requests
+
+Open the **PULL REQUESTS…** item in the branch chip's menu to create GitHub pull
+requests and see the repo's open ones — without Getman ever storing a credential.
+This rides on the **GitHub CLI (`gh`)** and your existing `gh` login, exactly the
+way branch push/pull ride on your git credentials.
+
+The panel shows one of three things:
+
+- **GitHub CLI (gh) not found** — with an **INSTALL GH** button that opens
+  <https://cli.github.com>. Install `gh`, then reopen the panel.
+- **Sign in with the GitHub CLI** — run `gh auth login` in a terminal, then press
+  **REFRESH**.
+- **The open-PR list** — once `gh` is installed and signed in. Each row shows the
+  PR title, its `#number`, a **DRAFT** tag when applicable, and a checks glyph
+  (✓ passing, ✕ failing, ⏳ pending, — none). Tap a row to open it in your
+  browser. **REFRESH** re-reads the list.
+
+### Creating a pull request
+
+Press **CREATE PULL REQUEST…** and fill in:
+
+- **BASE BRANCH** — the branch to merge into (prefilled with `main`/`master` when
+  present).
+- **PR TITLE** — required.
+- **PR body (optional)**.
+- **Create as draft** — opens the PR as a draft.
+
+Getman **pushes your branch first** (setting its upstream on the first push), then
+opens the PR — so a never-pushed branch still works in one step. On success you
+get a **PR #n opened.** confirmation and the list refreshes with the new PR on
+top; the branch chip's ahead/behind counts update too. Any `gh` failure is shown
+in a **GIT ERROR** dialog.
+
+Only **open** pull requests are listed; reviewing, approving, or merging in-app is
+not part of this release.
 
 ## Credentials
 
@@ -86,6 +124,7 @@ client, then **RELOAD FROM DISK**.
 
 - **Desktop only** (hidden on web).
 - `git` must be on your `PATH`.
+- The **GitHub CLI (`gh`)**, installed and signed in, for pull requests.
 - A workspace folder connected under **Settings → WORKSPACE**.
 
 See also [[Import Export and Git Workspace]] for the on-disk file layout and
