@@ -1,10 +1,13 @@
 # Settings
 
 Open the **SETTINGS** dialog from the side-menu header (gear button). Settings
-are organized into four tabs across the top — **GENERAL**, **APPEARANCE**,
-**NETWORK**, and **WORKSPACE** — and the dialog opens on GENERAL. Everything
-here saves immediately. On narrow widths the dialog opens full-screen with the
-same tabs along the top.
+are organized into five tabs across the top — **GENERAL**, **APPEARANCE**,
+**NETWORK**, **WORKSPACE**, and **SHORTCUTS** — and the dialog opens on
+GENERAL. Everything here saves immediately; number fields (limits, timeouts)
+apply when you finish editing — press Enter or leave the field — so a
+half-typed value never takes effect, and the field snaps to the actual stored
+value if what you typed was out of range. On narrow widths the dialog opens
+full-screen with the same tabs along the top.
 
 ## General
 

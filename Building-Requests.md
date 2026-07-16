@@ -28,7 +28,7 @@ Paste any command starting with `curl ` directly into the URL field. Getman runs
 - **Method** from `-X` / `--request` (defaults to GET).
 - **URL** from the positional argument or `--url`.
 - **Headers** from each `-H` / `--header` (`Key: value`).
-- **Body** from `-d` / `--data*` (multiple `-d` flags are joined with `&`).
+- **Body** from `-d` / `--data*` (multiple `-d` flags are joined with `&`). `-d @file` / `--data-binary @file` become a binary file body; `--data-raw` always keeps its text literally (curl semantics). Browser **"Copy as cURL"** commands paste correctly, including the `$'…'` quoting Chrome/Firefox emit when the body contains an apostrophe.
 - `-G` / `--get` converts data into query params and forces GET.
 - `-u` / `--user` becomes a `Authorization: Basic …` header.
 - `-b` / `--cookie` becomes a `Cookie` header.

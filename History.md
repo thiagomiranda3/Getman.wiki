@@ -7,7 +7,7 @@ Getman records every request you send, automatically. History lives in the
 
 - **Automatic:** every send (success or failure) is recorded — there's no "save to history" button.
 - **Newest first:** the most recent request is at the top.
-- **De-duplicated:** entries are deduped by **method + URL + body**. Sending the same request again moves it to the top rather than creating a duplicate. (Header-only differences don't dedupe.)
+- **De-duplicated:** entries are deduped by request signature — **method + URL + body**, including the body's shape (body type, GraphQL variables, binary file path, form fields). Sending the same request again moves it to the top rather than creating a duplicate; the same GraphQL query with *different variables* (or a different uploaded file) is a distinct entry. (Header-only differences don't dedupe.)
 - **Templated:** history stores the **un-resolved** request (`{{variables}}` intact), so you can re-send a past request under a different [[Environments and Variables|environment]].
 - **Bounded:** the list is capped by the **history limit** [[Settings|setting]] (default 100). Lowering the limit trims older entries.
 

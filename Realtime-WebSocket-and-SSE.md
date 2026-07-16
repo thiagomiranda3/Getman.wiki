@@ -27,6 +27,9 @@ All frame text is monospace and selectable. High-frequency streams are coalesced
 1. Choose the SSE request kind and enter an `http(s)://` URL (an `Accept: text/event-stream` header is added for you).
 2. Click **CONNECT**. Incoming events appear as **IN** frames in the log as they stream.
 3. SSE is **receive-only** — there's no composer (the SSE spec is one-directional). Click **DISCONNECT** to stop.
+4. If the server answers with an error status (401/404/500 …), the log shows an **ERROR** frame with the HTTP status instead of silently connecting and disconnecting.
+
+SSE connections use the same **NETWORK settings** as regular requests (proxy, "verify SSL", client certificates) and send matching cookies from the [[Cookies|cookie jar]]. Binary WebSocket frames (protobuf etc.) appear in the log as a compact `[binary frame · N bytes]` placeholder rather than a raw byte dump.
 
 Getman parses the SSE wire format incrementally, surfacing each event's `data` payload (and flushing any partial event when the stream ends).
 

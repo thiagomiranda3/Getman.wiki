@@ -11,7 +11,7 @@ Reference a variable anywhere a value is accepted with double braces:
 {{name}}
 ```
 
-- Valid names use letters, digits, `_`, `-`, `.` (and a leading `$` for [[#Dynamic variables|dynamic variables]]).
+- Names can be almost anything that isn't a brace — letters, digits, `_`, `-`, `.`, and even spaces or symbols (`{{api key}}` works). A leading `$` marks [[#Dynamic variables|dynamic variables]].
 - Whitespace inside the braces is ignored: `{{ baseUrl }}` == `{{baseUrl}}`.
 - Names are **case-sensitive**: `{{BaseUrl}}` ≠ `baseurl`.
 - **Unknown variables are left verbatim** — a missing `{{token}}` stays as `{{token}}` in the request rather than becoming blank, so breakage is visible.

@@ -42,7 +42,7 @@ After you let go, the new size is persisted to [[Settings]].
 
 ### Tab actions
 
-Right-click a tab (desktop) for: close, close others, close to the right, duplicate, copy URL, and **move to panel** (see [[Panels]]). Keyboard: see [[Keyboard Shortcuts]].
+Right-click a tab (desktop) for: close, close others, close to the left, close to the right, duplicate, copy URL, and **move to panel** (see [[Panels]]). Bulk closes (others / to the left / to the right) warn first when any affected tab has unsaved changes, just like closing a single dirty tab. Keyboard: see [[Keyboard Shortcuts]].
 
 ## Themes
 
