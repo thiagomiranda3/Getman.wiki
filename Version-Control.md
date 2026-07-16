@@ -32,6 +32,16 @@ with the number of changed files; press it to open the **REVIEW CHANGES** dialog
 - Type a message in **Commit message…** and press **COMMIT (n)** (where *n* is
   the number of staged files). While the commit runs the button reads
   **COMMITTING…**.
+- **PUSH** — right next to COMMIT, so you can publish without hunting for the
+  branch menu. It routes through the same push flow described under **Branch &
+  sync** (including the add-remote prompt when there's no remote yet).
+
+**Commit identity.** Getman authors commits with a name + email you set in
+**Settings → WORKSPACE → Commit identity** — stored in Getman, **never written
+to your git config**. The first time you commit without one set, Getman asks for
+it inline and saves it. Commits are authored as *"Your Name via Getman"* (the
+suffix is added only at commit time; GitHub still credits you, since it matches
+by email).
 
 If the workspace isn't a git repo, the dialog says **This workspace is not a git
 repository.** and offers **Initialize git here**.
@@ -51,15 +61,19 @@ chip for the branch & sync menu:
 - **NEW BRANCH…** — create and switch to a new branch (e.g. `feat/my-change`).
 - **PULL (REBASE)** — fetch and rebase your branch onto its upstream, then reload
   the collections. If the rebase hits conflicts, Getman opens the **conflict
-  resolver** instead of failing (see **Resolving conflicts** below). Disabled as
-  **PULL — NO REMOTE** when the branch has no remote.
+  resolver** instead of failing (see **Resolving conflicts** below).
 - **FETCH** — update the ahead/behind counts from the remote without changing
-  your collections (see **Fetch** below). Disabled as **FETCH — NO REMOTE** when
-  the branch has no remote.
+  your collections (see **Fetch** below).
 - **PUSH** — push your commits. The first push of a new branch sets its upstream
-  automatically. Disabled as **PUSH — NO REMOTE** when there's no remote.
+  automatically.
 - **STASHES (n)** — open the stash manager.
 - **PULL REQUESTS…** — open the pull-request panel (see below).
+
+**No remote yet?** PULL, FETCH, and PUSH are always available. If your workspace
+repo has no remote configured, choosing one of them asks for a repository URL
+(**ADD REMOTE**) and adds it as `origin`, then carries on with the action — so
+you can go from a fresh local repo to your first push without dropping to a
+terminal.
 
 Any git failure is surfaced in a **GIT ERROR** dialog rather than being swallowed.
 
