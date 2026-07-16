@@ -87,7 +87,7 @@ Getman keeps the most recent responses **per tab**, so you can flip back to an e
 How much is kept is up to you (see [[Settings]]):
 
 - **Response history (per tab)** — how many recent responses to retain (default **5**). Set it to **0** to turn the feature off entirely.
-- **Save large responses in history** — when off, responses over ~512 KB are kept as metadata only (status/time/size, no body) to bound storage. On disk, every history body is still capped at ~1 MB like the current response.
+- **Save large responses in history** — when off, older entries over ~512 KB are kept as metadata only (status/time/size, no body) to bound storage; the newest entry always keeps its full body so returning to **Latest** in the timeline restores it. On disk, every history body is still capped at ~1 MB like the current response.
 
 ## Notes
 

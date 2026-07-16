@@ -60,8 +60,12 @@ chip for the branch & sync menu:
   **REVIEW CHANGES…**, **STASH CHANGES**, or **CANCEL**.
 - **NEW BRANCH…** — create and switch to a new branch (e.g. `feat/my-change`).
 - **PULL (REBASE)** — fetch and rebase your branch onto its upstream, then reload
-  the collections. If the rebase hits conflicts, Getman opens the **conflict
-  resolver** instead of failing (see **Resolving conflicts** below).
+  the collections. Uncommitted edits are stashed automatically and re-applied on
+  top after the rebase; if re-applying them conflicts with the pulled changes,
+  the pull still completes and your edits are kept safely in the **stash**
+  (Getman tells you, and you can re-apply or drop them from **STASHES**). If the
+  rebase itself hits conflicts, Getman opens the **conflict resolver** instead
+  of failing (see **Resolving conflicts** below).
 - **FETCH** — update the ahead/behind counts from the remote without changing
   your collections (see **Fetch** below).
 - **PUSH** — push your commits. The first push of a new branch sets its upstream
