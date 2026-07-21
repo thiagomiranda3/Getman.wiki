@@ -21,8 +21,8 @@ When a newer version is found, the dialog shows the new version number, the
 release notes, and a reminder about the unsigned-app step (below). It offers
 three choices:
 
-- **UPDATE NOW** — download the installer for your platform and open it (see
-  [Installing the update](#installing-the-update)).
+- **UPDATE NOW** — start installing the update. What happens next depends on
+  your platform (see [Installing the update](#installing-the-update)).
 - **SKIP THIS VERSION** — don't prompt about *this* version again. You'll still
   be told when an even newer version ships later.
 - **LATER** — dismiss for now; you'll be asked again next launch.
@@ -42,17 +42,39 @@ The current version is shown next to the button (e.g. *Getman 1.0.0*).
 
 ## Installing the update
 
-Choosing **UPDATE NOW** downloads the right artifact for your OS and opens it.
-What happens next depends on the platform:
+Choosing **UPDATE NOW** behaves differently depending on your platform.
 
-- **macOS** — a **`.dmg`** mounts; drag **Getman** onto the **Applications**
-  folder to replace your installed copy.
-- **Windows** — a **`setup.exe`** installer runs; follow the prompts. It updates
-  your existing install and can relaunch Getman.
-- **Linux** — the new **`AppImage`** is downloaded and revealed in your file
-  manager; run it (it's a portable app — use it in place of your old AppImage).
+### macOS
 
-The download lands in your **Downloads** folder.
+The download opens in your **browser** instead of running in-app — Getman
+can't safely download an update itself while unsigned, so it hands that off
+to your browser. Once the **`.dmg`** finishes downloading, mount it and drag
+**Getman** onto the **Applications** folder to replace your installed copy.
+
+### Windows / Linux
+
+**UPDATE NOW** first opens a confirmation box titled **CLOSE AND UPDATE?**,
+explaining that Getman will download the update to your **Downloads** folder
+and then close itself so the installer can run:
+
+- **CANCEL** — back out; you're returned to the update dialog.
+- **DOWNLOAD AND CLOSE** — download the installer (**`getman-<version>.exe`**
+  on Windows, **`getman-<version>.AppImage`** on Linux) to your Downloads
+  folder behind a blocking **DOWNLOADING UPDATE…** dialog. There's no
+  percentage shown — it's indeterminate. When the download finishes, the
+  installer opens automatically and Getman closes itself so it can run.
+
+If something goes wrong, Getman stays open instead of closing:
+
+- If the download fails, you'll see **"Couldn't download the update."**
+- If the downloaded installer can't be opened automatically, Getman shows you
+  the file's path so you can run it yourself.
+
+From there, follow the installer's prompts: on **Windows** it updates your
+existing install and can relaunch Getman; on **Linux** the AppImage is a
+portable app, so run it in place of your old one.
+
+The download lands in your **Downloads** folder on every platform.
 
 ## Unsigned-app warning (important)
 
