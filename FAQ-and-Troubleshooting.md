@@ -15,7 +15,7 @@ Ship/keep the **whole** `Release` folder — `getman.exe` needs its sibling DLLs
 Official releases are Apple-Silicon (arm64) macOS and x86-64 Linux. For other architectures, [[Building from Source|build from source]] on that machine.
 
 **Auto-update?**
-Not yet — re-download from [Releases](https://github.com/thiagomiranda3/Getman/releases/latest) when a new version ships.
+Yes! Getman checks [[Auto-Update|GitHub releases]] on startup (toggleable in [[Settings]] → GENERAL; you can also tap **CHECK FOR UPDATES**). On macOS, **UPDATE NOW** opens the download in your browser. On Windows/Linux, it downloads the installer in-app and relaunches after closing the app. See [[Auto-Update]] for details.
 
 ## Requests
 
