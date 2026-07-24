@@ -30,9 +30,10 @@ on Windows/Linux it's **Ctrl**.
 - **Jump to tab N** activates the Nth tab (no-op if there aren't that many).
 - **Panels** group your tabs into virtual-desktop workspaces — the panel shortcuts mirror the tab ones with **Shift** added (next/previous wrap around; jump-to-panel-N is a no-op past the last panel). See [[Panels]].
 - **Focus URL** jumps the cursor into the active tab's URL field.
+- **Send request** also works with plain **Enter** while the URL field is focused.
 
 ## In-editor shortcuts
 
-The request-body and response code editors also support **`Cmd/Ctrl + F`** to open a find panel.
+The request-body and response code editors also support **`Cmd/Ctrl + F`** to open a find panel. If text is selected when you press it, the selection is pre-filled **and pre-selected** in the find box, so typing or pasting replaces it.
 
 See also: [[Command Palette]] for fuzzy navigation, and [[The Interface]] for mouse/drag tab actions.

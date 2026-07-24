@@ -82,7 +82,7 @@ A full code editor for free-form text — typically JSON.
 
 - **Syntax highlighting** for JSON (line-by-line).
 - **Collapse / expand** JSON objects and arrays — click the ▾/▸ chevron in the gutter (next to the line numbers) to fold a region, like VS Code or Postman. Click again to unfold.
-- **Find panel** with `Cmd/Ctrl + F`.
+- **Find panel** with `Cmd/Ctrl + F` (selected text is pre-filled and pre-selected in the find box).
 - **Beautify** with `Cmd/Ctrl + B` (or the wand button) — pretty-prints JSON off the UI thread.
 - `{{variables}}` are resolved at send time.
 - `Content-Type` is yours to set (commonly `application/json` via the HEADERS tab).
@@ -105,7 +105,7 @@ Send the raw bytes of a single file. Click **CHOOSE FILE** / **CHANGE FILE** to 
 
 ## Sending & cancelling
 
-- **Send:** click **SEND** or press **`Cmd/Ctrl + Enter`**. Active environment variables are resolved into the URL, query values, header values, and body before dispatch.
+- **Send:** click **SEND**, press **`Cmd/Ctrl + Enter`**, or press plain **`Enter`** while the URL field is focused (only there — in multi-line editors Enter inserts a newline). Active environment variables are resolved into the URL, query values, header values, and body before dispatch.
 - **Cancel:** while sending, the button shows **CANCEL/STOP** with a spinner — click it to abort. The connection is torn down cleanly and no stale response arrives later. The tab returns to idle (the previous response, if any, is kept).
 
 ## What gets resolved at send time
