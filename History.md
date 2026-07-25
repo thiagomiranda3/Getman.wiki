@@ -15,14 +15,17 @@ Getman records every request you send, automatically. History lives in the
 
 - **Open an entry:** tap a row to open it in a new **unlinked** tab (a scratch copy — editing it won't change anything saved).
 - Each row shows the URL, a colour-coded method badge, and (if captured) the status code.
+- **Grouped by day:** entries are sectioned under **TODAY**, **YESTERDAY**, a **weekday + date** header (e.g. `MON, JUL 20`) for anything older this week or before, and a trailing **EARLIER** group — all newest-first within each group.
+- **First run:** before you've sent anything, the list shows a dedicated empty state ("NO REQUESTS SENT YET · Sent requests appear here automatically."), distinct from the "NO RESULTS FOUND" you get from a search with no matches.
+
+## Deleting entries
+
+- **Hover a row** (desktop) to reveal a small **✕** — click it to delete that entry **instantly**, followed by a 5-second **UNDO** snackbar to put it back.
+- **CLEAR ALL** (in the toolbar next to the search field, disabled when history is already empty) confirms first ("CLEAR ALL HISTORY — Clear all history?"), then clears everything and offers the same 5-second **UNDO** snackbar to restore the whole list.
 
 ## Saving responses in history
 
 A [[Settings|setting]], **SAVE RESPONSE**, controls whether response bodies are stored alongside history entries (off by default — only request metadata is kept). Very large bodies are capped on disk regardless.
-
-## Clearing history
-
-History can be cleared from the app's data controls. (Writes to history happen only through the send pipeline — the list is read-only in the UI otherwise.)
 
 ## Related
 

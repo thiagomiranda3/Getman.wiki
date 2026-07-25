@@ -34,8 +34,8 @@ They are **not** substituted into: header keys, query-param keys, the HTTP metho
 Open the **environment selector** (top toolbar) → **Manage environments…** to open the Environments dialog.
 
 - **Create:** click **+**; you're prompted for a name (**CREATE**). It starts empty.
-- **Edit:** select an environment to edit its **NAME** and **VARIABLES** (a key/value editor — type in the last row to add another; trash to delete). Changes save immediately.
-- **Delete:** remove an environment (confirmed). If it was the active one, Getman switches to **No Environment** automatically.
+- **Edit:** select an environment to edit its **NAME** and **VARIABLES** (a key/value editor — type in the last row to add another; trash to delete). Every row also gets a **drag handle** to reorder it and a **duplicate button** that inserts a copy directly below (the copy's key gets a `-copy` suffix, incremented until unique — duplicating a secret variable keeps the copy secret too). Changes save immediately.
+- **Delete:** remove an environment — confirmed first ("Delete environment? Deletes \"&lt;name&gt;\" and its variables."), then a 5-second **UNDO** snackbar restores it exactly as it was. If the deleted environment was the **active** one, Getman switches to **No Environment**; hitting **UNDO** restores it as the active environment too, not just as an entry in the list.
 
 ## The active environment
 
@@ -111,6 +111,10 @@ Hover the mouse over a `{{variable}}` token — in the **URL bar** or in a **par
 - **Unresolved** → *Not defined in &lt;Environment&gt;*, or *No active environment* when none is active.
 
 The popover reads the current active environment, so switching environments updates what you see. (Hovering is a desktop/mouse affordance.)
+
+## Unresolved-variable warning
+
+Next to the SEND button, a small warning chip appears whenever the active request references one or more `{{variables}}` that don't resolve in the current environment + collection chain — a count with a warning triangle (e.g. `⚠ 2`). Click it to see the names (up to 10, with a "+N more" for the rest) and an **Open environment editor…** shortcut straight into [[#Managing environments|the environments dialog]]. The chip is purely advisory: it never blocks **SEND**, and it disappears entirely once every referenced variable resolves.
 
 ## Capturing values automatically
 

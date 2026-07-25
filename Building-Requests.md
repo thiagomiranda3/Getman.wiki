@@ -21,6 +21,10 @@ Type a full URL (`https://api.example.com/users`) into the URL field. The field:
 - Has a **SEND** button on the right (which becomes **CANCEL/STOP** while a request is in flight).
 - Has an **overflow menu** (on narrow widths) and a **Generate code** action — see [[Code Generation]].
 
+### URL autocomplete
+
+Type **3 or more characters** and a dropdown offers whole-URL suggestions pulled from your [[History|history]] and saved [[Collections|collection]] requests — prefix matches (URL starts with what you typed) are listed above plain substring matches, duplicates are collapsed, and a suggestion identical to what you've already typed is never shown. **↑ / ↓** to move the highlight, **Enter** or **Tab** to accept (replaces the whole field), **Esc** to dismiss. This is separate from — and never interferes with — the `{{variable}}` autocomplete: while your cursor sits inside an in-progress `{{` token, variable suggestions take over instead.
+
 ### Paste a cURL command
 
 Paste any command starting with `curl ` directly into the URL field. Getman runs it through its cURL parser and fills the whole request in one step:
@@ -53,6 +57,22 @@ A key/value editor for request headers (a map — last value wins for a repeated
 
 Note: you rarely need to set `Content-Type` by hand — the body type sets an appropriate one for you (see below). A header you set explicitly always wins over an automatic one.
 
+## Enable/disable a row (params & headers)
+
+Every row (except the trailing auto-add blank one) has a leading **checkbox**. Uncheck it to disable the row without deleting it:
+
+- **Disabled rows are greyed out** and excluded from the URL / outgoing headers — and from every code-gen target — at send time.
+- **PARAMS:** a disabled row is "parked" outside the query string but keeps its display position — re-checking the box puts it right back where it was, live in the URL again. A parked row is read-only until you re-enable it.
+- **HEADERS:** a disabled row stays inline in the headers map (its key just doesn't get sent); it's still editable while disabled.
+- Disabled state round-trips through Postman export/import (as Postman's native disabled flag) and the git workspace mirror.
+
+## Drag-to-reorder & duplicate (params & headers)
+
+Every row also gets a **drag handle** (left edge) and a **duplicate button** (next to delete) — disabled/parked rows don't get either, since dragging or copying a parked row has nowhere consistent to go:
+
+- **Drag** a row by its handle to reorder it among the other enabled rows.
+- **Duplicate** inserts a copy directly below the source row. On PARAMS the copy is an exact duplicate (query strings allow repeated keys); on HEADERS — where keys must be unique in the map — the copy's key gets a `-copy` suffix, incremented (`-copy-copy`, …) until it's unique.
+
 ## Bulk edit (params & headers)
 
 On both the PARAMS and HEADERS tabs there's a toggle to edit many entries at once as plain text — handy for pasting a block from somewhere else.
@@ -62,7 +82,8 @@ On both the PARAMS and HEADERS tabs there's a toggle to edit many entries at onc
   - The line is split on the **first** colon; the key and value are each **trimmed**.
   - **Blank lines are ignored.**
   - A line with **no colon** becomes a key with an empty value.
-- Switching back to rows turns the text into the usual key/value rows (and vice-versa) — bulk and row modes are two views of the same data.
+  - A line starting with **`//`** (Postman's convention) is a **disabled row** — the `//` is stripped and the row appears unchecked back in row view.
+- Switching back to rows turns the text into the usual key/value rows (and vice-versa) — bulk and row modes are two views of the same data, including which rows are disabled.
 
 Notes:
 

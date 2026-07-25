@@ -14,7 +14,7 @@ The request is sent without any auth header or query parameter.
 The request uses the auth configured on its parent collection/folder. Useful when a whole folder of requests shares one credential.
 
 ### BEARER TOKEN
-- **TOKEN** field.
+- **TOKEN** field (obscured by default, with a reveal toggle — see [[#Masked credential fields|below]]).
 - Adds `Authorization: Bearer <token>`.
 - Skipped if the token resolves to empty, or if you already set an `Authorization` header by hand.
 
@@ -24,10 +24,14 @@ The request uses the auth configured on its parent collection/folder. Useful whe
 - Skipped only if **both** username and password are empty after resolution, or if an `Authorization` header already exists.
 
 ### API KEY
-- **KEY** (the header or query-param name), **VALUE** (the credential), and **ADD TO** (`HEADER` or `QUERY PARAM`).
+- **KEY** (the header or query-param name), **VALUE** (the credential, obscured with a reveal toggle — see [[#Masked credential fields|below]]), and **ADD TO** (`HEADER` or `QUERY PARAM`).
 - `HEADER` (default): adds `<key>: <value>` unless a header with that name already exists.
 - `QUERY PARAM`: appends `<key>=<value>` to the query string.
 - Skipped if the key name is empty (the value may be empty).
+
+## Masked credential fields
+
+The secret-shaped fields — Bearer **TOKEN**, Basic **PASSWORD**, and API Key **VALUE** — are obscured by default, each with its own eye icon to reveal it (mirroring the environment-variable editor's reveal toggle). Reveal state is per-field and **session-only** — it's never remembered or persisted, so re-opening the tab (or the app) starts obscured again. The stored value itself is untouched either way; obscuring only affects the on-screen rendering.
 
 ## How conflicts resolve
 

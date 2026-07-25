@@ -17,6 +17,14 @@ Edit a request, then press **`Cmd/Ctrl + S`** (or the save action):
 - **Tap a request** to open it in a tab. **Tap a folder** to expand/collapse.
 - Expansion state is remembered across edits (it's keyed by node identity, so renaming a sibling won't collapse your tree).
 
+### Searching
+
+The search field above the tree matches a node's **name, URL, or HTTP method** — so typing `post` surfaces every POST request, not just anything literally named "post". A folder stays visible if it (or anything inside it) matches.
+
+### Collapse all
+
+The **collapse-all** button (next to the search field) folds every expanded folder in one click. It's disabled — with a **"Collapse all (clear search first)"** tooltip — while a search query is active, since collapsing during a filtered view would fight with the search's own auto-expansion.
+
 When you focus a tab that was opened from a saved request, Getman highlights
 that request in the collections tree — auto-expanding its folders and scrolling
 it into view — so you can always see which saved request your active tab came
@@ -38,7 +46,11 @@ Open a node's menu — **right-click / three-dot menu** on desktop, **long-press
 | **VARIABLES** | folders | Collection-scoped `{{variables}}` for this folder and the requests inside it (see [[Environments and Variables#Collection variables]]) |
 | **MOVE TO…** | all (phone) | Pick a destination folder or **ROOT (TOP LEVEL)** |
 | **EXPORT TO POSTMAN** | all | Save as a Postman v2.1 `.json` (see [[Import Export and Git Workspace]]) |
-| **DELETE** | all | Confirmed delete ("Delete folder?" / "Delete request?") |
+| **DELETE** | all | See [Deleting](#deleting) below |
+
+### Deleting
+
+Deleting a single **request** happens **instantly** — no confirmation — followed by a 5-second **UNDO** snackbar ("Deleted \"&lt;name&gt;\""); click **UNDO** to put it right back where it was. **Folders** (which can destroy a lot at once) still confirm first ("Delete folder? Deletes \"&lt;name&gt;\" and everything inside it.") but you still get the same UNDO snackbar afterward. Only the most recent delete is undoable — a newer delete replaces the previous snackbar.
 
 ## Folders
 
@@ -67,7 +79,7 @@ A saved example is a frozen request **+ its response**, attached to a request no
 - **Capture:** send a request that's linked to a collection node, then click **Save as example** (bookmark icon) in the [[Responses|response]] BODY actions. Name it (default like `200 · 14:32`).
 - **View:** examples appear as indented rows under their request (expand via the request's chevron). The request shows an example-count badge.
 - **Open:** tap an example to open it in a **new unlinked tab** with its saved response already shown — so editing or re-sending never overwrites the original request.
-- **Manage:** each example's menu has **RENAME EXAMPLE** and **DELETE** ("Delete example?").
+- **Manage:** each example's menu has **RENAME EXAMPLE** and **DELETE** — like single requests, delete is instant with a 5-second **UNDO** snackbar (no confirmation prompt).
 
 > Examples are **local-only**: they're excluded from Postman export and from the git workspace mirror (they carry captured response data). See [[Import Export and Git Workspace]].
 

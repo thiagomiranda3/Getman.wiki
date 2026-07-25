@@ -10,6 +10,16 @@ Once a tab has more than one recent response, a **HISTORY** dropdown joins the c
 
 Below them are four tabs: **BODY · HEADERS · COOKIES · TESTS**. While a request is in flight you'll see a loading skeleton; before any send, an empty "no response yet" state.
 
+## Find in response
+
+A magnifier button opens find wherever you're looking — it adapts to whatever mode the BODY tab is in:
+
+- **PRETTY / RAW** (and large responses you've opted into highlighting for) open the code editor's own find panel (`Cmd/Ctrl + F`).
+- **TREE** jumps focus straight to the [tree's own filter field](#tree-view).
+- **A large plain-text body** (over the highlighting threshold, not opted in) opens a dedicated **windowed find bar**: type a query and it scans the whole body off the UI thread, then renders only a window of text around the current match (so it stays fast no matter how big the body is) with a **match-count indicator** (`3/57`) and **‹ ›** buttons to step between matches. **Enter** steps to the next match, **Shift+Enter** to the previous. Close it with the **✕**.
+
+**HEADERS** and **COOKIES** have their own magnifier next to their toolbar (see below) since the find button only lives on the BODY tab.
+
 > When a response arrives, the active theme plays a **reaction** scaled to the outcome — a success flourish for 2xx/3xx, an error effect for 4xx/5xx — and the same for network failures and cancellations. See [[Themes and Appearance#reactive-effects]] (and **THEME SOUNDS** in [[Settings]] for optional audio cues).
 
 ## BODY tab
@@ -24,19 +34,27 @@ A **PRETTY / RAW / TREE** toggle sits above the viewer. **PRETTY** formats and s
 - **Copy path** — the node's JSONPath (e.g. `$.user.addresses[0].zip`), ready to paste into an extraction rule.
 - **Extract to {{var}}** — creates an [[Tests and Chaining|extraction rule]] for that path in one click (a starting variable name is filled in from the key; refine it in the **RULES** tab). The rule runs on every subsequent send.
 
+Above the tree, a toolbar offers:
+
+- **Filter field** — type to keep only matching nodes (by key or value), their ancestors, and their descendants; a suffix shows the count (`3 MATCHES`). Matched ancestors auto-expand so you can see the hits without manually opening every parent — collapsing one back is remembered only for the life of that filter query. If there are more matches than fit comfortably, a **"Refine filter to see more"** note appears below the field.
+- **Expand all** / **Collapse all** buttons. Expanding a very large tree caps the auto-expansion at depth 3 and shows a **"Large tree — expanded to depth 3"** notice, so it stays responsive.
+
 ### Collapse / expand (Pretty)
 In the **PRETTY** viewer, JSON objects and arrays can also be folded — click the ▾/▸ chevron in the gutter (next to the line numbers) to collapse a region down to a single line, like VS Code or Postman. Click again to unfold. (Folding lives in the editor view, so it isn't available in the plain-text large-response viewer.)
 
 ### Actions
+- **Find** (magnifier icon) — see [Find in response](#find-in-response) above.
+- **Word wrap** (wrap-text icon) — toggles soft-wrapping in the PRETTY/RAW editor (text modes only; TREE has no concept of wrapping so the toggle is hidden there). A session-only preference per tab.
 - **Copy** (copy icon) — copies the exact body text to the clipboard ("Response copied").
+- **Copy as bug report** (bug icon) — copies a ready-to-paste markdown bundle: the resolved request as a `curl` command, the response status/duration/size, headers, and the body (truncated at 50 KB with a note if it's bigger). Any variable flagged **secret** is masked as `•••` wherever it's interpolated (URL, headers, auth, body) — never the real value. Only shown once a response exists.
 - **Save response to file** (save icon) — opens a save dialog (default `response.json`); allowed extensions are **`.json`** and **`.txt`**. Saves the verbatim body.
-- **Save as example** (bookmark icon) — only shown when the tab is **linked to a saved request** and a response exists. Captures the request + response as a reusable [[Collections|example]] under that collection node. You're prompted for a name (default like `200 · 14:32`).
 - **Compare response** — diffs this response against an earlier response from this tab (**PREVIOUS RESPONSES (this tab)**), a saved example, or a recent matching history entry. Shown only when a response exists; disabled when there's nothing to compare against. See [[Response Diff]].
+- **Save as example** (bookmark icon) — only shown when the tab is **linked to a saved request** and a response exists. Captures the request + response as a reusable [[Collections|example]] under that collection node. You're prompted for a name (default like `200 · 14:32`).
 
 ### Large responses
 To stay fast, big bodies are handled specially:
 
-- **≥ ~512 KB:** shown in a plain-text viewer (no highlighting) with a banner reading e.g. `LARGE RESPONSE (2.1 MB) — HIGHLIGHTING DISABLED`. A long body shows a **SHOW FULL** button (initial preview is ~256 KB), and a **PRETTIFY ANYWAY** button to opt into highlighting (you accept the render cost).
+- **≥ ~512 KB:** shown in a plain-text viewer (no highlighting) with a banner reading e.g. `LARGE RESPONSE (2.1 MB) — HIGHLIGHTING DISABLED`. A long body shows a **SHOW FULL** button (initial preview is ~256 KB), and a **PRETTIFY ANYWAY** button to opt into highlighting (you accept the render cost). Find still works here — see [Find in response](#find-in-response) — via the windowed find bar.
 - **Always prettify large responses** — a [[Settings|setting]] that auto-highlights large bodies instead of using the plain viewer.
 - **> ~1 MB:** to avoid bloating local storage, the *persisted* copy is replaced by a placeholder (`[response body over 1 MB was not persisted — re-send the request]`). The full body is still available in the current session for Copy/Save; after a restart, re-send to fetch it again.
 
@@ -53,6 +71,8 @@ When a response isn't text/JSON, Getman renders it instead of dumping raw bytes.
 
 **RAW** for any media response shows that same type + size card with **SAVE TO FILE** — never garbled text.
 
+Media responses get the same action cluster as text bodies — **SAVE TO FILE** (raw bytes), **SAVE AS EXAMPLE**, and **COMPARE**. **Copy** is enabled only for CSV/HTML (the only media kinds with meaningful text); it's disabled with a "Copy is available for CSV/HTML media only" tooltip for everything else.
+
 A few things to know:
 
 - **In-session only.** Media is held in memory for the current session and is **not** saved to disk. After an app restart — or when you flip back to an older response via the [time-travel history](#response-history-time-travel) — a media response shows a *"media not stored this session — re-send to view"* placeholder. Re-send to view it again.
@@ -63,9 +83,15 @@ A few things to know:
 
 Lists every response header as name → value. Shows "NO RESPONSE HEADERS" when empty.
 
+- A magnifier toggles a **filter field** that narrows the list to headers whose name or value contains your query (case-insensitive); no matches shows "NO MATCHES". Clearing/closing the filter restores every row.
+- **COPY ALL** copies every header (unfiltered — all of them, regardless of what the filter shows) as `Key: value` lines, one per row, in original wire casing.
+- Hover a row to reveal a small **copy icon** that puts that row's value on the clipboard ("Value copied"); the text is also selectable for a manual copy/drag.
+
 ## COOKIES tab
 
 Parses the response's `Set-Cookie` header(s) and lists each cookie with its name, value, and attributes (e.g. `Max-Age`, `Path`, `Secure`, `HttpOnly`). Shows "NO COOKIES" when none. These cookies are also stored in the [[Cookies|cookie jar]] and re-sent automatically on matching requests.
+
+Same toolbar as HEADERS: a magnifier-toggled **filter field** (name/value match) and a **COPY ALL** button that copies every cookie regardless of the active filter. Hover a row for the same **copy-value** icon.
 
 ## TESTS tab
 

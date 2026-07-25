@@ -42,7 +42,19 @@ After you let go, the new size is persisted to [[Settings]].
 
 ### Tab actions
 
-Right-click a tab (desktop) for: close, close others, close to the left, close to the right, duplicate, copy URL, and **move to panel** (see [[Panels]]). Bulk closes (others / to the left / to the right) warn first when any affected tab has unsaved changes, just like closing a single dirty tab. Keyboard: see [[Keyboard Shortcuts]].
+Right-click a tab (desktop) for: **CLOSE**, **CLOSE OTHERS**, **CLOSE TO THE LEFT**, **CLOSE TO THE RIGHT**, **CLOSE SAVED TABS**, **REOPEN CLOSED TAB**, **DUPLICATE**, **COPY URL**, **REVERT CHANGES** (dirty linked tabs only), and **MOVE TO PANEL** (see [[Panels]]). Bulk closes (others / to the left / to the right) warn first when any affected tab has unsaved changes, just like closing a single dirty tab. Keyboard: see [[Keyboard Shortcuts]].
+
+- **CLOSE SAVED TABS** bulk-closes every tab in the current panel that has no unsaved changes, onto the reopen stack below — never a confirmation, since nothing dirty is at risk.
+- **REOPEN CLOSED TAB** (`Cmd/Ctrl + Shift + T`) restores the most recently closed tab, exactly as it was. Getman remembers the **last 10** closed tabs (in memory only — the stack doesn't survive an app restart); the menu item and shortcut are simply no-ops once the stack is empty.
+- **REVERT CHANGES** only appears on a **dirty, collection-linked** tab. It confirms ("REVERT CHANGES? Discard unsaved changes to this request?") then discards your edits back to the saved version.
+
+### Save all
+
+`Cmd/Ctrl + Alt + S` saves every **dirty, collection-linked** tab across **every panel** in one shot — the same save path as `Cmd/Ctrl + S` on a single tab, just batched. A snackbar reports the result (`Saved 3 requests`); dirty tabs that aren't linked to a saved request are skipped and called out in the same message (`Saved 3 requests · 1 unlinked tab skipped`), since saving an unlinked tab needs a name prompt that a bulk action can't stop to ask for. Nothing dirty and linked to save reads `Nothing to save`.
+
+### Open tabs list (desktop/tablet)
+
+A list-icon button in the tab strip (tooltip **OPEN TABS**) opens a searchable dropdown of **every open tab across every panel**, grouped under a panel-name header with a count. Type to filter by title; click a row to jump straight to that tab (switching panels if needed). Each row shows a method badge and a dirty-star, same as the tab strip itself. `Esc` or clicking outside closes it. On compact/phone widths, the [[Panels|tab switcher bottom-sheet]] already lists every tab, so this button isn't shown there.
 
 ## Themes
 
