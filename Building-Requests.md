@@ -90,6 +90,7 @@ Notes:
 - Bulk edit is available on **Params and Headers only**. The environment-variable editor doesn't have it (it has secret toggles instead — see [[Environments and Variables]]).
 - The mode is a **transient view preference**: it resets to rows when the tab reloads.
 - `{{token}}` highlighting isn't shown in bulk mode (it's plain text); it returns in row mode.
+- A value that contains a **newline** is shown escaped as `\n` in bulk mode (and `\` as `\\`) so one row stays one line; switching back to rows restores the real characters.
 
 ## BODY tab
 

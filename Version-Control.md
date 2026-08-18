@@ -152,6 +152,11 @@ chip's `↓` (behind) count can go stale. Getman keeps it fresh two ways:
 When a **PULL (REBASE)** hits merge conflicts, Getman no longer bounces you to
 the command line — it pauses the rebase and opens the **conflict resolver**.
 
+If the resolver isn't open (you navigated away, or restarted the app while a
+rebase was paused), the branch chip turns into a **REBASE PAUSED** chip whose
+menu offers **RESOLVE CONFLICTS…** (reopens the resolver) and **ABORT REBASE**
+(confirmed first) — a paused rebase is always recoverable in-app.
+
 Because collections are stored as one clean file per request and per folder, most
 "conflicts" are edits to *different fields* of the same request and are merged
 **automatically** — you're only asked about fields both sides changed to

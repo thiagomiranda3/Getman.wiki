@@ -35,7 +35,8 @@ on Windows/Linux it's **Ctrl**.
 - **Jump to tab N** activates the Nth tab (no-op if there aren't that many).
 - **Panels** group your tabs into virtual-desktop workspaces — the panel shortcuts mirror the tab ones with **Shift** added (next/previous wrap around; jump-to-panel-N is a no-op past the last panel). See [[Panels]].
 - **Focus URL** jumps the cursor into the active tab's URL field.
-- **Send request** also works with plain **Enter** while the URL field is focused.
+- **Send request** also works with plain **Enter** while the URL field is focused, and with the **numeric-keypad Enter** (`Cmd/Ctrl + NumpadEnter`).
+- **Save request** (`Cmd/Ctrl + S`) now also works while focus is outside the request editor (e.g. in the HISTORY or collections search fields): a modified request that is saved to a collection is saved in place; an unsaved request shows a hint to focus it first (the save-to-collection prompt needs the editor).
 - **Keyboard shortcuts cheat-sheet** opens a **KEYBOARD SHORTCUTS** dialog listing every shortcut on this page, grouped and platform-correct. Pressing the same shortcut again (or **Esc**, or **CLOSE**) closes it.
 
 ## Shortcut hints in the UI

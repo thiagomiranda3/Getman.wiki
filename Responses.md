@@ -55,7 +55,7 @@ In the **PRETTY** viewer, JSON objects and arrays can also be folded — click t
 To stay fast, big bodies are handled specially:
 
 - **≥ ~512 KB:** shown in a plain-text viewer (no highlighting) with a banner reading e.g. `LARGE RESPONSE (2.1 MB) — HIGHLIGHTING DISABLED`. A long body shows a **SHOW FULL** button (initial preview is ~256 KB), and a **PRETTIFY ANYWAY** button to opt into highlighting (you accept the render cost). Find still works here — see [Find in response](#find-in-response) — via the windowed find bar.
-- **Always prettify large responses** — a [[Settings|setting]] that auto-highlights large bodies instead of using the plain viewer.
+- **Always prettify large responses** — a [[Settings|setting]] that auto-highlights large bodies instead of using the plain viewer. Bodies over **3 MB** stay plain regardless (a freeze guard) — the viewer says so: `Too large to prettify (over 3 MB) — shown as plain text`.
 - **> ~1 MB:** to avoid bloating local storage, the *persisted* copy is replaced by a placeholder (`[response body over 1 MB was not persisted — re-send the request]`). The full body is still available in the current session for Copy/Save; after a restart, re-send to fetch it again.
 
 ### Rich previews (images, media, PDF, CSV, HTML)
