@@ -5,6 +5,9 @@ server, browse the **tools** it exposes, and call a tool with JSON arguments —
 all from a request tab, much like an HTTP request.
 
 This first version is **tools-only** over the **Streamable HTTP** transport.
+MCP connections honor your [[Settings|network settings]] (SSL verification,
+proxy, client certificates) and send stored [[Cookies|cookies]], the same as
+plain HTTP requests and SSE.
 
 ## Switching a tab to MCP
 

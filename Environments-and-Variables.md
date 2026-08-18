@@ -15,6 +15,7 @@ Reference a variable anywhere a value is accepted with double braces:
 - Whitespace inside the braces is ignored: `{{ baseUrl }}` == `{{baseUrl}}`.
 - Names are **case-sensitive**: `{{BaseUrl}}` ≠ `baseurl`.
 - **Unknown variables are left verbatim** — a missing `{{token}}` stays as `{{token}}` in the request rather than becoming blank, so breakage is visible.
+- **Variables can reference other variables** (Postman-compatible): `baseUrl = https://{{host}}/api` resolves `{{host}}` too, recursively (up to 10 levels — reference cycles stop there instead of looping).
 
 ## Where variables resolve
 

@@ -11,7 +11,7 @@ an environment and reference them here.
 The request is sent without any auth header or query parameter.
 
 ### INHERIT FROM PARENT
-The request uses the auth configured on its parent collection/folder. Useful when a whole folder of requests shares one credential.
+Collections cannot hold auth yet, so today this option sends the request **without authentication** (the AUTH tab says so: "Collections cannot hold auth yet, so this request is sent without authentication. Pick an auth type here to authenticate."). The option exists for Postman compatibility — imported requests keep it, and exports omit the auth block (Postman's own "inherit" convention). Folder-level auth is on the roadmap.
 
 ### BEARER TOKEN
 - **TOKEN** field (obscured by default, with a reveal toggle — see [[#Masked credential fields|below]]).
