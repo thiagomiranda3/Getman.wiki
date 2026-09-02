@@ -54,6 +54,7 @@ Bring in existing **Postman v2.1** collections and environments.
 - Body types are preserved: `raw`, `urlencoded`, `formdata` (multipart, including file rows), and `file` (binary).
 - **Collection & folder variables** are imported from the Postman `variable` arrays (collection-level and per-folder); `secret`-typed values come in masked. See [[Environments and Variables#Collection variables]].
 - Only Postman **v2.1** schema is accepted; malformed files are rejected with a clear error.
+- Postman exports leave its auto-generated `Content-Type` out; the import adds the row the body implies (the raw editor's language hint — json / xml / html / javascript / text — is honoured), so the HEADERS tab and generated code show it.
 
 ## Postman export
 

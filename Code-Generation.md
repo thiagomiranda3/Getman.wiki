@@ -23,7 +23,7 @@ Pick a target and the preview updates instantly. **COPY** puts it on the clipboa
 
 - **Method, URL, headers, and body** from the request.
 - **Auth** ([[Authentication]]): bearer/basic become an `Authorization` header; API key becomes a header or query parameter — matching how the request would actually be sent.
-- **Content-Type** consistent with the [[Building Requests|body type]] (urlencoded, octet-stream for binary, multipart handled by the language's form encoder).
+- **Content-Type** consistent with the [[Building Requests|body type]] — exactly what Getman sends: `application/json` for a raw body unless you set another type, `application/x-www-form-urlencoded`, `application/octet-stream` for binary. Multipart snippets carry `multipart/form-data` for cURL (curl appends the boundary) and axios; fetch, requests and net/http leave it to their form encoder, which sets the boundary itself. Importing a generated cURL into Bruno or Postman therefore picks the right body mode.
 - **Body shape per type:** raw verbatim; urlencoded as `k=v&…`; multipart via the target's form API (file parts are noted as comments where a language can't inline a file); binary as a file reference.
 
 ## Variables stay templated
