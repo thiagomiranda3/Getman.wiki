@@ -48,6 +48,11 @@ The **NETWORK** tab holds the connection settings below plus the
 | **VERIFY SSL** | toggle | on | Validate TLS certificates. Turn off **only for testing** self-signed/invalid certs. |
 | **PROXY (host:port)** | text | — | Route traffic through an HTTP proxy, e.g. `127.0.0.1:8888`. Empty = no proxy. |
 
+When **FOLLOW REDIRECTS** is enabled, authorization and manually entered cookie
+headers are removed if the destination changes protocol, hostname, or port.
+This includes HTTPS → HTTP redirects and another service on the same hostname.
+Cookie-jar cookies are matched again for each destination.
+
 ### Client certificate (mTLS)
 
 For servers that require a client certificate. **Desktop/mobile only** (the web build shows "Available in the desktop/mobile app." — browsers manage client certs themselves).

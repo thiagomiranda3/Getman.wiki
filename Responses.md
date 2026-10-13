@@ -80,6 +80,16 @@ A few things to know:
 - **Very large media** (over ~50 MB) isn't buffered into memory; you'll get the type + size card instead of an inline preview.
 - If in-app playback isn't available on your platform, the player falls back to the **SAVE TO FILE** card so you can still grab the file.
 
+CSV previews show **Loading CSV…** while parsing in the background, then display
+the header and up to **500 body rows**, with the total row count when truncated.
+Changing themes or rebuilding the same preview does not restart parsing. If
+parsing fails, the preview shows **Unable to preview CSV**.
+
+Response buffering is capped at **50 MiB**, including the output of gzip/deflate
+decompression. When decompression would exceed this limit, Getman stops expanding the
+body and shows the existing **too large to buffer; open externally** placeholder.
+A size prefixed with `>` is a lower bound, since the remaining body was not decoded.
+
 ## HEADERS tab
 
 Lists every response header as name → value. Shows "NO RESPONSE HEADERS" when empty.

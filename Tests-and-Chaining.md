@@ -68,7 +68,11 @@ After a send, each enabled extraction with a target runs:
 
 - On success, the captured value is written into the **active environment** (a toast confirms: `Captured → {{auth_token}}, …`).
 - If **no environment is active**, captures are held pending and Getman tells you to select one; they're flushed once you pick an environment.
-- Captures are de-duplicated so each is written once per send.
+- Captures are de-duplicated so each is written once per send. A later send writes
+  its capture again even if the value equals the previous capture.
+- Starting another send on the same tab discards any unfinished rules from the
+  previous send. Closing the tab also invalidates pending results, including if
+  the tab is reopened before those rules finish.
 
 ### A typical chain
 1. **Login request** with an extraction: JSON PATH `$.token` → `auth_token`.

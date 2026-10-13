@@ -53,9 +53,14 @@ same body — it reads **These responses are identical.**
 - The body diff is **line-level on the pretty-printed body** — it isn't semantic
   or key-aware, so re-ordered JSON keys show as changed lines even when the data
   is equivalent. (Char/word-level highlighting is a possible future addition.)
-- Responses **over ~512 KB** show the **status and header summary only** — the
-  inline body diff is skipped (you'll see *Responses too large to diff inline
-  (over 512 KB)*) to keep the app responsive.
+- Responses **over ~512 KB**, formatting that would exceed that size, or
+  comparisons with too many differing lines show the **status and header summary
+  only**. The message is *Responses exceed the inline diff size or complexity
+  limit. The status and header summary above still apply.* This also protects
+  against small files containing thousands of short lines.
+- Identical bodies within the size limit are recognized directly, even when they
+  contain many lines. Comparison runs in the background to keep the interface
+  responsive.
 - The diff is read-only and computed on demand — nothing is persisted.
 
 See also: [[Responses]], [[Collections]] (saved examples), and [[History]].
