@@ -16,7 +16,7 @@ A magnifier button opens find wherever you're looking — it adapts to whatever 
 
 - **PRETTY / RAW** (and large responses you've opted into highlighting for) open the code editor's own find panel (`Cmd/Ctrl + F`).
 - **TREE** jumps focus straight to the [tree's own filter field](#tree-view).
-- **A large plain-text body** (over the highlighting threshold, not opted in) opens a dedicated **windowed find bar**: type a query and it scans the whole body off the UI thread, then renders only a window of text around the current match (so it stays fast no matter how big the body is) with a **match-count indicator** (`3/57`) and **‹ ›** buttons to step between matches. **Enter** steps to the next match, **Shift+Enter** to the previous. Close it with the **✕**.
+- **A large body without syntax highlighting** (raw or formatted) opens a dedicated **windowed find bar**: type a query and it scans the whole body off the UI thread, then renders only a window of text around the current match (so stepping between matches renders only a small excerpt) with a **match-count indicator** (`3/57`) and **‹ ›** buttons to step between matches. **Enter** steps to the next match, **Shift+Enter** to the previous. Close it with the **✕**.
 
 **HEADERS** and **COOKIES** have their own magnifier next to their toolbar (see below) since the find button only lives on the BODY tab.
 
@@ -54,8 +54,9 @@ In the **PRETTY** viewer, JSON objects and arrays can also be folded — click t
 ### Large responses
 To stay fast, big bodies are handled specially:
 
-- **≥ ~512 KB:** shown in a plain-text viewer (no highlighting) with a banner reading e.g. `LARGE RESPONSE (2.1 MB) — HIGHLIGHTING DISABLED`. A long body shows a **SHOW FULL** button (initial preview is ~256 KB), and a **PRETTIFY ANYWAY** button to opt into highlighting (you accept the render cost). Find still works here — see [Find in response](#find-in-response) — via the windowed find bar.
-- **Always prettify large responses** — a [[Settings|setting]] that auto-highlights large bodies instead of using the plain viewer. Bodies over **3 MB** stay plain regardless (a freeze guard) — the viewer says so: `Too large to prettify (over 3 MB) — shown as plain text`.
+- **Over ~512 KB:** shown in a virtualized plain-text viewer with a banner reading e.g. `LARGE RESPONSE (2.1 MB) — HIGHLIGHTING DISABLED`. **SHOW FULL** expands the initial ~256 KB preview. Only visible chunks are laid out, including when the JSON contains a very long single line. **PRETTIFY ANYWAY** formats JSON in the background; the button reads **FORMATTING…** while it works. Formatted output up to ~3 MB uses syntax highlighting; larger output stays virtualized with a **FORMATTED** banner. Find searches the whole raw or formatted body through the windowed find bar when highlighting is disabled.
+- **ALWAYS PRETTIFY LARGE RESPONSES** — a [[Settings|setting]] that automatically formats large bodies, including bodies over ~3 MB. The ~3 MB limit applies to syntax highlighting, measured after formatting.
+- **COPY / SAVE TO FILE** use the complete body, even while the shortened preview is visible: raw before prettifying, formatted afterward. Selecting all in the virtualized viewer copies all currently displayed content, including portions outside the viewport; expand **SHOW FULL** first to include content beyond the preview.
 - **> ~1 MB:** to avoid bloating local storage, the *persisted* copy is replaced by a placeholder (`[response body over 1 MB was not persisted — re-send the request]`). The full body is still available in the current session for Copy/Save; after a restart, re-send to fetch it again.
 
 ### Rich previews (images, media, PDF, CSV, HTML)
