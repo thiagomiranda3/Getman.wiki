@@ -12,7 +12,7 @@ on Windows/Linux it's **Ctrl**.
 | **Save to collection** | `Cmd + S` | `Ctrl + S` |
 | **Save all** | `Cmd + Alt + S` | `Ctrl + Alt + S` |
 | **Beautify JSON body** | `Cmd + B` | `Ctrl + B` |
-| **Complete body** | `Cmd + Space` | `Ctrl + Space` |
+| **Complete body** | `Option + Space` | `Ctrl + Space` |
 | **Command palette** | `Cmd + K` | `Ctrl + K` |
 | **Switch environment** | `Cmd + E` | `Ctrl + E` |
 | **Focus URL bar** | `Cmd + L` | `Ctrl + L` |
@@ -56,7 +56,9 @@ or `{{` also opens suggestions automatically. JSON field suggestions are
 available in JSON **RAW** bodies and GraphQL **VARIABLES (JSON)**; GraphQL **QUERY**
 text offers variables only. See [[Building Requests]].
 
-If macOS captures `Cmd + Space` for Spotlight, remap that system shortcut so
-Getman can receive the combination while the body editor is focused.
+**Upcoming release (after v1.11.0):** macOS uses **`Option + Space`** for
+body completion and variable completion in URL and other fields. Windows and
+Linux use **`Ctrl + Space`**. This replaces the macOS `Cmd + Space` binding,
+which conflicts with Spotlight; no system shortcut remapping is needed.
 
 See also: [[Command Palette]] for fuzzy navigation, and [[The Interface]] for mouse/drag tab actions.
