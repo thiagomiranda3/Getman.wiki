@@ -125,8 +125,7 @@ variable completion without learning JSON fields.
 
 - Start typing a JSON property name to see suggestions beside the caret. Names
   that start with your text appear first, then matches are ranked by usage.
-- Use **Complete body** — **`Option + Space`** on macOS (in the next release
-  after v1.11.0) or **`Ctrl + Space`** on Windows/Linux — to open suggestions
+- Use **Complete body** — **`Option + Space`** on macOS (since v1.11.1) or **`Ctrl + Space`** on Windows/Linux — to open suggestions
   explicitly.
 - **↑ / ↓** selects a suggestion, **Enter** or **Tab** accepts it, and **Esc**
   closes the menu. Completion replaces the current token while keeping existing

@@ -56,7 +56,7 @@ or `{{` also opens suggestions automatically. JSON field suggestions are
 available in JSON **RAW** bodies and GraphQL **VARIABLES (JSON)**; GraphQL **QUERY**
 text offers variables only. See [[Building Requests]].
 
-**Upcoming release (after v1.11.0):** macOS uses **`Option + Space`** for
+**Since v1.11.1:** macOS uses **`Option + Space`** for
 body completion and variable completion in URL and other fields. Windows and
 Linux use **`Ctrl + Space`**. This replaces the macOS `Cmd + Space` binding,
 which conflicts with Spotlight; no system shortcut remapping is needed.
