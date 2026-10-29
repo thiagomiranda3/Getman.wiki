@@ -12,6 +12,7 @@ on Windows/Linux it's **Ctrl**.
 | **Save to collection** | `Cmd + S` | `Ctrl + S` |
 | **Save all** | `Cmd + Alt + S` | `Ctrl + Alt + S` |
 | **Beautify JSON body** | `Cmd + B` | `Ctrl + B` |
+| **Complete body** | `Cmd + Space` | `Ctrl + Space` |
 | **Command palette** | `Cmd + K` | `Ctrl + K` |
 | **Switch environment** | `Cmd + E` | `Ctrl + E` |
 | **Focus URL bar** | `Cmd + L` | `Ctrl + L` |
@@ -46,5 +47,16 @@ Buttons for the shortcuts above now show their combo right in the tooltip — ho
 ## In-editor shortcuts
 
 The request-body and response code editors also support **`Cmd/Ctrl + F`** to open a find panel. If text is selected when you press it, the selection is pre-filled **and pre-selected** in the find box, so typing or pasting replaces it.
+
+**Complete body** applies while the request-body code editor has focus. It
+opens property-name suggestions in a JSON key position or `{{variable}}`
+suggestions in a variable/value position. **↑ / ↓** moves the selection,
+**Enter** or **Tab** accepts, and **Esc** closes the menu. Typing a property name
+or `{{` also opens suggestions automatically. JSON field suggestions are
+available in JSON **RAW** bodies and GraphQL **VARIABLES (JSON)**; GraphQL **QUERY**
+text offers variables only. See [[Building Requests]].
+
+If macOS captures `Cmd + Space` for Spotlight, remap that system shortcut so
+Getman can receive the combination while the body editor is focused.
 
 See also: [[Command Palette]] for fuzzy navigation, and [[The Interface]] for mouse/drag tab actions.

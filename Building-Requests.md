@@ -115,6 +115,46 @@ A full code editor for free-form text — typically JSON.
 - `{{variables}}` are resolved at send time.
 - `Content-Type` is `application/json` unless you change the row on the HEADERS tab (a header-less raw body is sent as JSON either way, and the generated code says so).
 
+### JSON field completion and syntax feedback
+
+In **RAW** bodies with a JSON `Content-Type` (`application/json` or a type ending
+in `+json`), Getman suggests property names you have previously added while
+editing request bodies. The same assistance is available in the GraphQL
+**VARIABLES (JSON)** editor. GraphQL **QUERY** text and non-JSON raw bodies offer
+variable completion without learning JSON fields.
+
+- Start typing a JSON property name to see suggestions beside the caret. Names
+  that start with your text appear first, then matches are ranked by usage.
+- Use **Complete body** — **`Cmd + Space`** on macOS or **`Ctrl + Space`** on
+  Windows/Linux — to open suggestions explicitly.
+- **↑ / ↓** selects a suggestion, **Enter** or **Tab** accepts it, and **Esc**
+  closes the menu. Completion replaces the current token while keeping existing
+  quotes, colons, and paired braces intact.
+- Type `{{` to suggest environment, collection, and dynamic variables instead.
+  Secret value previews are masked. See [[Environments and Variables]].
+
+The field dictionary is shared across request editors and survives restarts.
+It learns names from nested objects and arrays, including a complete property
+name whose value is still being typed. Opening or restoring a body and moving
+the caret do not increase its counts. During one editor session, a name gains
+usage only when its occurrence count exceeds the highest count already seen;
+undoing or temporarily breaking JSON and fixing it does not count those same
+occurrences again. Additions save after a short pause in typing, with pending
+additions saved when the editor closes. Response bodies are never learned.
+
+Only names and usage counts are stored, never field values. The dictionary
+retains up to **2,000 names**, each at most **255 UTF-8 bytes**. Completion and
+learning are available for bodies up to **1,048,576 UTF-16 units** (roughly one
+million ordinary characters). See [[Data Privacy and Storage]].
+
+If JSON syntax is invalid, an advisory appears below the editor:
+**JSON syntax: … (line …, column …)**. Click it to move the caret to the first
+error. It updates after a short typing pause and **does not block SEND**.
+Complete `{{variables}}` are accepted inside strings or as unquoted values;
+this checks the template's syntax, not whether the resolved values will produce
+valid JSON. Unknown variables are handled by the existing unresolved-variable
+warning beside SEND.
+
 ### FORM (`application/x-www-form-urlencoded`)
 A key/value editor (text only). All non-empty-key rows are URL-encoded into the body, and `Content-Type: application/x-www-form-urlencoded` is set automatically. Names and values support `{{variables}}`.
 

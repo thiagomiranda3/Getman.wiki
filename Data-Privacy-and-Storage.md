@@ -25,12 +25,30 @@ Everything persists in a fast embedded database (Hive). Roughly:
 | **Environments** | Variable sets — [[Environments and Variables]] |
 | **Cookies** | The persistent [[Cookies|cookie jar]] |
 | **Request rules** | Per-request [[Tests and Chaining|assertions & extractions]] |
+| **JSON field dictionary** | Property names and usage counts learned while editing request bodies; shared across editors and restored on launch |
 
 ### When things save
 - **Settings, collections, environments:** immediately on change.
 - **Cookies / rules:** on change.
 - **Tabs:** a few seconds after you stop editing, and on close (so a crash loses at most the last few seconds).
 - **History:** on each send.
+- **JSON field dictionary:** new occurrences after a 200 ms typing pause, with pending additions saved when the body editor closes.
+
+### JSON field dictionary
+
+Body autocomplete learns **property names and counts only**. It does not store
+field values, complete request bodies, or response data in its dictionary.
+Variable suggestions use your existing environment and collection definitions,
+with secret previews masked; their values are not learned as fields.
+
+The dictionary is local to this installation and shared by request editors.
+Opening or restoring a body does not count its existing fields as new usage.
+During each editor session, only an increase above a name's highest observed
+occurrence count adds usage, so undo or temporarily invalid JSON does not count
+the same occurrences again. It retains the **2,000 most-used names**, with
+lexical ordering for equal counts; names exceeding **255 UTF-8 bytes** are
+excluded. Counts stop increasing at one billion. Completion and learning skip
+bodies above **1,048,576 UTF-16 units**. See [[Building Requests]].
 
 ## Where the data lives
 

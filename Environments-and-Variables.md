@@ -35,7 +35,7 @@ They are **not** substituted into: header keys, query-param keys, the HTTP metho
 Open the **environment selector** (top toolbar) → **Manage environments…** to open the Environments dialog.
 
 - **Create:** click **+**; you're prompted for a name (**CREATE**). It starts empty.
-- **Edit:** select an environment to edit its **NAME** and **VARIABLES** (a key/value editor — type in the last row to add another; trash to delete). Every row also gets a **drag handle** to reorder it and a **duplicate button** that inserts a copy directly below (the copy's key gets a `-copy` suffix, incremented until unique — duplicating a secret variable keeps the copy secret too). Changes save immediately.
+- **Edit:** select an environment to edit its **NAME** and **VARIABLES (JSON)** (a key/value editor — type in the last row to add another; trash to delete). Every row also gets a **drag handle** to reorder it and a **duplicate button** that inserts a copy directly below (the copy's key gets a `-copy` suffix, incremented until unique — duplicating a secret variable keeps the copy secret too). Changes save immediately.
 - **Delete:** remove an environment — confirmed first ("Delete environment? Deletes \"&lt;name&gt;\" and its variables."), then a 5-second **UNDO** snackbar restores it exactly as it was. If the deleted environment was the **active** one, Getman switches to **No Environment**; hitting **UNDO** restores it as the active environment too, not just as an entry in the list.
 
 ## The active environment
@@ -61,7 +61,7 @@ This is a third way to change the active environment, alongside the dropdown sel
 
 Beyond environments, **any folder** in your [[Collections]] tree can define its own variables — handy for values that belong to a specific collection or sub-folder (a base URL, an API version) rather than a global environment.
 
-- **Edit them:** open a **folder's** menu (right-click / three-dot on desktop, long-press on phone) → **VARIABLES**. You get the same key/value editor as environments, including per-row **secret** toggles. Press **SAVE** to apply.
+- **Edit them:** open a **folder's** menu (right-click / three-dot on desktop, long-press on phone) → **VARIABLES (JSON)**. You get the same key/value editor as environments, including per-row **secret** toggles. Press **SAVE** to apply.
 - **Scope & inheritance:** a request inherits the merged variables of **every folder on its path** — a variable set on a parent folder is visible to requests in its sub-folders. When the same name is set at more than one level, the **deepest (nearest) folder wins**.
 - **Precedence vs. environments:** the **active environment wins** over collection variables (matching Postman), so collection variables act as built-in defaults an environment can override. Resolution order, highest priority first: **active environment → nearest folder → … → outermost folder → [[#Dynamic variables|dynamic variables]]**.
 - **Secrets:** collection variables support the same **lock / reveal** affordance as environment variables, and are masked the same way on export.
@@ -112,6 +112,40 @@ Hover the mouse over a `{{variable}}` token — in the **URL bar** or in a **par
 - **Unresolved** → *Not defined in &lt;Environment&gt;*, or *No active environment* when none is active.
 
 The popover reads the current active environment, so switching environments updates what you see. (Hovering is a desktop/mouse affordance.)
+
+## Body autocomplete and JSON templates
+
+In the request-body code editor, type `{{` to open variable suggestions beside
+the caret. You can also use **Complete body**: **`Cmd + Space`** on macOS or
+**`Ctrl + Space`** on Windows/Linux. Use **↑ / ↓** to select, **Enter** or **Tab**
+to insert, and **Esc** to dismiss. Suggestions include the active environment,
+inherited collection variables, and dynamic variables. Environment values
+continue to take precedence over collection values, and secret previews stay
+masked. Completion inserts the `{{name}}` token; substitution still happens
+when you send.
+
+JSON syntax feedback in JSON raw bodies and GraphQL **VARIABLES (JSON)** accepts both
+quoted placeholders and complete unquoted placeholders used as values:
+
+```json
+{
+  "name": "{{user}}",
+  "count": {{count}}
+}
+```
+
+This example is a JSON **template**. Its **JSON syntax: … (line …, column …)**
+advisory checks the surrounding syntax without resolving variables or checking
+their resulting types. A variable used as an unquoted value must resolve to
+valid JSON when sent; for example, `count` could resolve to `3`, whereas plain
+text needs JSON quotes. An unquoted placeholder cannot replace a property name
+or arbitrary JSON punctuation.
+
+An undefined variable can still form a valid template. The warning beside SEND
+reports unresolved names separately, and neither warning prevents sending.
+JSON property-name suggestions store names and counts only; request values and
+variable values are not added to that dictionary. See [[Building Requests]]
+for field learning and size limits.
 
 ## Unresolved-variable warning
 
