@@ -51,6 +51,15 @@ can't safely download an update itself while unsigned, so it hands that off
 to your browser. Once the **`.dmg`** finishes downloading, mount it and drag
 **Getman** onto the **Applications** folder to replace your installed copy.
 
+**Upcoming release (after v1.11.0):** after **UPDATE NOW** successfully opens
+the installer link in your default browser (Chrome if that is your default),
+Getman saves your open tabs and closes automatically so you can replace the
+app. The browser continues downloading independently. The shutdown happens
+when the operating system accepts the link; Getman cannot observe the
+browser's download progress. If the browser cannot be opened, or Getman can
+only open the release page because no installer asset was found, it stays
+open. **LATER** and **SKIP THIS VERSION** do not close the app.
+
 ### Windows / Linux
 
 **UPDATE NOW** first opens a confirmation box titled **CLOSE AND UPDATE?**,
