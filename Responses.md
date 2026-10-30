@@ -44,9 +44,9 @@ In the **PRETTY** viewer, JSON objects and arrays can also be folded — click t
 ### Actions
 - **Find** (magnifier icon) — see [Find in response](#find-in-response) above.
 - **Word wrap** (wrap-text icon) — toggles soft-wrapping in the PRETTY/RAW editor (text modes only; TREE has no concept of wrapping so the toggle is hidden there). A session-only preference per tab.
-- **Copy** (copy icon) — copies the exact body text to the clipboard ("Response copied").
+- **Copy** (copy icon) — copies the full displayed body text to the clipboard ("Response copied"). While JSON formatting is still running, it copies the current raw response; it never uses an empty editor or the previous response.
 - **Copy as bug report** (bug icon) — copies a ready-to-paste markdown bundle: the resolved request as a `curl` command, the response status/duration/size, headers, and the body (truncated at 50 KB with a note if it's bigger). Any variable flagged **secret** is masked as `•••` wherever it's interpolated (URL, headers, auth, body) — never the real value. Only shown once a response exists.
-- **Save response to file** (save icon) — opens a save dialog (default `response.json`); allowed extensions are **`.json`** and **`.txt`**. Saves the verbatim body.
+- **Save response to file** (save icon) — opens a save dialog (default `response.json`); allowed extensions are **`.json`** and **`.txt`**. Saves the full displayed body text, using the current raw response while formatting is still running.
 - **Compare response** — diffs this response against an earlier response from this tab (**PREVIOUS RESPONSES (this tab)**), a saved example, or a recent matching history entry. Shown only when a response exists; disabled when there's nothing to compare against. See [[Response Diff]].
 - **Save as example** (bookmark icon) — only shown when the tab is **linked to a saved request** and a response exists. Captures the request + response as a reusable [[Collections|example]] under that collection node. You're prompted for a name (default like `200 · 14:32`).
 
