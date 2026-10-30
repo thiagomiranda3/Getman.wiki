@@ -123,8 +123,12 @@ editing request bodies. The same assistance is available in the GraphQL
 **VARIABLES (JSON)** editor. GraphQL **QUERY** text and non-JSON raw bodies offer
 variable completion without learning JSON fields.
 
-- Start typing a JSON property name to see suggestions beside the caret. Names
-  that start with your text appear first, then matches are ranked by usage.
+- Start typing a JSON property name **with or without quotes** to see
+  suggestions beside the caret. For example, accepting `sessionId` after typing
+  `sess` inserts `"sessionId": `. If you already typed the opening quote,
+  Getman completes the name without duplicating quotes. Existing colons and
+  values are preserved. Names that start with your text appear first, then
+  matches are ranked by usage. This applies to property names, not JSON values.
 - Use **Complete body** — **`Option + Space`** on macOS (since v1.11.1) or **`Ctrl + Space`** on Windows/Linux — to open suggestions
   explicitly.
 - **↑ / ↓** selects a suggestion, **Enter** or **Tab** accepts it, and **Esc**
