@@ -8,7 +8,7 @@ After a send, the response panel shows the result. At the top sit three chips:
 
 Once a tab has more than one recent response, a **HISTORY** dropdown joins the chips — see [Response history (time-travel)](#response-history-time-travel).
 
-Below them are four tabs: **BODY · HEADERS · COOKIES · TESTS**. While a request is in flight you'll see a loading skeleton; before any send, an empty "no response yet" state.
+Below them are five tabs: **BODY · HEADERS · COOKIES · TESTS · CONSOLE**. A new send keeps the previous response and selected response tab visible. The loading skeleton appears when there is no previous response; before any send, an empty "no response yet" state. A script failure opens **CONSOLE** automatically so its diagnostic is visible.
 
 ## Find in response
 
