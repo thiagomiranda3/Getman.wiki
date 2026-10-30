@@ -4,6 +4,11 @@ HTTP requests support JavaScript in **SCRIPTS**, with **PRE-REQUEST** and
 **POST-RESPONSE** editors and an **ENABLED** switch for each stage. Choose an example from the
 dropdown and press **INSERT**; **HELP** describes the API. Scripts execute only when you send a request, inside an isolated QuickJS runtime.
 
+**SCRIPT HELP** groups the reference into **WHEN SCRIPTS RUN**, **VARIABLES**,
+**REQUEST & RESPONSE**, **JWT & TESTS** and **LIMITS PER STAGE**. Its desktop
+dialog keeps a readable width; scroll the content in shorter windows. On narrow
+windows it opens as a full-screen reference, with **BACK** and **CLOSE** controls.
+
 ## JWT session data in a payload
 
 Select an environment containing `access_token`, then put this in PRE-REQUEST:
