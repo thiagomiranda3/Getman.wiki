@@ -23,7 +23,7 @@ This wiki documents **every feature** and how to use it. Use the sidebar (→) o
 | **[[Responses]]** | Pretty/raw JSON viewer, headers, cookies, test results, metadata, copy/save, large-body handling |
 | **[[Collections]]** | Folders, drag-and-drop, favorites, descriptions, saved request/response examples |
 | **[[Environments and Variables]]** | `{{variables}}`, dynamic variables, secret/masked values, live highlighting |
-| **[[Tests and Chaining]]** | No-code assertions and value extraction → write back to environment |
+| **[[JavaScript Scripts]]** | QuickJS pre-request/post-response scripts, tests, JWT decoding and environment captures |
 | **[[History]]** | Automatic, de-duplicated request history |
 | **[[Cookies]]** | Persistent per-domain cookie jar + manager dialog |
 | **[[Realtime WebSocket and SSE]]** | WebSocket sessions and Server-Sent Events |

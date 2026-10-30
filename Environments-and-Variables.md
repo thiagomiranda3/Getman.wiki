@@ -153,4 +153,8 @@ Next to the SEND button, a small warning chip appears whenever the active reques
 
 ## Capturing values automatically
 
-You can extract values from one response into environment variables to chain requests together — see **[[Tests and Chaining]]**.
+You can extract values from one response into environment variables to chain requests together — see **[[JavaScript Scripts]]**.
+
+## Script variable captures
+
+[[JavaScript Scripts]] provides temporary `gm.variables` overlays and persistent `gm.environment` patches. Patches target the environment captured at SEND and commit before the next request; changing the selected environment does not redirect an in-flight script.

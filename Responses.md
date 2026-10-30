@@ -31,8 +31,7 @@ A **PRETTY / RAW / TREE** toggle sits above the viewer. **PRETTY** formats and s
 **TREE** shows the JSON as a foldable tree: click any object/array row to collapse or expand it (the first level opens automatically). Each row has a **⋮** menu (appears on hover) with:
 
 - **Copy value** — the scalar value, or the whole sub-tree as JSON for an object/array.
-- **Copy path** — the node's JSONPath (e.g. `$.user.addresses[0].zip`), ready to paste into an extraction rule.
-- **Extract to {{var}}** — creates an [[Tests and Chaining|extraction rule]] for that path in one click (a starting variable name is filled in from the key; refine it in the **RULES** tab). The rule runs on every subsequent send.
+- **Copy path** — the node's JSONPath (e.g. `$.user.addresses[0].zip`), ready to use with `gm.response.lookup(path)` in a script.
 
 Above the tree, a toolbar offers:
 
@@ -104,14 +103,13 @@ Parses the response's `Set-Cookie` header(s) and lists each cookie with its name
 
 Same toolbar as HEADERS: a magnifier-toggled **filter field** (name/value match) and a **COPY ALL** button that copies every cookie regardless of the active filter. Hover a row for the same **copy-value** icon.
 
-## TESTS tab
+## TESTS and CONSOLE tabs
 
-Shows the results of any [[Tests and Chaining|assertions and extractions]] configured in the RULES tab:
-
-- A **pass/fail summary** badge (`{passed} / {total} PASSED`, green or red).
-- Per-assertion rows: ✓/✗, a label like `status = 200`, and the actual value found.
-- A **CAPTURED** section listing extracted variables: `{{name}} = value` (or `{{name}} — not found`).
-- If you have no rules: "NO RULES — ADD EXTRACTIONS OR ASSERTIONS IN THE RULES TAB".
+**TESTS** displays named [[JavaScript Scripts|JavaScript tests]] with their stage,
+pass/fail summary and assertion details. **CONSOLE** displays bounded logs and
+script errors. Both remain available when a pre-request script fails before an
+HTTP response exists. Click a diagnostic to open its stage and source location.
+Known secret values are masked in both views. Results are transient per execution.
 
 ## Response history (time-travel)
 

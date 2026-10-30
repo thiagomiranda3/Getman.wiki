@@ -15,7 +15,7 @@
 
 **Variables & automation**
 - [[Environments and Variables]]
-- [[Tests and Chaining]]
+- [[JavaScript Scripts]]
 
 **More features**
 - [[History]]

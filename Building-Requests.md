@@ -183,3 +183,7 @@ Send the raw bytes of a single file. Click **CHOOSE FILE** / **CHANGE FILE** to 
 ## What gets resolved at send time
 
 Variables are substituted into: the URL, query-param **values**, header **values**, the body, and auth credentials. Keys (header/param names) and the method are **not** substituted. History stores the **un-resolved** request so you can re-send it under a different environment. Details: [[Environments and Variables]].
+
+## JavaScript preparation and checks
+
+Open **SCRIPTS** for **PRE-REQUEST** and **POST-RESPONSE** JavaScript, including JWT session payloads. See [[JavaScript Scripts]] for runnable examples, trust and limits.

@@ -33,3 +33,5 @@ Pick a target and the preview updates instantly. **COPY** puts it on the clipboa
 ## Adding more targets
 
 New targets are easy to add in the codebase (each is a small formatter; the export dialog lists them automatically). If you'd like another language, open an issue or PR — see [[Building from Source]].
+
+Requests with enabled scripts show **Scripts not included** in generated output. Generation never runs scripts or embeds their resolved payloads.

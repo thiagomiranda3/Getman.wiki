@@ -24,12 +24,14 @@ Everything persists in a fast embedded database (Hive). Roughly:
 | **Collections** | Saved folders/requests + [[Collections|examples]] |
 | **Environments** | Variable sets — [[Environments and Variables]] |
 | **Cookies** | The persistent [[Cookies|cookie jar]] |
-| **Request rules** | Per-request [[Tests and Chaining|assertions & extractions]] |
+| **Request scripts** | [[JavaScript Scripts|Source and enabled flags]] travel with requests; execution results and console are transient |
+| **Script trust** | Local approvals for exact request source; never shared or exported |
 | **JSON field dictionary** | Property names and usage counts learned while editing request bodies; shared across editors and restored on launch |
 
 ### When things save
 - **Settings, collections, environments:** immediately on change.
-- **Cookies / rules:** on change.
+- **Cookies / script trust:** on change.
+- **Scripts:** saved with the containing tab/request; follow its save timing.
 - **Tabs:** a few seconds after you stop editing, and on close (so a crash loses at most the last few seconds).
 - **History:** on each send.
 - **JSON field dictionary:** new occurrences after a 200 ms typing pause, with pending additions saved when the body editor closes.

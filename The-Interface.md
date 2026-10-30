@@ -8,7 +8,7 @@ panels and how the layout changes.
 - **Tab bar** (top) — one tab per open request, grouped into [[Panels]] you switch between via the **panel selector** at its left. Click `+` — or **double-click an empty area of the tab bar** — for a new tab, drag to reorder, click the `×` (or `Cmd/Ctrl+W`) to close. A dirty marker shows unsaved changes.
 - **Environment selector** (top-right) — pick the active [[Environments and Variables|environment]] (or "No Environment").
 - **Side menu** (left, on wide screens) — two tabs: **COLLECTIONS** and **HISTORY**. Its header has **NEW FOLDER** and **SETTINGS** buttons and the **GETMAN** title.
-- **Request panel** — the URL bar plus the **PARAMS / HEADERS / BODY / AUTH / RULES** tabs.
+- **Request panel** — the URL bar plus the **PARAMS / HEADERS / BODY / AUTH / SCRIPTS** tabs.
 - **Response panel** — status/time/size, plus the **BODY / HEADERS / COOKIES / TESTS** tabs.
 
 ## Responsive layouts
@@ -34,7 +34,7 @@ After you let go, the new size is persisted to [[Settings]].
 ## Tabs in depth
 
 - Each tab keeps its own request **and** its last response.
-- The request panel's **PARAMS / AUTH / HEADERS / BODY / RULES** strip keeps **one selection for the whole workspace**: pick BODY in one tab and every tab shows BODY until you pick another section. (Resets to PARAMS on restart.)
+- The request panel's **PARAMS / AUTH / HEADERS / BODY / SCRIPTS** strip keeps **one selection for the whole workspace**: pick BODY in one tab and every tab shows BODY until you pick another section. (Resets to PARAMS on restart.)
 - Tabs persist across restarts (saved a few seconds after you stop editing, and on close). After a restart no tab is left in a "sending" state.
 - Up to 5 tab views stay "live" in memory at once for instant switching; older ones are rebuilt on demand without losing saved state.
 - A tab can be **linked** to a saved collection request (saving updates that request) or **unlinked** (a scratch tab — e.g. one opened from [[History]] or a saved [[Collections|example]]).

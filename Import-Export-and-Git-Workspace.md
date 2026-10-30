@@ -96,3 +96,7 @@ see [[Version Control]].
 - **Share with Postman users / one-off handoff:** Postman export.
 - **Version-control collections with your team / review in PRs:** git workspace.
 - **Move quickly between machines you own:** either works; the workspace keeps history in git.
+
+## Scripts in shared requests
+
+Workspace files include request-owned script source and per-stage enablement. Postman round-trip stores Getman source in inert `x-getman-scripts`; it is not an executable Postman event. Collections containing external Postman events are rejected atomically with their location, including folder and collection events. Getman does not translate `pm.*`. Local script trust and execution logs/results are never exported. Diff/merge handles each stage independently and never concatenates conflicting code.
