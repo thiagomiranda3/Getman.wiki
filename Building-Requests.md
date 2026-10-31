@@ -115,6 +115,31 @@ A full code editor for free-form text — typically JSON.
 - `{{variables}}` are resolved at send time.
 - `Content-Type` is `application/json` unless you change the row on the HEADERS tab (a header-less raw body is sent as JSON either way, and the generated code says so).
 
+### Large code-editor bodies (next source build)
+
+Large request bodies and GraphQL variables load with a progress indicator
+while the desktop app prepares the editor. **Beautify** also prepares large
+formatted documents in the background; a newer edit wins if you keep typing
+while formatting is in progress.
+
+To keep very long minified lines manageable, code editors skip syntax and
+variable colors on lines longer than **8,192 characters**, and normally display
+only the first **16,384 characters** of a line followed by an ellipsis. The
+complete text is retained for copying, saving and sending; this is not a
+request-size limit. **Beautify** can split JSON into shorter lines, although
+an individual very long JSON string remains a long line.
+
+For documents containing a line longer than the preview limit, **Find** opens
+a search preview. It searches the complete text and shows a small region
+around each match, including matches beyond the visible prefix. Close search
+(or press **Esc**) to resume editing. Selected text prefills this search field
+only when the selection is at most 1,024 characters.
+
+These limits also apply to other views using the shared code editor. Browser
+builds do not gain desktop isolate parallelism automatically. These changes
+reduce heavy editor work; they do not guarantee that every operation is
+instantaneous.
+
 ### JSON field completion and syntax feedback
 
 In **RAW** bodies with a JSON `Content-Type` (`application/json` or a type ending
