@@ -51,3 +51,14 @@ Head to **[[The Interface]]** for a tour of the panels, tabs, side menu, and how
 ## Where your data lives
 
 Everything you do is saved **locally** and instantly (tabs are debounced; collections/settings/environments save immediately). Nothing is uploaded. See [[Data Privacy and Storage]].
+
+## Startup (next source build)
+
+Getman shows a loading window using your saved theme, dark mode and compact
+mode before restoring the rest of your session. Request controls become
+available after stored cookies, environments and local data are ready. No
+setting needs to be enabled. Audio/video support initializes when first used.
+
+If startup fails after the loading window appears, it shows
+**Unable to start Getman. Please restart the app.** Your saved data is not
+cleared automatically.
