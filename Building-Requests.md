@@ -115,7 +115,7 @@ A full code editor for free-form text — typically JSON.
 - `{{variables}}` are resolved at send time.
 - `Content-Type` is `application/json` unless you change the row on the HEADERS tab (a header-less raw body is sent as JSON either way, and the generated code says so).
 
-### Large code-editor bodies (next source build)
+### Large code-editor bodies (v1.12.1 and later)
 
 Large request bodies and GraphQL variables load with a progress indicator
 while the desktop app prepares the editor. **Beautify** also prepares large

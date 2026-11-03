@@ -52,7 +52,7 @@ Head to **[[The Interface]]** for a tour of the panels, tabs, side menu, and how
 
 Everything you do is saved **locally** and instantly (tabs are debounced; collections/settings/environments save immediately). Nothing is uploaded. See [[Data Privacy and Storage]].
 
-## Startup (next source build)
+## Startup (v1.12.1 and later)
 
 Getman shows a loading window using your saved theme, dark mode and compact
 mode before restoring the rest of your session. Request controls become
