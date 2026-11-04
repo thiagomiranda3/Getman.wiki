@@ -54,6 +54,7 @@ Bring in existing **Postman v2.1** collections and environments.
 - Body types are preserved: `raw`, `urlencoded`, `formdata` (multipart, including file rows), and `file` (binary).
 - **Collection & folder variables** are imported from the Postman `variable` arrays (collection-level and per-folder); `secret`-typed values come in masked. See [[Environments and Variables#Collection variables]].
 - Only Postman **v2.1** schema is accepted; malformed files are rejected with a clear error.
+- Empty pre-request/test hooks exported by Postman (for example, `script.exec: [""]`) do not block import. Hooks with missing or whitespace-only source are ignored. Actual Postman scripts remain unsupported.
 - Postman exports leave its auto-generated `Content-Type` out; the import adds the row the body implies (the raw editor's language hint — json / xml / html / javascript / text — is honoured), so the HEADERS tab and generated code show it.
 
 ## Postman export
@@ -99,4 +100,4 @@ see [[Version Control]].
 
 ## Scripts in shared requests
 
-Workspace files include request-owned script source and per-stage enablement. Postman round-trip stores Getman source in inert `x-getman-scripts`; it is not an executable Postman event. Collections containing external Postman events are rejected atomically with their location, including folder and collection events. Getman does not translate `pm.*`. Local script trust and execution logs/results are never exported. Diff/merge handles each stage independently and never concatenates conflicting code.
+Workspace files include request-owned script source and per-stage enablement. Postman round-trip stores Getman source in inert `x-getman-scripts`; it is not an executable Postman event. Empty Postman event placeholders are ignored. Events containing script code, external source references or malformed data are rejected atomically with `Postman scripts are not supported` and their location, including folder and collection events. Getman does not translate `pm.*`. Local script trust and execution logs/results are never exported. Diff/merge handles each stage independently and never concatenates conflicting code.
