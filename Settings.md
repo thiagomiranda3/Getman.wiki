@@ -13,12 +13,23 @@ full-screen with the same tabs along the top.
 
 | Setting | Type | Default | What it does |
 |---------|------|---------|--------------|
+| **LANGUAGE** | dropdown | System default | Choose **English**, **Español**, or **Português**. The interface changes immediately and Getman remembers your choice on this device. |
 | **HISTORY LIMIT** | number | 100 | Max [[History]] entries kept; lowering it trims older ones. |
 | **SAVE RESPONSE** | toggle | off | Store response bodies in history (not just request metadata). |
 | **ALWAYS PRETTIFY LARGE RESPONSES** | toggle | off | Auto-format large [[Responses|response]] bodies. Formatted output over ~3 MB uses a virtualized viewer without syntax highlighting. |
 | **RESPONSE HISTORY (PER TAB)** | number | 5 | How many recent responses to keep per tab for [[Responses#response-history-time-travel|time-travel]]. Set to **0** to turn it off (max 50). |
 | **SAVE LARGE RESPONSES IN HISTORY** | toggle | on | When off, responses over ~512 KB are kept in history as metadata only (no body), to bound storage. |
 | **CHECK FOR UPDATES ON STARTUP** | toggle | on | Check GitHub for a newer version at launch and prompt if one's found. **Desktop only.** See [[Auto-Update]]. |
+
+On first launch, **System default** uses the first supported language in your
+system preferences. Regional variants work too, so Brazilian Portuguese and
+European Portuguese both use **Português**. If none of your preferred
+languages is supported, Getman uses English. Select **System default** again
+to follow changes to your system language.
+
+In Spanish, open **CONFIGURACIÓN → GENERAL → IDIOMA** and select **Idioma del sistema**.
+In Portuguese, open **CONFIGURAÇÕES → GERAL → IDIOMA** and select **Padrão do sistema**.
+The native macOS menu follows the system language at launch.
 
 The General tab also has an **UPDATES** row showing the current version with a
 **CHECK FOR UPDATES** button for an on-demand check (desktop only) — see
