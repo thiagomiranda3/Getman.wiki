@@ -18,6 +18,16 @@ Collections cannot hold auth yet, so today this option sends the request **witho
 - Adds `Authorization: Bearer <token>`.
 - Skipped if the token resolves to empty, or if you already set an `Authorization` header by hand.
 
+### OAuth 2.0
+
+1. Enter the request URL, open **AUTH**, select **OAuth 2.0** and choose a **Grant type**.
+2. Enter the **Token URL**, **Client ID** and any scopes separated by spaces. Use HTTPS for provider endpoints. HTTP is allowed for loopback development.
+3. For **Client credentials**, use a secret variable such as `{{client_secret}}` in **Client secret**. Literal credentials are saved with the request. **Client authentication** selects **Basic header** or **Request body**.
+4. For **Authorization code (PKCE)** on desktop, also enter the **Authorization URL** and register the exact **Callback URL** with your provider. The default is `http://127.0.0.1:8765/callback`. Use a free local port. Public clients can leave the secret empty. Sign in through the system browser and return to Getman.
+5. Choose **Get token** to test the exchange or simply **SEND**. An enabled manual `Authorization` header overrides automatic authentication on send.
+
+Getman keeps issued tokens in memory for the request, destination and credentials. When a token expires, the next send refreshes it or requests a new grant. **Forget token** clears the local session for this request. It does not revoke credentials at the provider. Use it if your provider invalidates a token early.
+
 ### BASIC AUTH
 - **USERNAME** and **PASSWORD** fields (password is obscured with a reveal toggle).
 - Adds `Authorization: Basic <base64(username:password)>` (UTF-8).

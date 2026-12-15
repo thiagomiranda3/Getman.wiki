@@ -13,7 +13,9 @@ A dropdown next to the URL selects the HTTP method. Supported methods:
 
 ## URL bar
 
-Type a full URL (`https://api.example.com/users`) into the URL field. The field:
+Enter a URL with or without a scheme. For example, `api.example.com/users` uses HTTPS and `localhost:3000/users` uses HTTP. Getman chooses after resolving variables and preserves the original text. HTTP is the default for loopback, private and link-local IPs, local names ending in .localhost or .local, and port 80. Port 443 uses HTTPS. An explicit scheme always wins. Getman never retries using another scheme.
+
+The field:
 
 - **Highlights `{{variables}}`** live — resolved variables in one colour, unknown ones in a warning colour. See [[Environments and Variables]].
 - **Keeps your cursor stable** when the app echoes edits back (so typing never jumps).
@@ -24,6 +26,18 @@ Type a full URL (`https://api.example.com/users`) into the URL field. The field:
 ### URL autocomplete
 
 Type **3 or more characters** and a dropdown offers whole-URL suggestions pulled from your [[History|history]] and saved [[Collections|collection]] requests — prefix matches (URL starts with what you typed) are listed above plain substring matches, duplicates are collapsed, and a suggestion identical to what you've already typed is never shown. **↑ / ↓** to move the highlight, **Enter** or **Tab** to accept (replaces the whole field), **Esc** to dismiss. This is separate from — and never interferes with — the `{{variable}}` autocomplete: while your cursor sits inside an in-progress `{{` token, variable suggestions take over instead.
+
+### Smart Paste
+
+Paste into the HTTP URL field or use **Smart Paste** from the [[Command Palette]]. Review the suggested change and choose **Apply**. Nothing is sent automatically.
+
+- JSON objects and arrays replace the raw **BODY** and keep the HTTP method.
+- A JWT or `Bearer …` configures **AUTH** and removes a conflicting Authorization header.
+- Header lines merge into **HEADERS**. A query like `?tag=a&tag=b` updates **PARAMS** and preserves repeated keys. Matching fields are replaced.
+- A block of `.env` assignments prompts for a new environment name. Review which keys are marked secret before sharing.
+- OpenAPI and Swagger documents open the import preview.
+
+Ordinary text pastes at the current URL selection. Pasting cURL directly into the URL field continues to replace the entire request immediately.
 
 ### Paste a cURL command
 
@@ -38,7 +52,7 @@ Paste any command starting with `curl ` directly into the URL field. Getman runs
 - `-b` / `--cookie` becomes a `Cookie` header.
 - Flags it doesn't model (`-A`, `-e`, `-o`, `-x`, `--compressed`, `-s`, `-L`, …) are skipped gracefully.
 
-After parsing, a JSON body is auto-beautified for you. If the text isn't a valid cURL command, it's treated as a normal URL edit.
+After parsing, a JSON body is auto-beautified for you. An invalid pasted cURL command shows an error.
 
 ## PARAMS tab
 

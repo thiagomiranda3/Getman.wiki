@@ -19,7 +19,7 @@ This wiki documents **every feature** and how to use it. Use the sidebar (→) o
 | Area | Highlights |
 |------|-----------|
 | **[[Building Requests]]** | Tabbed workspace, 5 HTTP methods, query/header/body editors, 5 body types, cURL paste |
-| **[[Authentication]]** | Bearer, Basic, API key (header or query), inherit-from-parent |
+| **[[Authentication]]** | OAuth 2.0, Bearer, Basic, API key (header or query), inherit-from-parent |
 | **[[Responses]]** | Pretty/raw JSON viewer, headers, cookies, test results, metadata, copy/save, large-body handling |
 | **[[Collections]]** | Folders, drag-and-drop, favorites, descriptions, saved request/response examples |
 | **[[Environments and Variables]]** | `{{variables}}`, dynamic variables, secret/masked values, live highlighting |

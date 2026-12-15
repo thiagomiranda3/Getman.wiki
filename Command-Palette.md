@@ -9,6 +9,7 @@ Enter to run **Pin tab**. The list adapts to the active tab and panel.
 
 - **New tab**, **New panel**, **NEW FOLDER** and **Import cURL** create items.
   Importing opens an editable tab without sending the request.
+- **Smart Paste** reads the clipboard and offers to apply recognized content to the active tab. See [[Building Requests#Smart Paste]].
 - **Reopen closed tab**, **DUPLICATE**, **Pin tab**, **Unpin tab**,
   **Split view** and **Exit split view** manage editors.
 - **Send request** sends the active request. **Save all** saves changed

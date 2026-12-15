@@ -46,6 +46,8 @@ its requests. A summary line shows how many environments will be created. Use
 
 ## Postman import
 
+OAuth 2.0 client credentials and authorization code settings can be imported. Review the callback and configure PKCE for authorization code. Postman exports preserve secret variable references and omit literal OAuth client secrets and session tokens.
+
 Bring in existing **Postman v2.1** collections and environments.
 
 - **Collections:** in the COLLECTIONS tab, open the **IMPORT** (upload) menu and choose **FROM POSTMAN**, then pick one or more `.json` files. Each file is parsed and added; failures are reported per file.
