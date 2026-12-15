@@ -82,9 +82,27 @@ Getman reads the files at send time and applies them to the TLS connection. The 
 
 ## Workspace
 
-The **WORKSPACE** tab holds a single control:
+Use **WORKSPACE** for local backups and Git workspace settings.
 
 - **Workspace settings** — configure a [[Import Export and Git Workspace|git-friendly workspace]] folder (desktop only) that mirrors your collections to readable JSON files.
+
+### Workspace backup
+
+1. Choose **Create backup** and confirm a password of at least eight characters.
+2. Save the encrypted `.getman` file. Keep the password separately. Getman
+   cannot recover a forgotten password.
+3. On the destination, choose **Restore backup**, select the file, enter its
+   password and confirm replacement. Only restore files you trust.
+4. Quit and reopen Getman. The restore replaces local data, including changes
+   made between confirmation and quitting. Before quitting you can use
+   **Cancel pending restore** to keep the current data.
+
+The file includes collections, examples, scripts, environments and secrets,
+history, panels, tabs, persisted responses, settings, cookies and learned
+JSON field names. Save a backup of the destination first if you need its
+current data. Git folder access, client certificates, external file contents
+and previous script approvals are excluded. Reconnect local files and review
+scripts on the new device.
 
 ## Other persisted preferences
 

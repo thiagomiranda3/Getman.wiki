@@ -12,6 +12,14 @@ telemetry — nothing you do is uploaded anywhere.
 
 The only network traffic Getman makes is the HTTP/WebSocket/SSE requests **you** send.
 
+## Portable backups
+
+[[Settings#workspace-backup|Workspace backup]] creates a password-encrypted
+file that includes cookies and secret values. During a confirmed restore,
+Getman stages the verified data in local Hive storage until next launch or
+cancellation. The password is never saved. The local database uses its
+usual device storage protection.
+
 ## What's stored locally
 
 Everything persists in a fast embedded database (Hive). Roughly:

@@ -10,6 +10,15 @@ Once a tab has more than one recent response, a **HISTORY** dropdown joins the c
 
 Below them are five tabs: **BODY · HEADERS · COOKIES · TESTS · CONSOLE**. When the previous execution has no script error, a new send keeps the previous response and selected response tab visible. The loading skeleton appears when there is no previous response; before any send, an empty "no response yet" state. A script failure opens **CONSOLE** automatically so its diagnostic is visible.
 
+## Timing waterfall
+
+Click the duration next to the chart icon to open **Timing waterfall**.
+The bars show each completed redirect, the final request up to the response
+headers, and the time to read the body. The headers interval includes
+connection setup, upload and server wait. Getman has no separate DNS, TCP
+or TLS measurements. Older responses without measurements show only the
+total. The waterfall follows the selected response in the timeline.
+
 ## Find in response
 
 A magnifier button opens find wherever you're looking — it adapts to whatever mode the BODY tab is in:

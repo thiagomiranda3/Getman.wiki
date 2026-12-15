@@ -40,12 +40,27 @@ After you let go, the new size is persisted to [[Settings]].
 - A tab can be **linked** to a saved collection request (saving updates that request) or **unlinked** (a scratch tab — e.g. one opened from [[History]] or a saved [[Collections|example]]).
 - **Hover a tab** (desktop) for a moment and a tooltip appears showing the tab's name on top and, beneath it in a lighter color, its full URL — handy when several tabs share a similar title or the title is truncated.
 
+### Pinning and split view
+
+Right-click a tab and choose **Pin tab**. Pinned tabs stay at the start of
+their panel, survive restarts and are skipped by bulk tab closes. Click the
+pin to **Unpin tab**. A single explicit close or closing the whole panel
+still closes a pinned tab. The compact tab switcher also has a pin button.
+
+With two or more tabs in the same panel, right-click a second tab and choose
+**Split view**. Selecting this on the active tab pairs it with the next tab.
+Click inside either editor to direct shortcuts to it. Each side can show a
+different section. Selecting another tab replaces the focused side.
+**Exit split view** returns to one editor and keeps both tabs open. Closing
+or moving a member of the pair or switching panels ends the split. Phone
+widths show one editor.
+
 ### Tab actions
 
 Right-click a tab (desktop) for: **CLOSE**, **CLOSE OTHERS**, **CLOSE TO THE LEFT**, **CLOSE TO THE RIGHT**, **CLOSE SAVED TABS**, **REOPEN CLOSED TAB**, **DUPLICATE**, **COPY URL**, **REVERT CHANGES** (dirty linked tabs only), and **MOVE TO PANEL** (see [[Panels]]). Bulk closes (others / to the left / to the right) warn first when any affected tab has unsaved changes, just like closing a single dirty tab. Keyboard: see [[Keyboard Shortcuts]].
 
-- **CLOSE SAVED TABS** bulk-closes every tab in the current panel that has no unsaved changes, onto the reopen stack below — never a confirmation, since nothing dirty is at risk.
-- **REOPEN CLOSED TAB** (`Cmd/Ctrl + Shift + T`) restores the most recently closed tab, exactly as it was. Getman remembers the **last 10** closed tabs (in memory only — the stack doesn't survive an app restart); the menu item and shortcut are simply no-ops once the stack is empty.
+- **CLOSE SAVED TABS** bulk-closes every unpinned tab in the current panel that has no unsaved changes, onto the reopen stack below — never a confirmation, since nothing dirty is at risk.
+- **REOPEN CLOSED TAB** (`Cmd/Ctrl + Shift + T`) restores the most recently closed tab, exactly as it was. Getman remembers the **last 10** closed tabs (in memory only — the stack doesn't survive an app restart); the empty panel and the [[Command Palette]] also offer **Reopen closed tab** while there is a tab to restore.
 - **REVERT CHANGES** only appears on a **dirty, collection-linked** tab. It confirms ("REVERT CHANGES? Discard unsaved changes to this request?") then discards your edits back to the saved version.
 
 ### Save all

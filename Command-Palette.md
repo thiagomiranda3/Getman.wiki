@@ -2,10 +2,24 @@
 
 A fast, keyboard-first way to jump anywhere. Open it with **`Cmd/Ctrl + K`**.
 
+## Run an action
+
+Type **`>`** to see just the actions. For example, type `>pin` and press
+Enter to run **Pin tab**. The list adapts to the active tab and panel.
+
+- **New tab**, **New panel**, **NEW FOLDER** and **Import cURL** create items.
+  Importing opens an editable tab without sending the request.
+- **Reopen closed tab**, **DUPLICATE**, **Pin tab**, **Unpin tab**,
+  **Split view** and **Exit split view** manage editors.
+- **Send request** sends the active request. **Save all** saves changed
+  requests linked to collections.
+- **SETTINGS** and **Keyboard shortcuts** open their respective dialogs.
+
 ## What it searches
 
-The search box hint reads **"Jump to a request, history entry, environment, or theme…"**. Type to fuzzy-match across:
+The search box hint reads **"Search or type > for actions…"**. Type to fuzzy-match across:
 
+- **Open tabs** — select a result to activate its tab and panel.
 - **Saved requests** (from [[Collections]]) — the subtitle shows the folder path; selecting one opens it in a tab. These now also match on the request's **HTTP method and URL**, not just its name and folder path — so typing `POST users` or part of the URL finds it.
 - **History entries** (from your request [[History]]) — each shows under a **History** tag; selecting one opens it as a **new, unlinked tab** (so re-sending it never overwrites a saved request, and `{{variables}}` stay unresolved for re-sending under a different environment).
 - **Environments** (plus a synthetic **No Environment**) — selecting one switches the active [[Environments and Variables|environment]].
