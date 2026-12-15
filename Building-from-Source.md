@@ -6,8 +6,10 @@ at **[`docs/BUILD.md`](https://github.com/thiagomiranda3/Getman/blob/master/docs
 
 ## Prerequisites
 
-- **Flutter `3.41.6`**, pinned via `.fvmrc`. Use [FVM](https://fvm.app) so your toolchain matches CI exactly.
-- A platform toolchain for whatever you build: **Xcode** (macOS), **Visual Studio 2022 + "Desktop development with C++"** (Windows), or `clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev` (Linux).
+- **Flutter `3.44.4`**, pinned via `.fvmrc`. Use [FVM](https://fvm.app) so your toolchain matches CI exactly.
+- A platform toolchain for whatever you build: **Xcode and CocoaPods** (macOS), **Visual Studio 2022 + "Desktop development with C++"** (Windows), or `clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev` (Linux).
+
+New macOS builds require **macOS 12 (Monterey) or later** to run. On Xcode 27, Getman checks each architecture of a universal build separately. The commands below work without a temporary xcconfig or a manual wrapper.
 
 ## Quick start
 

@@ -9,7 +9,7 @@ Getman ships as a native binary per platform. Grab the latest from the
 
 | Platform | File | How to install |
 |----------|------|----------------|
-| **macOS** (Apple Silicon) | `getman-vX.Y.Z-macos-arm64.zip` | Unzip, drag `getman.app` into `/Applications`. |
+| **macOS 12+** (Apple Silicon) | `getman-vX.Y.Z-macos-arm64.dmg` | Open the disk image and drag `getman.app` into `/Applications`. |
 | **Windows** (x64) | `getman-vX.Y.Z-windows-x64.zip` | Unzip the **whole folder** anywhere, run `getman.exe`. |
 | **Linux** (x64) | `getman-vX.Y.Z-linux-x64.tar.gz` | `tar -xzf getman-*.tar.gz && ./getman` |
 | **Web** | — | Use the [live demo](https://thiagomiranda3.github.io/Getman/) (note browser [[FAQ and Troubleshooting|limitations]]). |
