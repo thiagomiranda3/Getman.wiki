@@ -23,6 +23,7 @@
 - [[Realtime WebSocket and SSE]]
 - [[MCP Requests]]
 - [[Code Generation]]
+- [[Developer Toolbox]]
 - [[Command Palette]]
 - [[Keyboard Shortcuts]]
 - [[Auto-Update]]

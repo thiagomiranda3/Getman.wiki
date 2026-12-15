@@ -7,7 +7,7 @@ panels and how the layout changes.
 
 - **Tab bar** (top) — one tab per open request, grouped into [[Panels]] you switch between via the **panel selector** at its left. Click `+` — or **double-click an empty area of the tab bar** — for a new tab, drag to reorder, click the `×` (or `Cmd/Ctrl+W`) to close. A dirty marker shows unsaved changes.
 - **Environment selector** (top-right) — pick the active [[Environments and Variables|environment]] (or "No Environment").
-- **Side menu** (left, on wide screens) — two tabs: **COLLECTIONS** and **HISTORY**. Its header has **NEW FOLDER** and **SETTINGS** buttons and the **GETMAN** title.
+- **Side menu** (left, on wide screens) — two tabs: **COLLECTIONS** and **HISTORY**. Its header includes **[[Developer Toolbox]]**, **NEW FOLDER** and **SETTINGS**.
 - **Request panel** — the URL bar plus the **PARAMS / HEADERS / BODY / AUTH / SCRIPTS** tabs.
 - **Response panel** — status/time/size, plus the **BODY / HEADERS / COOKIES / TESTS** tabs.
 
@@ -27,6 +27,7 @@ On narrow widths, dialogs (Settings, Environments, etc.) open full-screen instea
 ## Resizing panes (desktop)
 
 - **Side menu width** — drag the splitter between the side menu and the content. It's clamped to **200–600px** and remembered across restarts.
+- **Split view** — drag the divider between two open requests. Double-click it to give each editor half the space. Getman remembers this proportion independently of the other dividers.
 - **Request / response split** — drag the splitter between the two panels. The ratio is clamped so neither pane collapses, and it's saved.
 
 After you let go, the new size is persisted to [[Settings]].
@@ -50,7 +51,10 @@ still closes a pinned tab. The compact tab switcher also has a pin button.
 With two or more tabs in the same panel, right-click a second tab and choose
 **Split view**. Selecting this on the active tab pairs it with the next tab.
 Click inside either editor to direct shortcuts to it. Each side can show a
-different section. Selecting another tab replaces the focused side.
+different section. Drag the divider to resize the editors. On a narrower
+window Getman limits the divider so both panes stay usable. Widen the window
+to restore your preferred proportions. Selecting another tab replaces the
+focused side.
 **Exit split view** returns to one editor and keeps both tabs open. Closing
 or moving a member of the pair or switching panels ends the split. Phone
 widths show one editor.

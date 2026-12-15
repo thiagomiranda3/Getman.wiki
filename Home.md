@@ -28,6 +28,7 @@ This wiki documents **every feature** and how to use it. Use the sidebar (→) o
 | **[[Cookies]]** | Persistent per-domain cookie jar + manager dialog |
 | **[[Realtime WebSocket and SSE]]** | WebSocket sessions and Server-Sent Events |
 | **[[Code Generation]]** | Export requests as cURL, JS fetch, Node axios, Python requests, Go net/http, Java OkHttp |
+| **[[Developer Toolbox]]** | Local conversions, JWT decoding, UUIDs, timestamps, hashes and HMAC |
 | **[[Command Palette]]** | `Cmd/Ctrl+K` fuzzy jump to requests, environments, themes |
 | **[[Keyboard Shortcuts]]** | Fully keyboard-driven workflow |
 | **[[Themes and Appearance]]** | Six themes (Classic, Brutalist, Editorial, Arcane Quest, Dracula, Liquid Glass) that **react to requests** with motion + optional sound; dark + compact modes |
