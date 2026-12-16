@@ -1,28 +1,33 @@
 # Data, Privacy and Storage
 
 Getman is **local-first**. There are no accounts, no cloud sync, and no
-telemetry — nothing you do is uploaded anywhere.
+telemetry.
 
 ## The privacy model
 
 - **No account / login.** You just open the app.
-- **No cloud.** All data stays on your device.
+- **Local storage.** Getman keeps your workspace on your device by default.
 - **No telemetry / analytics.** Getman doesn't phone home.
-- **Sharing is explicit** — only via Postman export or the git workspace mirror, both of which you trigger. See [[Import Export and Git Workspace]].
+- **Sharing is explicit.** You can export data, mirror a Git workspace or grant a local agent access. See [[Import Export and Git Workspace]] and [[MCP Server]].
 
-The only network traffic Getman makes is the HTTP/WebSocket/SSE requests **you** send.
+If you enable **Pair this agent**, Getman reopens the listener on launch
+with the same scope. A client can forward information to its model provider.
+**STOP** revokes access. The local pairing file holds a token hash, port
+and scope and stays out of portable backups.
 
 ## Portable backups
 
 [[Settings#workspace-backup|Workspace backup]] creates a password-encrypted
-file that includes cookies and secret values. During a confirmed restore,
+file that includes cookies, secret values, tags, smart collections and
+deleted folders and requests still in **Trash**. Emptying **Trash** leaves
+earlier backup files unchanged. During a confirmed restore,
 Getman stages the verified data in local Hive storage until next launch or
 cancellation. The password is never saved. The local database uses its
 usual device storage protection.
 
 ## What's stored locally
 
-Everything persists in a fast embedded database (Hive). Roughly:
+Getman stores the following workspace data in its local Hive database.
 
 | Data | Notes |
 |------|-------|

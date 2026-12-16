@@ -46,6 +46,9 @@ The arrow keys and Enter are captured by the palette, so they move the selection
 
 ## Local AI agents
 
+Search for `> Universal search`, `> Smart collections` or `> Trash` to open
+the corresponding [[Collections]] view.
+
 On desktop, search for `> MCP server` to start or manage an [[MCP Server]] session.
 
 ## Why use it

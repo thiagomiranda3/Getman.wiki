@@ -17,6 +17,39 @@ Edit a request, then press **`Cmd/Ctrl + S`** (or the save action):
 - **Tap a request** to open it in a tab. **Tap a folder** to expand/collapse.
 - Expansion state is remembered across edits (it's keyed by node identity, so renaming a sibling won't collapse your tree).
 
+### Universal search and smart collections
+
+Click the search icon in the collections field, open **Request tools → Universal search**
+or use **Cmd/Ctrl + K** and type `> Universal search`. Results include saved
+requests, examples, tabs across panels and history. Search request paths,
+URLs, headers, bodies, scripts and stored responses. Select a result to open it.
+
+Combine terms to narrow your results. Searches ignore case. Use quotes for
+a phrase or a tag with spaces.
+
+| Query | Matches |
+| --- | --- |
+| `tag:billing method:POST` | POST requests tagged billing, including inherited tags |
+| `in:history status:4xx "invalid address"` | Recorded client errors containing the phrase |
+| `favorite:true tag:"team a"` | Items in favorite folders that carry the team tag |
+| `in:tab status:201` | Open tabs with status 201 |
+
+Other source filters include `in:collection` and `in:example`. Choose **Save smart collection**
+beside the query and give it a name. **Smart collections** evaluates saved
+queries against saved requests only. A search restricted to history, tabs
+or examples will have no saved matches. Select a saved query to run it.
+Edit the query and save under the same name to update it. Removing a filter
+keeps the original requests.
+
+### Tags
+
+Choose **Tags** from the folder or request menu. Separate tags with commas.
+Folder tags apply to every descendant. To remove direct tags, clear the
+field and choose **SAVE**. Hover over a label icon to read the direct tags
+or type `#billing` in the tree search field. Universal search shows inherited
+tags too. Tags, saved queries and trash are local and included in encrypted
+backups. They stay out of the Git workspace.
+
 ### Searching
 
 The search field above the tree matches a node's **name, URL, or HTTP method** — so typing `post` surfaces every POST request, not just anything literally named "post". A folder stays visible if it (or anything inside it) matches.
@@ -46,11 +79,24 @@ Open a node's menu — **right-click / three-dot menu** on desktop, **long-press
 | **VARIABLES** | folders | Collection-scoped `{{variables}}` for this folder and the requests inside it (see [[Environments and Variables#Collection variables]]) |
 | **MOVE TO…** | all (phone) | Pick a destination folder or **ROOT (TOP LEVEL)** |
 | **EXPORT TO POSTMAN** | all | Save as a Postman v2.1 `.json` (see [[Import Export and Git Workspace]]) |
+| **Tags** | all | Edit comma-separated tags |
 | **DELETE** | all | See [Deleting](#deleting) below |
 
 ### Deleting
 
-Deleting a single **request** happens **instantly** — no confirmation — followed by a 5-second **UNDO** snackbar ("Deleted \"&lt;name&gt;\""); click **UNDO** to put it right back where it was. **Folders** (which can destroy a lot at once) still confirm first ("Delete folder? Deletes \"&lt;name&gt;\" and everything inside it.") but you still get the same UNDO snackbar afterward. Only the most recent delete is undoable — a newer delete replaces the previous snackbar.
+Deleting a single **request** happens **instantly** — no confirmation — followed by a 5-second **UNDO** snackbar ("Deleted \"&lt;name&gt;\""); click **UNDO** to put it right back where it was. **Folders** (which can destroy a lot at once) still confirm first ("Delete folder? Deletes \"&lt;name&gt;\" and everything inside it.") but you still get the same UNDO snackbar afterward. The latest deletion gets the **UNDO** button.
+
+### Trash
+
+Open **Universal search → Trash** or search for `> Trash` in the command
+palette. Deleted collection requests and folders remain available after a
+restart. **Restore** brings back the entire subtree with examples and
+variables, using the closest surviving parent or the root. If an ID already
+exists, Getman leaves the item in Trash to avoid overwriting a live request.
+
+Use **Delete permanently** for one item or **CLEAR ALL** for all current
+entries and confirm. Deleting an individual example still uses the brief
+**UNDO** action. Changing Git branches does not send items to Trash.
 
 ## Folders
 

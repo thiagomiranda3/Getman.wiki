@@ -3,6 +3,10 @@
 Open **Request tools** using the grid icon next to GETMAN in the sidebar.
 You can also press **Cmd/Ctrl + K** and type `>` followed by an action name.
 
+Choose **Universal search** to find content in requests and responses.
+Switch to **Smart collections** for saved filters or **Trash** to restore
+deleted folders and requests. See [[Collections]] for query examples.
+
 On desktop, choose **MCP server** to share selected HTTP tabs or grant a
 trusted local AI agent **Full access** to the workspace. See [[MCP Server]] for connection and approval details.
 

@@ -24,7 +24,8 @@ For connecting Getman to another server, see [[MCP Requests]].
 2. For a scoped session check the HTTP tabs to share. The active HTTP tab
    starts selected. For the entire workspace enable **Full access**. No
    tabs need to be open in this mode.
-3. Choose **Start session**. For **Full access**, read the warning and
+3. Optionally enable **Pair this agent**. Choose **Start session**. For
+   pairing or **Full access**, read the warning and
    confirm **Start session**. Scoped sessions use temporary tab aliases
    such as `tab-1`. Full access uses the IDs from `getman_workspace`.
 4. Choose **Copy MCP configuration** if your client accepts an `mcpServers`
@@ -38,7 +39,22 @@ For connecting Getman to another server, see [[MCP Requests]].
 
 The configuration and token are credentials. Keep them out of chats, source
 control and shared configuration files. Clipboard managers and MCP clients may
-retain copies. Getman starts with sharing disabled and stores no session token.
+retain copies. Sharing is off by default.
+
+## Keep a connection across launches
+
+Enable **Pair this agent** before starting and copy the token or configuration
+during that first session. On the next launch Getman listens on the same
+loopback port. Reconnect with the original configuration. The **Paired**
+banner identifies this session. Anyone with the token retains the same access
+on every launch, including future tabs in **Full access**. In a scoped session
+only the originally selected tab IDs are eligible.
+
+Getman saves the port, permissions, selected IDs and a hash of the token on
+this device. You cannot copy the token again after restarting. Choose **STOP**
+to forget the pairing, including when you lose the token or want to change
+permissions. If the port is occupied, close the conflicting service and
+restart Getman or choose **Forget pairing** and start over.
 
 ## Full access workflows
 
@@ -52,6 +68,10 @@ To change permissions choose **STOP** and start a new session.
 
 | Tool | Actions |
 | --- | --- |
+| `getman_search` | Pass `query` for universal search or `name` for a saved smart collection. See [[Collections]] for filters. |
+| `getman_organize` | Read or set `tags` for a node. List filters with `smart`, use `save_smart` or `remove_smart`, list `trash` or `restore` a node. |
+| `getman_ui` | List controls by name or role, then tap, edit, focus or scroll using an available action. |
+| `getman_wait_for_event` | Wait for a response, incoming frame, connection, tool completion or workspace change. |
 | `getman_workspace` | List panels and tabs, active IDs, groups, pins and the split layout. |
 | `getman_panel` | Create, rename, activate, reorder or close a panel. New panels become active. |
 | `getman_new_tab`, `getman_edit_request` | Set protocol, method, URL with query, headers, auth, body, form fields, GraphQL variables and scripts. Omitted fields are unchanged. Supplied maps replace their previous contents. |
@@ -67,11 +87,38 @@ To change permissions choose **STOP** and start a new session.
 | `getman_import_request`, `getman_export` | Open a request from cURL, HTTP or HAR text. Export Postman collection JSON, HTTP text or generated code. |
 
 The eight tools described below remain available. In this mode
-`getman_request_send` dispatches immediately after preflight. Poll
-`getman_diagnose` until `sending` is false. Check for script or transport
-errors before interpreting a displayed response. The normal script trust
-rules still apply. Use one tool at a time. The maximum input is 64 KiB
-including JSON-RPC framing.
+`getman_request_send` dispatches immediately after preflight. The normal
+script trust rules still apply. The maximum input is 64 KiB including
+JSON-RPC framing.
+
+### Wait for a result
+
+Pass the `cursor` from the send result as `after` in `getman_wait_for_event`.
+For example, if the cursor was 12 and the tab ID was `abc`, use
+`{"after":12,"tab":"abc","event":"response","timeoutMs":10000}`.
+This also catches a fast response that arrived before the wait started.
+Check `getman_diagnose` for errors and read the result with
+`getman_get_response`. A completion event can also signal a failed send.
+
+For WebSocket or SSE messages use `event: "frame"` and inspect
+`getman_connection`. Other event names include `connected`, `disconnected`,
+`tool`, `opened`, `closed`, `changed`, `panel`, `collections` and `environment`.
+Use the returned cursor for the next wait. Without `after` you wait for
+future events. Each session retains 128 events. Refresh `getman_workspace`
+if the cursor expires. Waits default to 15 seconds and allow up to 25 seconds.
+Use `timeoutMs: 0` for an immediate check. A pending wait allows another
+command to run. Run other commands one at a time.
+
+### Find controls by name
+
+Try `getman_ui` with `{"action":"list","query":"Request tools"}`, then
+`{"action":"tap","name":"Request tools"}` in the English UI. Use the
+displayed language. If several controls match, pass the numeric `control`
+ID from the list. Check the actions on each control and refresh after
+navigation. Only controls exposed by Flutter accessibility are available.
+
+The banner shows recent agent activity. A temporary robot marker points to
+visible tabs, collection nodes and controls targeted by the agent.
 
 For other interface tasks, `getman_screenshot` returns a PNG and dimensions.
 Use `getman_pointer` with logical coordinates from the top left to click,
