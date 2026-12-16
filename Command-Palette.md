@@ -44,6 +44,10 @@ Each result shows an icon, a title, and a subtitle (e.g. "Request", a folder pat
 
 The arrow keys and Enter are captured by the palette, so they move the selection rather than the text caret. Selection resets to the top match as results change.
 
+## Local AI agents
+
+On desktop, search for `> MCP server` to start or manage an [[MCP Server]] session.
+
 ## Why use it
 
 It's the quickest path to: open a specific saved request, re-open something from your history, flip environments before sending, or try a different theme — all without reaching for the mouse or the side menu.

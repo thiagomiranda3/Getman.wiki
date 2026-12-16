@@ -23,6 +23,7 @@
 - [[Cookies]]
 - [[Realtime WebSocket and SSE]]
 - [[MCP Requests]]
+- [[MCP Server]]
 - [[Code Generation]]
 - [[Developer Toolbox]]
 - [[Command Palette]]

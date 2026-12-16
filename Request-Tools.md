@@ -3,6 +3,9 @@
 Open **Request tools** using the grid icon next to GETMAN in the sidebar.
 You can also press **Cmd/Ctrl + K** and type `>` followed by an action name.
 
+On desktop, choose **MCP server** to share selected HTTP tabs with a local
+AI agent. See [[MCP Server]] for connection and approval details.
+
 ## Organize your editors
 
 - **Tab groups** assigns the current tab to an existing group. To create
