@@ -79,6 +79,10 @@ A list-icon button in the tab strip (tooltip **OPEN TABS**) opens a searchable d
 
 Three themes ship in the box (Brutalist, Editorial, Arcane Quest), each with light/dark and a compact density mode. Switch them in [[Settings]] or the [[Command Palette]]. See [[Themes and Appearance]].
 
+## Tab groups, Quick switcher and Zen mode
+
+See [[Request Tools]] for colored groups, recent-tab previews and a focused editor.
+
 ## Request Playground
 
 Right-click a request tab and choose **Request Playground**, or find it with
@@ -90,6 +94,9 @@ backups and the list of closed tabs.
 - **Apply to original** replaces the original tab’s edits after confirmation and
   closes the temporary copy. Keep the original tab open. Save it separately
   to update its collection.
+- **Playground merge** lets you select just the changed sections. Choose
+  **Compare request versions** to preview the result, then **Apply to original**.
+  Unselected edits in the temporary copy are discarded when it closes.
 - **Save as new** asks for a name and turns the copy into a separate saved request.
 - **DISCARD** closes the copy and drops its edits.
 
@@ -99,6 +106,11 @@ Right-click a request tab and choose **Request Time Machine**, or use
 **Cmd/Ctrl + K**. Getman saves the previous request before an editing session,
 a send, a revert or a restore. A three-second typing pause separates sessions.
 Choose **Create checkpoint** to name the current version.
+
+The timeline combines automatic versions, named checkpoints and recent sends.
+Select a send to view its response. **Select changes** lets you restore only
+the method and URL, parameters, headers, authentication, body or either script.
+Preview the selection with **Compare request versions** before applying it.
 
 Select a version to compare it with your current edits, including the URL,
 parameters, headers, authentication, body and scripts. **Restore version**

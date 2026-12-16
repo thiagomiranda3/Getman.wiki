@@ -10,6 +10,9 @@ Enter to run **Pin tab**. The list adapts to the active tab and panel.
 - **New tab**, **New panel**, **NEW FOLDER** and **Import cURL** create items.
   Importing opens an editable tab without sending the request.
 - **[[Developer Toolbox]]** opens local utilities. Try `>uuid`, `>jwt`, `>sha256` or `>base64` to jump directly to one.
+- [[Request Tools]] lists the available actions for groups, snippets, variables,
+  preflight validation, GraphQL schemas, HTTP files, HAR, response analysis,
+  pagination and Zen mode.
 - **Request Playground** opens a temporary copy of the active request.
 - **Request Time Machine** opens local checkpoints for the active request.
   See [[The Interface]] for both workflows.

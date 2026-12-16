@@ -99,7 +99,7 @@ Use **WORKSPACE** for local backups and Git workspace settings.
 
 The file includes collections, examples, scripts, environments and secrets,
 history, panels, tabs, persisted responses, settings, cookies, learned
-JSON field names, request checkpoints and response baselines. Temporary
+JSON field names, request checkpoints, response baselines, tab groups and snippets. Temporary
 Playground tabs and Inspector traces are excluded. Save a backup of the
 destination first if you need its current data. Git folder access, client certificates, external file contents
 and previous script approvals are excluded. Reconnect local files and review

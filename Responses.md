@@ -164,3 +164,7 @@ JSON object key order, compares array positions and lists up to 100 changes.
 the body is compared directly. **Compare response** opens the detailed diff,
 including headers. Choose **Replace baseline** or **Remove baseline** to
 change the saved reference.
+
+## Request tools
+
+Use **Response insights** for latency, status and size charts. **Pagination navigator** opens a page for review. See [[Request Tools]].

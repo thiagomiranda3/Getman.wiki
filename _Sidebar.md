@@ -7,6 +7,7 @@
 
 **Core**
 - [[Building Requests]]
+- [[Request Tools]]
 - [[Authentication]]
 - [[Responses]]
 - [[Response Diff]]

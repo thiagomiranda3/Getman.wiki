@@ -235,3 +235,7 @@ Variables are substituted into: the URL, query-param **values**, header **values
 ## JavaScript preparation and checks
 
 Open **SCRIPTS** for **PRE-REQUEST** and **POST-RESPONSE** JavaScript, including JWT session payloads. See [[JavaScript Scripts]] for runnable examples, trust and limits.
+
+## Request tools
+
+See [[Request Tools]] for **Request preflight**, **GraphQL explorer**, **Snippet library**, **Variable explorer** and HTTP files.

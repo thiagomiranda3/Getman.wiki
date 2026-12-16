@@ -103,3 +103,7 @@ see [[Version Control]].
 ## Scripts in shared requests
 
 Workspace files include request-owned script source and per-stage enablement. Postman round-trip stores Getman source in inert `x-getman-scripts`; it is not an executable Postman event. Empty Postman event placeholders are ignored. Events containing script code, external source references or malformed data are rejected atomically with `Postman scripts are not supported` and their location, including folder and collection events. Getman does not translate `pm.*`. Local script trust and execution logs/results are never exported. Diff/merge handles each stage independently and never concatenates conflicting code.
+
+## Request tools
+
+See [[Request Tools]] for **Import HAR**, **Import .http or .rest** and **Export HTTP file**.
