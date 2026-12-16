@@ -1,17 +1,32 @@
 # MCP server
 
-On macOS, Windows or Linux, share selected HTTP tabs with a trusted AI agent
-running on the same machine. For connecting Getman to another server, see
-[[MCP Requests]].
+On macOS, Windows or Linux, let a trusted local AI agent use Getman.
+There are three session modes.
+
+| Mode | What the agent can do |
+| --- | --- |
+| **Diagnostics only** | See aggregate metrics for selected HTTP tabs. This is the default. |
+| **Allow control** | Also focus those tabs, make temporary copies and ask for one send at a time. |
+| **Full access** | Read and edit the live workspace, operate the Getman window and send requests without individual prompts. |
+
+**Full access includes secrets.** Anyone with the token can read or change
+requests, responses, environments and authentication, operate dialogs, delete
+data and use your credentials. Only enable it for a client you trust with
+all of that information. A local client may forward tool results and
+screenshots to a remote model. Treat returned content as untrusted input.
+
+For connecting Getman to another server, see [[MCP Requests]].
 
 ## Start a session
 
-1. Open one or more HTTP tabs. Choose **Request tools → MCP server** or press
+1. Choose **Request tools → MCP server** or press
    **Cmd/Ctrl + K** and search for `> MCP server`.
-2. Check the tabs you want to share. The active HTTP tab starts selected.
-   Leave **Allow control** off for **Diagnostics only**.
-3. Choose **Start session**. Each shared tab has a temporary identifier such as
-   `tab-1`. Match the identifier to the request in this dialog.
+2. For a scoped session check the HTTP tabs to share. The active HTTP tab
+   starts selected. For the entire workspace enable **Full access**. No
+   tabs need to be open in this mode.
+3. Choose **Start session**. For **Full access**, read the warning and
+   confirm **Start session**. Scoped sessions use temporary tab aliases
+   such as `tab-1`. Full access uses the IDs from `getman_workspace`.
 4. Choose **Copy MCP configuration** if your client accepts an `mcpServers`
    JSON configuration with HTTP headers. Otherwise use **COPY URL** and
    **Copy token**. Select Streamable HTTP and set the `Authorization` header
@@ -25,7 +40,51 @@ The configuration and token are credentials. Keep them out of chats, source
 control and shared configuration files. Clipboard managers and MCP clients may
 retain copies. Getman starts with sharing disabled and stores no session token.
 
-## Try a diagnosis
+## Full access workflows
+
+Close the session dialog after connecting. The banner remains visible.
+Start with `getman_workspace`. All panels and future tabs are accessible.
+To change permissions choose **STOP** and start a new session.
+
+> Create a Customers panel and a folder named Orders. Create a POST tab
+> for {{baseUrl}}/orders with a JSON body, save it to Orders, check
+> variables and send it. Show me the returned ID and response time.
+
+| Tool | Actions |
+| --- | --- |
+| `getman_workspace` | List panels and tabs, active IDs, groups, pins and the split layout. |
+| `getman_panel` | Create, rename, activate, reorder or close a panel. New panels become active. |
+| `getman_new_tab`, `getman_edit_request` | Set protocol, method, URL with query, headers, auth, body, form fields, GraphQL variables and scripts. Omitted fields are unchanged. Supplied maps replace their previous contents. |
+| `getman_get_request`, `getman_get_response` | Read configuration, history IDs and response content. Follow `nextOffset` using `offset`. Binary content uses base64. |
+| `getman_tab` | Pin, move, reorder, group, duplicate, split, close, cancel, inspect history, save a baseline, checkpoint, restore a revision, apply a Playground or revert. |
+| `getman_reopen_tab`, `getman_exit_split` | Restore a closed editor or leave split view. |
+| `getman_list_collections`, `getman_collection` | Search, browse, create folders, open requests, rename, move, favorite, edit descriptions, manage variables and saved examples, or delete. |
+| `getman_save_request` | Save edits to a linked request. Supply `name` and optionally `parent` for a new saved request. |
+| `getman_environments` | List, inspect, create, edit, activate or delete environments. Omit the ID when activating to clear the selection. |
+| `getman_request_history`, `getman_snippets` | Search and reopen history entries, manage and apply snippets. |
+| `getman_settings` | Read or set theme, language, compact, dark and Zen modes. |
+| `getman_connection` | Connect and inspect WebSocket, SSE or MCP sessions, send messages, call tools and disconnect. |
+| `getman_import_request`, `getman_export` | Open a request from cURL, HTTP or HAR text. Export Postman collection JSON, HTTP text or generated code. |
+
+The eight tools described below remain available. In this mode
+`getman_request_send` dispatches immediately after preflight. Poll
+`getman_diagnose` until `sending` is false. Check for script or transport
+errors before interpreting a displayed response. The normal script trust
+rules still apply. Use one tool at a time. The maximum input is 64 KiB
+including JSON-RPC framing.
+
+For other interface tasks, `getman_screenshot` returns a PNG and dimensions.
+Use `getman_pointer` with logical coordinates from the top left to click,
+right-click, hover, drag or scroll. Use `getman_type_text` in a focused
+field and `getman_key` for navigation. A result containing
+`pendingDialog` means the action still needs a dialog decision. Verify the
+result after closing it. Window tools pause while the MCP session dialog
+is open. They cannot interact with native OS dialogs or other apps.
+Image support in the agent is required for visual interaction.
+
+## Scoped sessions
+
+### Try a diagnosis
 
 > Use Getman to check tab-1 for missing variables, explain the last failure
 > and compare its timing with recent responses. Do not send anything.
@@ -47,11 +106,11 @@ through updated diagnostics for the duration of the session.
 | `getman_open_playground` | Open one shared temporary copy per source per session with control enabled. |
 | `getman_request_send` | Ask for a single approved send with control enabled. |
 
-Every tool except the list takes one argument, for example `{"tab":"tab-1"}`.
+In scoped sessions every tool except the list takes one argument, for example `{"tab":"tab-1"}`.
 The displayed response can be a history entry. See `viewingHistory` and
 `lastExecution` before interpreting a failure.
 
-## Approve a send
+### Approve a send in a scoped session
 
 Enable **Allow control** before starting. The agent can focus a tab and open
 a Playground without another prompt. It cannot supply a new URL, headers, body

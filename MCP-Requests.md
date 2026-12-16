@@ -1,6 +1,6 @@
 # MCP Requests
 
-To give an AI agent access to selected HTTP tabs, see [[MCP Server]].
+To give an AI agent access to selected tabs or the full workspace, see [[MCP Server]].
 
 Getman can act as a **Model Context Protocol (MCP) client**: connect to an MCP
 server, browse the **tools** it exposes, and call a tool with JSON arguments —
