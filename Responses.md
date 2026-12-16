@@ -155,6 +155,8 @@ a preview and disable **Copy cURL**.
 
 Choose the flag beside a response and confirm **Set as baseline**. Getman
 saves the status, headers, body and elapsed time locally for this request.
+When available, the saved reference also retains the timing of redirects,
+headers and body transfer across restarts and encrypted backup restores.
 Choose a text response up to 1 MiB. Each subsequent response shows a check
 for **Matches baseline** or a warning for **Changes detected**.
 
