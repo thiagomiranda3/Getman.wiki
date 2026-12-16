@@ -16,4 +16,14 @@ Choose a tool and type or paste its input. Results update as you type. **COPY** 
 | Text hashes | Copy the MD5, SHA-1, SHA-256 or SHA-512 digest of UTF-8 text. |
 | HMAC | Enter a key and message to calculate HMAC-SHA-256 and HMAC-SHA-512 in hexadecimal. |
 
-Conversions run locally. Changing tools or closing the dialog clears its fields. The toolbox does not add data to requests, history or backups. Values you explicitly copy remain on the system clipboard.
+Conversions run locally. When opened from the sidebar or palette, changing tools clears the fields. Closing the dialog always clears them. The toolbox does not add data to requests, history or backups. Values you explicitly copy remain on the system clipboard.
+
+## Convert selected text
+
+Select a value in the URL, headers, parameters, visible authentication fields,
+a body, a script, a text response or the Request Inspector. Right-click or open the text selection
+menu and choose **Developer Toolbox**. Getman uses the selection directly and
+suggests a tool such as **JWT decoder**, **Unix timestamp**, **URL component**,
+**JSON formatter** or **Base64**. When opened this way, switching tools keeps
+the input. For example, select a response string and choose **Text hashes**
+to calculate its digests. The original editor stays untouched.

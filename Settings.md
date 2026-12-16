@@ -98,9 +98,10 @@ Use **WORKSPACE** for local backups and Git workspace settings.
    **Cancel pending restore** to keep the current data.
 
 The file includes collections, examples, scripts, environments and secrets,
-history, panels, tabs, persisted responses, settings, cookies and learned
-JSON field names. Save a backup of the destination first if you need its
-current data. Git folder access, client certificates, external file contents
+history, panels, tabs, persisted responses, settings, cookies, learned
+JSON field names, request checkpoints and response baselines. Temporary
+Playground tabs and Inspector traces are excluded. Save a backup of the
+destination first if you need its current data. Git folder access, client certificates, external file contents
 and previous script approvals are excluded. Reconnect local files and review
 scripts on the new device.
 

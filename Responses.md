@@ -137,3 +137,30 @@ How much is kept is up to you (see [[Settings]]):
 
 - Cancelling a request leaves the previous response untouched (no response is recorded for the cancelled send).
 - Every send is also recorded in [[History]] (subject to the history settings).
+
+## Request Inspector
+
+After an HTTP send, choose **Request Inspector** beside the response details.
+Select a hop to see its method, resolved URL, status, headers, cookies and body.
+The last hop is selected initially. The trace comes from the last execution
+in this tab and disappears on restart. Transport defaults can vary.
+
+**Mask sensitive values** starts enabled. **Copy cURL** uses the displayed
+values for the selected hop. Check the output before sharing. Turning off the
+mask can reveal credentials. Getman keeps the OAuth 2.0 authorization token
+masked. Binary, multipart and long bodies (over 65,536 characters) only have
+a preview and disable **Copy cURL**.
+
+## Response baseline
+
+Choose the flag beside a response and confirm **Set as baseline**. Getman
+saves the status, headers, body and elapsed time locally for this request.
+Choose a text response up to 1 MiB. Each subsequent response shows a check
+for **Matches baseline** or a warning for **Changes detected**.
+
+Open the indicator for status, time and changed JSON paths. Getman ignores
+JSON object key order, compares array positions and lists up to 100 changes.
+**Slower than baseline** means at least 100 ms and 20% slower. For other text,
+the body is compared directly. **Compare response** opens the detailed diff,
+including headers. Choose **Replace baseline** or **Remove baseline** to
+change the saved reference.

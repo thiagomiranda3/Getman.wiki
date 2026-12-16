@@ -78,3 +78,33 @@ A list-icon button in the tab strip (tooltip **OPEN TABS**) opens a searchable d
 ## Themes
 
 Three themes ship in the box (Brutalist, Editorial, Arcane Quest), each with light/dark and a compact density mode. Switch them in [[Settings]] or the [[Command Palette]]. See [[Themes and Appearance]].
+
+## Request Playground
+
+Right-click a request tab and choose **Request Playground**, or find it with
+**Cmd/Ctrl + K**. The new tab starts with a copy of your edits. It keeps the
+source collection's variable scope. Sends are real and can affect the server,
+cookies and environment variables. Temporary tabs stay out of request history,
+backups and the list of closed tabs.
+
+- **Apply to original** replaces the original tab’s edits after confirmation and
+  closes the temporary copy. Keep the original tab open. Save it separately
+  to update its collection.
+- **Save as new** asks for a name and turns the copy into a separate saved request.
+- **DISCARD** closes the copy and drops its edits.
+
+## Request Time Machine
+
+Right-click a request tab and choose **Request Time Machine**, or use
+**Cmd/Ctrl + K**. Getman saves the previous request before an editing session,
+a send, a revert or a restore. A three-second typing pause separates sessions.
+Choose **Create checkpoint** to name the current version.
+
+Select a version to compare it with your current edits, including the URL,
+parameters, headers, authentication, body and scripts. **Restore version**
+replaces the edits after confirmation. Save to update a collection. The
+response stays visible until the next send.
+
+Each request keeps up to 20 local versions. Automatic versions are evicted
+first. Checkpoints include literal credentials and file paths. They are part
+of encrypted backups and stay out of the Git workspace.

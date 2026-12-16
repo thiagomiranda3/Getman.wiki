@@ -10,6 +10,9 @@ Enter to run **Pin tab**. The list adapts to the active tab and panel.
 - **New tab**, **New panel**, **NEW FOLDER** and **Import cURL** create items.
   Importing opens an editable tab without sending the request.
 - **[[Developer Toolbox]]** opens local utilities. Try `>uuid`, `>jwt`, `>sha256` or `>base64` to jump directly to one.
+- **Request Playground** opens a temporary copy of the active request.
+- **Request Time Machine** opens local checkpoints for the active request.
+  See [[The Interface]] for both workflows.
 - **Smart Paste** reads the clipboard and offers to apply recognized content to the active tab. See [[Building Requests#Smart Paste]].
 - **Reopen closed tab**, **DUPLICATE**, **Pin tab**, **Unpin tab**,
   **Split view** and **Exit split view** manage editors.
