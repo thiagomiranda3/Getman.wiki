@@ -6,11 +6,15 @@ update, so these controls are hidden there.
 
 ## The startup check
 
-When **CHECK FOR UPDATES ON STARTUP** is on (the default), Getman makes a single
-check against its [GitHub Releases](https://github.com/thiagomiranda3/Getman/releases)
-page each time it launches. If a newer version is available, an **UPDATE
-AVAILABLE** dialog appears. If you're already up to date, nothing happens — the
-check is silent.
+When **CHECK FOR UPDATES ON STARTUP** is on (the default), Getman checks
+[GitHub Releases](https://github.com/thiagomiranda3/Getman/releases) each time
+it launches. If a newer version is available, the **UPDATE AVAILABLE** dialog
+appears. If you're already up to date, the check is silent.
+
+Starting with 1.13.1, if the GitHub API is unavailable or rate limited,
+Getman checks the public release page automatically. If both checks fail,
+Getman tries again once after five minutes while the app is open. You can
+check manually during that time without waiting for the retry.
 
 Turning the toggle **off** stops the automatic check entirely (no network call on
 launch); you can still check by hand anytime with the button below.
@@ -99,9 +103,8 @@ allow it:
 
 ## Notes
 
-- The check reads only the public GitHub Releases list — no account or sign-in
-  is needed.
+- Getman uses public GitHub release information and the changelog for the
+  released version. No account or sign-in is needed.
 - It uses its own connection, independent of your [[Settings#network|proxy / SSL]]
   settings, so your request configuration can't interfere with updates.
-- If GitHub is unreachable or rate-limited, the check quietly does nothing — your
-  work is never interrupted.
+- Automatic checks run in the background and keep connection errors silent.
