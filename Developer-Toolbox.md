@@ -1,6 +1,6 @@
 # Developer Toolbox
 
-Choose the tools icon next to **NEW FOLDER** in the side menu. Or press **Cmd/Ctrl + K** and type `>base64`, `>jwt`, `>uuid` or another tool name to open it directly. **Developer Toolbox** opens the full list with **JWT decoder** selected.
+Choose the tools icon beside the **Request tools** grid at the top of the side menu. Or press **Cmd/Ctrl + K** and type `>base64`, `>jwt`, `>uuid` or another tool name to open it directly. **Developer Toolbox** opens the full list with **JWT decoder** selected.
 
 Choose a tool and type or paste its input. Results update as you type. **COPY** copies one complete result, including text beyond the preview. For reversible conversions, **Use result as input** moves the output into the input field and switches direction.
 

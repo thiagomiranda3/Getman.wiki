@@ -1,6 +1,6 @@
 # Settings
 
-Open the **SETTINGS** dialog from the side-menu header (gear button). Settings
+Open the **SETTINGS** dialog using the gear at the bottom of the side menu. Settings
 are organized into five tabs across the top — **GENERAL**, **APPEARANCE**,
 **NETWORK**, **WORKSPACE**, and **SHORTCUTS** — and the dialog opens on
 GENERAL. Everything here saves immediately; number fields (limits, timeouts)

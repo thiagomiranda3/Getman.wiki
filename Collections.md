@@ -100,7 +100,7 @@ entries and confirm. Deleting an individual example still uses the brief
 
 ## Folders
 
-Create a top-level folder with the **NEW FOLDER** button in the side-menu header, or **ADD SUBFOLDER** from a folder's menu. Deleting a folder deletes everything inside it (after a confirm).
+Create a top-level folder with the **NEW FOLDER** button below the search field in **COLLECTIONS**, or **ADD SUBFOLDER** from a folder's menu. Deleting a folder deletes everything inside it (after a confirm).
 
 ## Descriptions
 
@@ -122,7 +122,7 @@ Any folder can define **collection-scoped variables** (`{{base_url}}`, `{{api_ve
 
 A saved example is a frozen request **+ its response**, attached to a request node — great for documenting "here's what a 200 looks like" or keeping a known-good payload.
 
-- **Capture:** send a request that's linked to a collection node, then click **Save as example** (bookmark icon) in the [[Responses|response]] BODY actions. Name it (default like `200 · 14:32`).
+- To **capture an example**, send a request that's linked to a collection node, then choose **More actions → Save as example** in the [[Responses|response]] **BODY** pane. Name it (default like `200 · 14:32`).
 - **View:** examples appear as indented rows under their request (expand via the request's chevron). The request shows an example-count badge.
 - **Open:** tap an example to open it in a **new unlinked tab** with its saved response already shown — so editing or re-sending never overwrites the original request.
 - **Manage:** each example's menu has **RENAME EXAMPLE** and **DELETE** — like single requests, delete is instant with a 5-second **UNDO** snackbar (no confirmation prompt).

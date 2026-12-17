@@ -1,6 +1,6 @@
 # Command Palette
 
-A fast, keyboard-first way to jump anywhere. Open it with **`Cmd/Ctrl + K`**.
+Press **`Cmd/Ctrl + K`** or click **Command palette** at the bottom of the side menu. The button is available in both **COLLECTIONS** and **HISTORY**.
 
 ## Run an action
 

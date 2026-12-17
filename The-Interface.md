@@ -3,11 +3,16 @@
 Getman has one window that adapts to your screen width. This page explains the
 panels and how the layout changes.
 
+If your version still has **SETTINGS** and **NEW FOLDER** in the header,
+use the individual buttons on the **BODY** toolbar for **Compare response**,
+**Save as example** and **Copy as bug report**. In the updated layout,
+they share the **More actions** menu.
+
 ## The main areas
 
 - **Tab bar** (top) — one tab per open request, grouped into [[Panels]] you switch between via the **panel selector** at its left. Click `+` — or **double-click an empty area of the tab bar** — for a new tab, drag to reorder, click the `×` (or `Cmd/Ctrl+W`) to close. A dirty marker shows unsaved changes.
 - **Environment selector** (top-right) — pick the active [[Environments and Variables|environment]] (or "No Environment").
-- **Side menu** (left, on wide screens) — two tabs: **COLLECTIONS** and **HISTORY**. Its header includes **[[Developer Toolbox]]**, **NEW FOLDER** and **SETTINGS**.
+- **Side menu** (left, on wide screens) — two tabs: **COLLECTIONS** and **HISTORY**. Find [[Request Tools]] and [[Developer Toolbox]] at the top. The [[Command palette|Command Palette]] and **SETTINGS** stay at the bottom of both tabs. Open **COLLECTIONS** to find **NEW FOLDER** below the search field.
 - **Request panel** — the URL bar plus the **PARAMS / HEADERS / BODY / AUTH / SCRIPTS** tabs.
 - **Response panel** — status/time/size, plus the **BODY / HEADERS / COOKIES / TESTS** tabs.
 

@@ -4,12 +4,11 @@ Compare the **current tab's response** against an earlier one and see exactly
 what changed: a line-by-line diff of the pretty-printed bodies plus a summary of
 the status-code and header differences. It answers "did this endpoint's response
 change since I last saved it?" and "why does this run differ from the last one?"
-in one click.
 
 ## Opening it
 
-On the response **BODY** pane there's a **Compare response** button, next to the
-existing Copy / Save response to file / Save as example actions (see [[Responses]]).
+In the [[Responses|response]] **BODY** pane, open **More actions** (•••) and
+choose **Compare response**.
 
 - It's **hidden** when there's no response on the tab yet.
 - It's **disabled** (with the tooltip *No saved examples or matching history to

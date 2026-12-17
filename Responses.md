@@ -54,10 +54,13 @@ In the **PRETTY** viewer, JSON objects and arrays can also be folded — click t
 - **Find** (magnifier icon) — see [Find in response](#find-in-response) above.
 - **Word wrap** (wrap-text icon) — toggles soft-wrapping in the PRETTY/RAW editor (text modes only; TREE has no concept of wrapping so the toggle is hidden there). A session-only preference per tab.
 - **Copy** (copy icon) — copies the full displayed body text to the clipboard ("Response copied"). While JSON formatting is still running, it copies the current raw response; it never uses an empty editor or the previous response.
-- **Copy as bug report** (bug icon) — copies a ready-to-paste markdown bundle: the resolved request as a `curl` command, the response status/duration/size, headers, and the body (truncated at 50 KB with a note if it's bigger). Any variable flagged **secret** is masked as `•••` wherever it's interpolated (URL, headers, auth, body) — never the real value. Only shown once a response exists.
 - **Save response to file** (save icon) — opens a save dialog (default `response.json`); allowed extensions are **`.json`** and **`.txt`**. Saves the full displayed body text, using the current raw response while formatting is still running.
+
+Once a response arrives, open **More actions** (•••) for the following options.
+
 - **Compare response** — diffs this response against an earlier response from this tab (**PREVIOUS RESPONSES (this tab)**), a saved example, or a recent matching history entry. Shown only when a response exists; disabled when there's nothing to compare against. See [[Response Diff]].
 - **Save as example** (bookmark icon) — only shown when the tab is **linked to a saved request** and a response exists. Captures the request + response as a reusable [[Collections|example]] under that collection node. You're prompted for a name (default like `200 · 14:32`).
+- **Copy as bug report** (bug icon) — copies a ready-to-paste markdown bundle: the resolved request as a `curl` command, the response status/duration/size, headers, and the body (truncated at 50 KB with a note if it's bigger). Any variable flagged **secret** is masked as `•••` wherever it's interpolated (URL, headers, auth, body) — never the real value. Only shown once a response exists.
 
 ### Large responses
 To stay fast, big bodies are handled specially:
@@ -80,7 +83,7 @@ When a response isn't text/JSON, Getman renders it instead of dumping raw bytes.
 
 **RAW** for any media response shows that same type + size card with **SAVE TO FILE** — never garbled text.
 
-Media responses get the same action cluster as text bodies — **SAVE TO FILE** (raw bytes), **SAVE AS EXAMPLE**, and **COMPARE**. **Copy** is enabled only for CSV/HTML (the only media kinds with meaningful text); it's disabled with a "Copy is available for CSV/HTML media only" tooltip for everything else.
+Choose **Save response to file** to save the raw bytes of a media response. Open **More actions** to compare responses, save an example or copy a bug report. **Copy** is enabled only for CSV/HTML (the only media kinds with meaningful text); it's disabled with a "Copy is available for CSV/HTML media only" tooltip for everything else.
 
 A few things to know:
 
