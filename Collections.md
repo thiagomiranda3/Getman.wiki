@@ -1,5 +1,7 @@
 # Collections
 
+An empty sidebar shows **No collections yet**. Use **NEW FOLDER** below the search field to start organizing requests.
+
 Collections are your saved requests, organized in a tree of folders and
 requests. They live in the **COLLECTIONS** tab of the side menu.
 

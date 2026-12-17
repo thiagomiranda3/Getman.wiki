@@ -17,7 +17,7 @@ Getman records every request you send, automatically. History lives in the
 - **Open an entry:** tap a row to open it in a new **unlinked** tab (a scratch copy — editing it won't change anything saved).
 - Each row shows the URL, a colour-coded method badge, and (if captured) the status code.
 - **Grouped by day:** entries are sectioned under **TODAY**, **YESTERDAY**, a **weekday + date** header (e.g. `MON, JUL 20`) for anything older this week or before, and a trailing **EARLIER** group — all newest-first within each group.
-- **First run:** before you've sent anything, the list shows a dedicated empty state ("NO REQUESTS SENT YET · Sent requests appear here automatically."), distinct from the "NO RESULTS FOUND" you get from a search with no matches.
+- Before your first request, the list shows **No requests sent yet**. A search with no matches shows **NO RESULTS FOUND**.
 
 ## Deleting entries
 

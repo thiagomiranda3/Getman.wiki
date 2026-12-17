@@ -15,13 +15,17 @@ A dropdown next to the URL selects the HTTP method. Supported methods:
 
 Enter a URL with or without a scheme. For example, `api.example.com/users` uses HTTPS and `localhost:3000/users` uses HTTP. Getman chooses after resolving variables and preserves the original text. HTTP is the default for loopback, private and link-local IPs, local names ending in .localhost or .local, and port 80. Port 443 uses HTTPS. An explicit scheme always wins. Getman never retries using another scheme.
 
-The field:
+Press **`Cmd/Ctrl + L`** to focus the URL field. The field highlights
+**`{{variables}}`** as you type and keeps the cursor in place during updates.
+Resolved variables and unknown variables use different colours. See
+[[Environments and Variables]].
 
-- **Highlights `{{variables}}`** live — resolved variables in one colour, unknown ones in a warning colour. See [[Environments and Variables]].
-- **Keeps your cursor stable** when the app echoes edits back (so typing never jumps).
-- Can be focused instantly with **`Cmd/Ctrl + L`**.
-- Has a **SEND** button on the right (which becomes **CANCEL/STOP** while a request is in flight).
-- Has an **overflow menu** (on narrow widths) and a **Generate code** action — see [[Code Generation]].
+**SEND** stays at the right edge of the toolbar. It changes to **CANCEL**
+while the request is in flight, or **STOP** on narrow screens. Look for
+**Sending request…** in the response area.
+
+On narrow screens, open the **overflow menu** to find **Generate code**.
+See [[Code Generation]].
 
 ### URL autocomplete
 

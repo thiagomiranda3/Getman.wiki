@@ -21,7 +21,7 @@ name with a dropdown arrow. Open it to:
 - **Rename a panel** — click the pencil on a row, or **double-click the selector
   name**. Submitting an empty name resets it to the default `Panel N`.
 - **Add a panel** — click **`+ New panel`**. A new panel starts **empty** (no tabs);
-  it shows the **`NO OPEN TABS`** placeholder until you add a request (`Ctrl/Cmd + N`,
+  it shows the **`No open tabs`** placeholder until you add a request (`Ctrl/Cmd + N`,
   the **`+`**, or the **`NEW REQUEST`** button).
 - **Close a panel** — click the `×` on a row (hidden when only one panel is left —
   there's always at least one panel). See [Closing a panel](#closing-a-panel).
@@ -45,7 +45,7 @@ sheet.
 
 Moving a tab leaves you on your current panel — the tab just quietly relocates. If
 you move (or close) a panel's last tab, the panel becomes **empty** and shows the
-**`NO OPEN TABS`** placeholder — it is not refilled with a blank tab.
+**`No open tabs`** placeholder — it is not refilled with a blank tab.
 
 ## Closing a panel
 
@@ -84,7 +84,7 @@ panels. See [[Keyboard Shortcuts]] for the full list.
 ## Notes
 
 - There is always **at least one panel**, but a panel **can be empty** (zero tabs) —
-  it then shows the **`NO OPEN TABS`** placeholder.
+  it then shows the **`No open tabs`** placeholder.
 - Panels organize tabs *within* Getman — they aren't part of
   [Postman import/export or the git workspace mirror](Import-Export-and-Git-Workspace),
   which work at the [collections](Collections) level.

@@ -170,6 +170,13 @@ the body is compared directly. **Compare response** opens the detailed diff,
 including headers. Choose **Replace baseline** or **Remove baseline** to
 change the saved reference.
 
+## When the server does not respond
+
+If the request fails before Getman receives an HTTP status, the response
+summary shows **No HTTP response**. The **BODY** pane keeps the diagnostic
+message available to inspect or copy. An HTTP error such as 404 or 500
+still shows the server's status, duration and response size.
+
 ## Request tools
 
 Use **Response insights** for latency, status and size charts. **Pagination navigator** opens a page for review. See [[Request Tools]].

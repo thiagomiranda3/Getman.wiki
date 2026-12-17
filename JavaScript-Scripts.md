@@ -71,8 +71,8 @@ A failed test does not prevent the following tests. Top-level `await` is support
 
 **TESTS** shows stage, name, pass/fail and assertion errors. **CONSOLE** shows logs
 and errors, including failures before HTTP. Click a diagnostic to open its script
-stage and source location. Running stages show **RUNNING PRE-REQUEST** or
-**RUNNING POST-RESPONSE**; cancellation is reported separately.
+stage and source location. Running stages show **Running pre-request script** or
+**Running post-response script**. Getman reports cancellation separately.
 
 A pre-request error or failed test blocks HTTP and discards that stage's variable
 patch. A post-response error preserves the HTTP response and completed diagnostics
