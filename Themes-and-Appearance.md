@@ -1,6 +1,6 @@
 # Themes and Appearance
 
-Getman ships seven full visual themes, each with light/dark and a density toggle.
+Getman ships eight full visual themes, each with light/dark and a density toggle.
 Change them in **[[Settings]]** or via the **[[Command Palette]]** (`Cmd/Ctrl+K`).
 Theme changes apply instantly (no restart).
 
@@ -15,8 +15,9 @@ Theme changes apply instantly (no restart).
 | **DRACULA** | The popular dark palette — clean, flat, purple-and-pink accents |
 | **LIQUID GLASS** | Apple-inspired theme — translucent frosted-glass panels with real backdrop blur, generous rounded corners, hairline highlight edges, and Apple system-blue accent. Ships a light **Clear** variant and a dark **Smoked** variant. |
 | **AURIS** | Augmentation-era sci-fi **HUD** — warm amber on a near-black void, chamfered/angled panels, glowing targeting brackets, drifting scanlines, and technical monospace readouts. AURIS goes furthest: built on the open-source [`auris`](https://pub.dev/packages/auris) UI kit, it swaps in a whole different **widget set** (HUD panels, status badges, chamfered switches, and a live terminal-style log). Light + dark. |
+| **MATRIX** | Neon green on black in dark mode, deep green on pale mint in light mode. Columns of symbols fall behind the workspace. The code editors have a solid background for readability. |
 
-All seven share the same engine and features — only the look changes. The chosen theme is remembered across restarts. (Existing installs keep whatever theme you last selected; only fresh installs default to **CLASSIC**.)
+All eight share the same engine and features — only the look changes. The chosen theme is remembered across restarts. (Existing installs keep whatever theme you last selected; only fresh installs default to **CLASSIC**.)
 
 ## Original components per theme
 
@@ -28,21 +29,26 @@ Themes don't just recolour the same widgets — **every theme except Classic ren
 - **EDITORIAL** — a print-magazine treatment: hairline "article" panels with serif headings, quiet small-caps tags, footnote-style metrics, reference-list rows, and a restrained dispatch-style log (all static, by design).
 - **DRACULA** — a neon **dev-console**: panels with a `// comment` header and a soft purple glow, neon capsule badges, a REPL-style log (`→ ← ✓ ✗`), and a blinking-cursor "awaiting response" line.
 - **AURIS** — the sci-fi HUD widget set built on the external `auris` kit (see the table above).
+- **MATRIX** uses beveled buttons, monospaced tabs, color-coded HTTP tags and a segmented progress indicator while waiting for a response.
 - **CLASSIC** keeps the standard widgets by design — the calm, native default that makes the others stand out.
 
 It's the same app underneath; only the rendering changes.
 
 ## Motion across the app
 
-The loud themes (Brutalist, Arcane Quest, Liquid Glass, AURIS) bring the workspace to life with ambient backgrounds, while the calm themes (Classic, Editorial, Dracula) stay deliberately still — the contrast is intentional.
+The loud themes (Brutalist, Arcane Quest, Liquid Glass, AURIS, Matrix) bring the workspace to life with ambient backgrounds, while the calm themes (Classic, Editorial, Dracula) stay deliberately still — the contrast is intentional.
 
 - **Collections drag-and-drop juice** — dragging a [[Collections|collection]] node shows a themed "carried" chip under the cursor, the folder you're about to drop into lights up and snaps as it accepts, and expanding/collapsing a folder gives a small themed flourish. All themes get this.
-- **Living, interactive backgrounds** — the animated wallpapers on loud themes respond to you. Your **cursor exerts a gentle force** on the field (ARCANE QUEST motes scatter away, the LIQUID GLASS sheen and blobs lean toward it, BRUTALIST dots shift, AURIS nodes track). The field also follows your **session rhythm**: it calms and dims when you've been idle, and intensifies during a burst of sends. (Pointer effects are desktop/web only.)
+- **Living, interactive backgrounds** — the animated wallpapers on loud themes respond to you. Your **cursor exerts a gentle force** on the field (ARCANE QUEST motes scatter away, the LIQUID GLASS sheen and blobs lean toward it, BRUTALIST dots shift, AURIS nodes track, MATRIX columns shift slightly). The field also follows your **session rhythm**: it calms and dims when you've been idle, and intensifies during a burst of sends. (Pointer effects are desktop/web only.)
 - **Theme-switch transition** — changing themes plays a brief sweep transition.
 
 The SEND button shows a circular progress indicator while a request is in flight. All themes use the same subtle press effect on interactive elements.
 
 > **Note:** Calm themes (Classic/Editorial/Dracula) have static backgrounds — no animated wallpaper, no drag-drop flourishes, no session rhythm — by design. The contrast is what makes the loud themes stand out.
+
+## Matrix
+
+Open **SETTINGS → APPEARANCE → THEME** and select **MATRIX**. Switch **DARK MODE** on for the black terminal or off for the mint version. The rain dims when you leave the workspace idle. If your system requests reduced motion, the rain and the segmented indicator stay still.
 
 ## Dark mode
 
