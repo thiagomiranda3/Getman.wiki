@@ -85,6 +85,20 @@ Supply argument values in the variables editor before sending.
   exported. Scripts, separate authentication settings, multipart and binary
   bodies are outside the supported format.
 
+## Check a response against OpenAPI
+
+Open a request linked to an imported OpenAPI or Swagger operation and send it.
+Choose **Validate OpenAPI response** in the response toolbar. Getman uses the
+response status and media type to choose a stored schema and checks the JSON
+locally. A result such as `$.customer.id · integer ≠ string` shows the path,
+expected type and actual type.
+
+Checks cover JSON types, required properties, enums, nested objects, array
+items and additional properties. **Unchecked** marks unsupported keywords,
+missing schemas, non-JSON responses and size or traversal limits. JSON checks
+are limited to 4 MiB of text. A partial check cannot confirm full compliance.
+To update the schema, use **Sync OpenAPI** under [[Import Export and Git Workspace|Import-Export-and-Git-Workspace]].
+
 ## Inspect responses
 
 **Response insights** uses retained responses for this tab. View average

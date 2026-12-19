@@ -8,10 +8,22 @@ an environment and reference them here.
 ## Auth types
 
 ### NO AUTH
-The request is sent without any auth header or query parameter.
+Getman adds no automatic credentials and skips folder authentication. Any
+explicit request headers or query parameters remain in effect.
 
 ### INHERIT FROM PARENT
-Collections cannot hold auth yet, so today this option sends the request **without authentication** (the AUTH tab says so: "Collections cannot hold auth yet, so this request is sent without authentication. Pick an auth type here to authenticate."). The option exists for Postman compatibility — imported requests keep it, and exports omit the auth block (Postman's own "inherit" convention). Folder-level auth is on the roadmap.
+
+1. Open the folder menu and choose **FOLDER DEFAULTS** → **AUTH**.
+2. Choose a scheme, such as **BEARER TOKEN**. Enter a variable such as
+   `{{token}}` for the credential and choose **SAVE**.
+3. Open a saved HTTP request in that folder. Under **AUTH**, choose
+   **INHERIT FROM PARENT**. The hint identifies the source folder and scheme.
+
+Getman searches upwards from the nearest folder. A folder set to **NO AUTH**
+stops the search. With no configured ancestor, no automatic credentials are
+added. Existing **NO AUTH** requests stay public unless you change them.
+On Postman import, omitted auth inherits while explicit `noauth` stops
+inheritance.
 
 ### BEARER TOKEN
 - **TOKEN** field (obscured by default, with a reveal toggle — see [[#Masked credential fields|below]]).
@@ -59,4 +71,13 @@ Unknown variables are left verbatim (so a missing `{{token}}` is visible rather 
 
 ## In generated code
 
-[[Code Generation]] reflects your auth choice in the exported snippet (e.g. an `Authorization` header or a query parameter), keeping `{{variables}}` un-interpolated so you can substitute them in your own code.
+[[Code Generation]] includes the effective credentials and headers from
+your request and its parent folders. Check the snippet before sharing it.
+The dialog can substitute actual values from your variables.
+
+## Client certificates
+
+For mutual TLS, pair a PEM certificate and key with an exact host and port in
+[[Settings#client-certificate-mtls|Settings → NETWORK → CLIENT CERTIFICATE (mTLS)]].
+Getman selects that identity during the TLS handshake. The **AUTH** tab
+controls request credentials separately.

@@ -158,3 +158,21 @@ You can extract values from one response into environment variables to chain req
 ## Script variable captures
 
 [[JavaScript Scripts]] provides temporary `gm.variables` overlays and persistent `gm.environment` patches. Patches target the environment captured at SEND and commit before the next request; changing the selected environment does not redirect an in-flight script.
+
+## One-time input
+
+Use `{{$prompt:OTP}}` in an HTTP request to enter a code only when sending.
+For example, put `{"code":"{{$prompt:OTP}}"}` in the JSON body. Replace
+`OTP` with a name meaningful to you. Use quotes for a JSON string.
+
+After pre-request scripts finish, **One-time input** shows the destination
+host and asks once per distinct name. Check the host before entering a value.
+Cancel to stop the HTTP call. A subsequent send asks again. The original
+template remains in the tab, collection and request history. Pre-request
+scripts may already have changed variables when you cancel.
+
+Getman omits the outgoing Inspector trace, uses a fresh OAuth exchange,
+and skips storing new cookies in the desktop jar for these calls. It masks
+direct, URL-encoded and JSON-escaped echoes in text responses. Binary previews
+are unavailable on these sends. A server can still record or transform what
+you send. Browser cookies follow browser policy. Avoid placing secrets in URLs.

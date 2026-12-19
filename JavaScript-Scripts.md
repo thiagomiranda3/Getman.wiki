@@ -9,6 +9,31 @@ dropdown and press **INSERT**; **HELP** describes the API. Scripts execute only 
 dialog keeps a readable width; scroll the content in shorter windows. On narrow
 windows it opens as a full-screen reference, with **BACK** and **CLOSE** controls.
 
+## Shared pre-request scripts
+
+Open a folder's **FOLDER DEFAULTS** → **PRE-REQUEST** and enter a script.
+For example, add a header to the outgoing copy of each linked HTTP request.
+
+```javascript
+gm.request.headers.set('X-Client', 'Getman');
+console.info('Client header added');
+```
+
+Choose **SAVE**, then open a request under that folder. Go to **SCRIPTS** →
+**Review inherited scripts**. Read the folder sources and both request
+stages. Choose **TRUST EXACT CONTENT** only if you trust the entire chain.
+Moving a request to another chain or changing a source requires fresh review.
+
+The outermost folder runs first, then each nested folder, then the enabled
+request script. Each has a separate JavaScript scope. Pass data with
+`gm.variables` rather than JavaScript globals. **CONSOLE** and **TESTS** label
+the source. An error or failed pre-request test prevents the HTTP call and
+discards proposed environment writes from the chain.
+
+At most 32 pre-request scripts share one second of execution, 256 KiB of
+source, 200 tests and 200 console messages totaling up to 64 KiB. The
+post-response stage has its own budget.
+
 ## JWT session data in a payload
 
 Select an environment containing `access_token`, then put this in PRE-REQUEST:
@@ -88,7 +113,7 @@ cannot be undone. Switching tabs does not cancel a request.
 
 Imported or externally changed source requires **TRUST SCRIPTS**. The
 **REVIEW SCRIPTS** dialog shows both stages; **TRUST EXACT CONTENT** approves only
-that displayed content. Editing a trusted local bundle keeps subsequent local
+that displayed content. Editing a trusted standalone request keeps subsequent local
 edits trusted. Editing an untrusted import does not approve its untouched code.
 Trust is local to this installation/request identity and is never exported.
 
@@ -99,7 +124,7 @@ limits fail the stage. Native execution uses an isolate; web uses bundled offlin
 WASM in a Worker. The heap quota is not a limit on the whole app's memory.
 
 There is no Node, npm, fetch, filesystem, DOM, external module loading, JWT
-signing, inherited collection scripts or Postman `pm.*` compatibility. WS/SSE/MCP
+signing or Postman `pm.*` compatibility. WS/SSE/MCP
 requests do not run these HTTP hooks.
 
 Known secret values, including values assigned to existing secret keys during

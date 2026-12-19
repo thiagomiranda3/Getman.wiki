@@ -66,14 +66,26 @@ Cookie-jar cookies are matched again for each destination.
 
 ### Client certificate (mTLS)
 
-For servers that require a client certificate. **Desktop/mobile only** (the web build shows "Available in the desktop/mobile app." — browsers manage client certs themselves).
+On desktop, give each HTTPS or WSS destination its own identity. The web
+version uses the browser’s certificate settings.
 
-- **CHOOSE CERT** — pick a PEM certificate file.
-- **CHOOSE KEY** — pick the PEM private-key file.
-- **KEY PASSPHRASE (optional)** — passphrase for an encrypted key (obscured field).
-- **CLEAR** — remove cert, key, and passphrase (shown once any is set).
+1. In **NETWORK → CLIENT CERTIFICATE (mTLS)**, select **CHOOSE CERT** and
+   **CHOOSE KEY** to pick a PEM certificate chain and its PEM private key.
+   Enter **KEY PASSPHRASE (optional)** if the key requires one.
+2. Select **Assign host**, enter a host such as `api.example.com` or
+   `api.example.com:8443`, then choose **SAVE**. Omit the scheme and path.
+   The port defaults to 443. Subdomains and other ports need separate entries.
+3. Repeat for other destinations. Use the trash icon to remove an assignment.
+   **UNDO** restores it for five seconds. **CLEAR** resets the draft.
 
-Getman reads the files at send time and applies them to the TLS connection. The settings store file **paths** (and the passphrase), not the key material itself.
+**Upgrading from a single certificate?** Your previous files stay in the draft.
+Choose **Assign host** to activate them. An unassigned draft sends no certificate.
+
+Each HTTP redirect checks the new destination. When assignments exist, enter
+the final URL for WebSocket, SSE and MCP connections. A matching certificate
+that fails to load stops the connection. Keep the files accessible on this
+machine. Getman stores the paths and optional passphrase locally. Workspace
+backups omit these settings and the files.
 
 ### Cookies
 
@@ -85,6 +97,14 @@ Getman reads the files at send time and applies them to the TLS connection. The 
 Use **WORKSPACE** for local backups and Git workspace settings.
 
 - **Workspace settings** — configure a [[Import Export and Git Workspace|git-friendly workspace]] folder (desktop only) that mirrors your collections to readable JSON files.
+
+### Local vault
+
+Choose **Enable on next launch** and confirm your password. On the next
+launch, **Unlock** migrates collections, environments and editor metadata
+to encrypted storage. **Change vault password** updates the password for
+the next launch. See [[Data Privacy and Storage#Local vault|Local vault]]
+for the exact scope, browser precautions and recovery limitations.
 
 ### Workspace backup
 

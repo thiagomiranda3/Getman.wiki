@@ -58,9 +58,29 @@ In the **PRETTY** viewer, JSON objects and arrays can also be folded — click t
 
 Once a response arrives, open **More actions** (•••) for the following options.
 
+- **Filter with JSONPath** opens a read-only view of matching JSON values.
 - **Compare response** — diffs this response against an earlier response from this tab (**PREVIOUS RESPONSES (this tab)**), a saved example, or a recent matching history entry. Shown only when a response exists; disabled when there's nothing to compare against. See [[Response Diff]].
 - **Save as example** (bookmark icon) — only shown when the tab is **linked to a saved request** and a response exists. Captures the request + response as a reusable [[Collections|example]] under that collection node. You're prompted for a name (default like `200 · 14:32`).
 - **Copy as bug report** (bug icon) — copies a ready-to-paste markdown bundle: the resolved request as a `curl` command, the response status/duration/size, headers, and the body (truncated at 50 KB with a note if it's bigger). Any variable flagged **secret** is masked as `•••` wherever it's interpolated (URL, headers, auth, body) — never the real value. Only shown once a response exists.
+
+### Filter with JSONPath
+
+In **BODY → More actions → Filter with JSONPath**, enter a path and press
+**Enter** or click the magnifier. For example, given a response like this
+
+```json
+{"orders":[{"id":4},{},{"id":null}]}
+```
+
+`$.orders[*].id` returns `[4, null]`. Missing keys contribute no value.
+Use `[0]` for the first element, `["a.b"]` for a key containing a dot, or
+`.*` for every value in an object. Results are always a JSON array.
+
+Choose **COPY** to copy those results or **CLOSE** to return to the original
+body. History, comparisons and file exports keep the original response.
+Results stop at 1,000 matches, roughly 128 Ki characters or 250,000 visited
+nodes. The filter accepts response text up to 8 Mi characters and paths up
+to 4,096 characters and 128 segments. The dialog flags limited results.
 
 ### Large responses
 To stay fast, big bodies are handled specially:

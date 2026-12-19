@@ -211,6 +211,26 @@ this checks the template's syntax, not whether the resolved values will produce
 valid JSON. Unknown variables are handled by the existing unresolved-variable
 warning beside SEND.
 
+### GRAPHQL
+
+Choose **GRAPHQL** in **BODY**. Enter the operation in **QUERY** and provide
+its variables as a JSON object in **VARIABLES (JSON)**. You can edit offline.
+
+To get field suggestions, open **GraphQL explorer** beside **QUERY** and choose
+**Load schema**. This sends an introspection request using the current headers
+and authentication. It skips scripts. Close the explorer to keep writing, or
+choose **Use query** to replace the query after reviewing it.
+
+Start typing inside a selection, such as `{ user { na`, to see fields on that
+type. **Option + Space** on macOS or **Ctrl + Space** on Windows and Linux
+opens the list manually. Use **Tab** or **Enter** to insert the selected
+field. **Unknown field** marks the first unrecognized name. It never blocks
+sending. Argument types and full fragment expansion are outside this check.
+
+Changing the URL, credentials, headers or variables can require another
+**Load schema**. Getman keeps up to four loaded tab schemas in memory and
+skips field checks for queries over 65,536 characters.
+
 ### FORM (`application/x-www-form-urlencoded`)
 A key/value editor (text only). All non-empty-key rows are URL-encoded into the body, and `Content-Type: application/x-www-form-urlencoded` is set automatically. Names and values support `{{variables}}`.
 

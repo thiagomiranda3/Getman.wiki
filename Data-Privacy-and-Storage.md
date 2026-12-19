@@ -89,3 +89,22 @@ Because it's all local, you can:
 ## Web build caveats
 
 The hosted [web demo](https://thiagomiranda3.github.io/Getman/) stores data per-browser (IndexedDB) and is subject to browser limits (CORS, no custom WebSocket headers). See [[FAQ and Troubleshooting]].
+
+## Local vault
+
+In **Settings → WORKSPACE**, create a portable backup first. Under **Local
+vault**, select **Enable on next launch**, enter a password of at least eight
+characters and confirm it. Quit and reopen Getman. In a browser, close
+other Getman tabs and reload the page. Select **Unlock** with your password
+to finish migration. Until that restart, storage still uses the original files.
+
+The vault encrypts environment and collection storage, editor metadata
+(including Trash) and staged restores. Unlocking happens before Getman
+loads collections or enables sending. Choose **Change vault password** in
+an unlocked session to change the password used at the next launch.
+There is no password recovery. Keep a separate backup and its password.
+
+The vault does not encrypt every local file. Settings, open tabs, history,
+cookies, checkpoints and Git workspace files are separate. Use variable
+references for credentials and mark values secret before sharing. Old
+backups and files copied elsewhere retain their original protection.

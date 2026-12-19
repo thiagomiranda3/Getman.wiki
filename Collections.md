@@ -78,6 +78,7 @@ Open a node's menu — **right-click / three-dot menu** on desktop, **long-press
 | **RENAME** | all | Rename (prompt, "SAVE") |
 | **EDIT DESCRIPTION** | all | Free-text notes; multi-line; empty clears it |
 | **ADD SUBFOLDER** | folders | Create a child folder ("ADD") |
+| **FOLDER DEFAULTS** | folders | Share HTTP auth settings, headers and a pre-request script |
 | **VARIABLES** | folders | Collection-scoped `{{variables}}` for this folder and the requests inside it (see [[Environments and Variables#Collection variables]]) |
 | **MOVE TO…** | all (phone) | Pick a destination folder or **ROOT (TOP LEVEL)** |
 | **EXPORT TO POSTMAN** | all | Save as a Postman v2.1 `.json` (see [[Import Export and Git Workspace]]) |
@@ -103,6 +104,27 @@ entries and confirm. Deleting an individual example still uses the brief
 ## Folders
 
 Create a top-level folder with the **NEW FOLDER** button below the search field in **COLLECTIONS**, or **ADD SUBFOLDER** from a folder's menu. Deleting a folder deletes everything inside it (after a confirm).
+
+## Folder defaults
+
+Open the folder menu, choose **FOLDER DEFAULTS**, edit one or more tabs
+and choose **SAVE**. These settings apply to linked HTTP requests in this
+folder and its subfolders.
+
+- **AUTH** supplies credentials to requests set to **INHERIT FROM PARENT**.
+  Use a variable such as `{{token}}` for the credential. See [[Authentication]].
+- **HEADERS** adds common values such as `X-Tenant` with `{{tenant}}`.
+  The closest folder wins, regardless of header name casing. A request row
+  overrides the folder value. In the request's **HEADERS** tab, open
+  **Inherited headers** to see each source folder. Select a header to add
+  a disabled local row that suppresses it. Delete the row to inherit again.
+  Configure `Authorization` in **AUTH**.
+- **PRE-REQUEST** runs before the request's own script. Review the chain
+  in **SCRIPTS** before sending. See [[JavaScript Scripts]].
+
+Moving a request changes which defaults it sees. The Git workspace stores
+defaults with the folder. Postman exports use standard authentication plus
+a Getman-specific extension for the headers and script.
 
 ## Descriptions
 

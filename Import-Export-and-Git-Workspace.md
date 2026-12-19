@@ -1,8 +1,8 @@
 # Import / Export and Git Workspace
 
-Several ways to get data in and out of Getman: import from an **OpenAPI /
-Swagger** spec, **Postman** import, Postman export, and a git-friendly workspace
-mirror.
+Import OpenAPI, Swagger, Postman, Bruno or Insomnia collections from the
+**IMPORT** menu in **COLLECTIONS**. You can export Postman collections or
+mirror requests to a Git workspace. For HAR and .http files, see [[Request Tools]].
 
 ## OpenAPI / Swagger import
 
@@ -10,7 +10,6 @@ Turn an existing API specification into a ready-to-use collection in seconds —
 the fastest way to migrate from another client.
 
 **Supported:** OpenAPI **3.0 / 3.1** and **Swagger 2.0**, as **JSON or YAML**.
-(HAR capture import isn't supported yet.)
 
 **Open it:** in the COLLECTIONS tab, open the **IMPORT** (upload) menu and choose
 **FROM OPENAPI / SWAGGER**. The **IMPORT API SPEC** dialog offers three sources:
@@ -44,11 +43,62 @@ its requests. A summary line shows how many environments will be created. Use
 - Imported nodes get **fresh IDs**, so they never collide with what you already
   have.
 
+### Open a public spec from a README
+
+Add a link like this one, replacing the final URL with your own percent-encoded
+HTTPS spec URL.
+
+```markdown
+[Open in Getman](https://thiagomiranda3.github.io/Getman/#/?openapi=https%3A%2F%2Fexample.com%2Fopenapi.yaml)
+```
+
+The link opens Getman Web and fills in the **URL** tab. Check the destination
+and choose **FETCH** to download the document. Getman accepts public HTTPS
+hostnames on port 443 without credentials, query strings or fragments. It
+omits cookies and refuses redirects. If the server blocks cross-origin reads,
+download the specification yourself and select **FILE**. Check the preview
+before choosing **IMPORT**. Opening the link alone does not fetch the spec,
+send a request to its API or save a collection.
+
+### Review changes to an imported specification
+
+1. Import the original specification as above. Getman stores local operation
+   links for selected requests. Older collections without links need a new
+   import before they support sync or response checks.
+2. Choose **IMPORT** → **Sync OpenAPI**, pick a collection and open an updated
+   JSON or YAML file. Review additions, removals and changed fields. Getman
+   matches operations by unique operation ID, then by method and path.
+3. Select changes, choose **Sync OpenAPI** and confirm. Local changes win on
+   edited fields. Getman keeps request IDs, scripts, examples and notes. It
+   adds new operations at the collection root. Accepting a removal keeps the
+   request and detaches its link. Ambiguous matches require fixing the spec.
+4. Reopen the saved requests to see changes. Existing editor tabs and
+   environment values stay untouched. See [[Request Tools]] for response
+   validation.
+
+## Bruno and Insomnia import
+
+- **Bruno · OpenCollection** opens a desktop folder picker. Select a directory
+  with an OpenCollection 0.1 YAML manifest. Getman imports HTTP requests,
+  nested folders, simple variables, headers and supported authentication.
+  The sidebar remembers source order locally. Legacy `.bru` files are skipped.
+- **Insomnia · YAML v5** opens a single collection export. Getman preserves
+  nested HTTP requests and imports simple environments without activating
+  them. Simple `{{ _.host }}` references become `{{host}}`.
+- Review the request count, environments and skipped features, including
+  unsupported template tags, plugins and scripts. Choose **IMPORT** to add a
+  separate collection with fresh IDs or **CANCEL** to leave the tree untouched.
+  Check URLs, request bodies and imported credentials before sharing.
+
 ## Postman import
 
 OAuth 2.0 client credentials and authorization code settings can be imported. Review the callback and configure PKCE for authorization code. Postman exports preserve secret variable references and omit literal OAuth client secrets and session tokens.
 
-Bring in existing **Postman v2.1** collections and environments.
+Choose **Review Postman import** for a v2.1 file with scripts. The preview
+lists omitted hooks and descendants affected by collection or folder scripts.
+Review the affected paths before confirming **IMPORT**. No external script is
+downloaded, translated, trusted or executed. Malformed hooks still block
+the file. The regular **FROM POSTMAN** option keeps strict batch import.
 
 - **Collections:** in the COLLECTIONS tab, open the **IMPORT** (upload) menu and choose **FROM POSTMAN**, then pick one or more `.json` files. Each file is parsed and added; failures are reported per file.
 - **Environments:** import Postman environment exports the same way (single object or an array).
@@ -81,6 +131,7 @@ Each request is a `*.req.json` file; each folder is a directory with a `.folder.
 
 ### What's omitted (on purpose)
 - **Response data** (body/headers/status/duration) — to avoid leaking responses into git and creating churny diffs.
+- **OpenAPI links and schemas** and imported Bruno order remain local.
 - **Saved examples** — same reason; they're local-only.
 
 So the committed files describe **requests and structure**, not captured responses — clean diffs your team can review.
@@ -102,7 +153,7 @@ see [[Version Control]].
 
 ## Scripts in shared requests
 
-Workspace files include request-owned script source and per-stage enablement. Postman round-trip stores Getman source in inert `x-getman-scripts`; it is not an executable Postman event. Empty Postman event placeholders are ignored. Events containing script code, external source references or malformed data are rejected atomically with `Postman scripts are not supported` and their location, including folder and collection events. Getman does not translate `pm.*`. Local script trust and execution logs/results are never exported. Diff/merge handles each stage independently and never concatenates conflicting code.
+Workspace files include request-owned script source and per-stage enablement. Postman round-trip stores Getman source in inert `x-getman-scripts`; it is not an executable Postman event. Empty Postman event placeholders are ignored. In strict import, events containing script code, external source references or malformed data are rejected atomically with `Postman scripts are not supported` and their location, including folder and collection events. Getman does not translate `pm.*`. Local script trust and execution logs/results are never exported. Diff/merge handles each stage independently and never concatenates conflicting code.
 
 ## Request tools
 

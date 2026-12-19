@@ -192,3 +192,27 @@ anything unusual you can still cancel and use your own git client, then
 
 See also [[Import Export and Git Workspace]] for the on-disk file layout and
 [[Data Privacy and Storage]] for what stays local.
+
+## Review credentials
+
+A lock in place of **Review changes** means a saved request or folder
+contains a literal credential. Getman pauses the entire workspace write
+to avoid publishing a partial tree. Select **Review credentials** to see
+the affected paths and fields. The same review applies to Postman export.
+
+Choose **Move to folder secrets** to replace the listed values with
+`{{variables}}` stored in the nearest folder. Shared files contain references
+and empty secret values. Reopen any already open request before saving it
+again. For requests at the root, move them to a folder or edit the credentials
+manually. Retry export after making changes.
+
+If Git and the unsynced local collection differ at startup and the local
+tree still has literal credentials, Getman disconnects the workspace to
+preserve both versions. Back up your local collection, review the credentials
+and reconnect in **Settings → WORKSPACE**. Connecting a nonempty folder
+imports its contents. Choose an empty folder to mirror the local version.
+
+Review covers structured tokens, passwords, API keys, OAuth client secrets
+and common credential headers. Inspect URLs, scripts, bodies, free text and
+other fields yourself. Existing commits, backups and request versions are
+unchanged. Rotate any credential already shared accidentally.
