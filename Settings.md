@@ -106,6 +106,19 @@ to encrypted storage. **Change vault password** updates the password for
 the next launch. See [[Data Privacy and Storage#Local vault|Local vault]]
 for the exact scope, browser precautions and recovery limitations.
 
+Choose **Inspect local storage** for record counts and vault coverage.
+Before the first restart, the inspector shows the pending activation and
+the current protection of each store. After unlocking, check the
+**Protected by vault** and **Outside vault** labels. Editor metadata
+includes snippets and trash. Open tabs, request journals, history and
+cookies stay outside the vault. Physical file sizes include storage
+overhead and appear only when available. External Git files appear
+separately and are never scanned here.
+
+**CLEAR ALL HISTORY** prompts for confirmation. Choose **CLEAR** to
+remove history only. **CANCEL** preserves all records. The inspector
+offers no cleanup action for vault keys or pending restores.
+
 ### Workspace backup
 
 1. Choose **Create backup** and confirm a password of at least eight characters.

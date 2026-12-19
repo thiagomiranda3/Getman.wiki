@@ -3,6 +3,23 @@
 Environments let you reuse values (`API_HOST`, `TOKEN`, …) across requests and
 switch between setups (dev / staging / prod) in one click.
 
+## Import a .env file
+
+Open the destination environment and choose **Import .env** beside
+**VARIABLES**. Pick a UTF-8 file up to 1 MiB. On macOS, press
+**Command + Shift + .** in the file picker to show hidden files.
+
+The preview masks values. New keys start selected. Existing keys show
+**Keep existing** until selected, then **Replace existing**. A repeated
+key uses its last assignment. Names reserved for restricted secrets
+cannot be selected. Choose **IMPORT** and confirm to merge the
+selection as masked secrets. **CANCEL** leaves your environment unchanged.
+
+Use one assignment per line, including empty values such as `EMPTY=`.
+Single and double quotes, `export` and comments are supported. Shell
+expressions and `${NAME}` are stored literally. Getman reads only the
+file you choose and never runs a shell for this import.
+
 ## Variable syntax
 
 Reference a variable anywhere a value is accepted with double braces:
@@ -92,6 +109,42 @@ Mark a variable secret to hide its value:
 - Secrets are **masked on Postman export** (empty value, `type: "secret"`).
 - Send-time resolution is unaffected — a secret resolves like any other variable.
 - Secret flags follow renames and are pruned when a key is deleted.
+
+## Secret destinations
+
+1. In the environment editor, mark a variable as secret using the lock.
+2. Select the shield **Secret destinations** beside **VARIABLES** and choose
+   the variable. Use a nonempty literal value.
+3. In **Allowed HTTPS origins**, enter one or more exact origins separated by
+   commas, such as `https://api.example.com, https://qa.example.com:8443`.
+   Choose **SAVE**. The secret moves out of the regular variable list.
+4. Reference it as usual, for example `{{token}}`. To change the origins,
+   reopen the shield. **Remove restriction** asks for confirmation before
+   returning the value to the ordinary masked list.
+
+Getman checks the final URL and every redirect. An omitted port means 443.
+All referenced secrets must allow the same destination. Paths, wildcards,
+custom Host headers, disabled TLS verification, OAuth exchanges and browser
+HTTP sends cannot be used with these restrictions. Only the native HTTP send
+path can access the value. Scripts, previews and generated snippets see a mask.
+The secret stays out of the Git mirror and Postman environment export.
+
+These rules limit where a value can be sent. Enable the [[Data Privacy and Storage#Local vault|local vault]]
+to protect stored environments. Existing backups and past responses remain
+unchanged. Getman masks direct echoes of a restricted value. A server can
+return the data in another form that Getman cannot recognize.
+
+## Encode a variable
+
+Type `{{$u` or `{{$b` in a variable-aware field to see suggestions. For a
+variable named `term` containing `A + B`, `{{$url:term}}` yields `A%20%2B%20B`
+and `{{$base64:term}}` yields `QSArIEI=`. Both work with nested references.
+Use URL encoding where a component needs explicit escaping. The query and
+form editors already encode their rows on send.
+
+Exact names take priority. If an environment defines a key literally named
+`$url:term`, its value wins. Unknown inputs remain visible as templates.
+Secret-derived previews stay masked. Encoding provides no encryption.
 
 ## Live highlighting
 

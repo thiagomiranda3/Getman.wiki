@@ -193,6 +193,14 @@ anything unusual you can still cancel and use your own git client, then
 See also [[Import Export and Git Workspace]] for the on-disk file layout and
 [[Data Privacy and Storage]] for what stays local.
 
+## Shared tags and scripts
+
+Use **Shared tags (Git)** in the folder or request menu to include selected
+labels in the workspace. **Tags** stays private. A teammate who pulls the
+folder can find its requests with `tag:billing` in universal search. Only
+direct shared tags are saved. Both stages of folder scripts travel with the
+folder and require local review in **SCRIPTS** before the first send.
+
 ## Review credentials
 
 A lock in place of **Review changes** means a saved request or folder
@@ -213,6 +221,10 @@ and reconnect in **Settings → WORKSPACE**. Connecting a nonempty folder
 imports its contents. Choose an empty folder to mirror the local version.
 
 Review covers structured tokens, passwords, API keys, OAuth client secrets
-and common credential headers. Inspect URLs, scripts, bodies, free text and
-other fields yourself. Existing commits, backups and request versions are
+and common credential headers. It also checks names such as `access_token`,
+`api_key` and `client_secret` in query parameters, disabled parameters and
+text form fields. Row numbers start at one in each list so you can identify
+duplicates. Cancelling keeps the collection intact and sharing paused.
+Inspect other URL components, scripts, raw bodies, attachments and free text
+yourself. Existing commits, backups and request versions are
 unchanged. Rotate any credential already shared accidentally.

@@ -45,6 +45,11 @@ open tabs. Every definition with that name is affected, including overrides.
 Review the scope before confirming. Secret flags follow the new key.
 History, examples, snippets and JavaScript string keys remain unchanged.
 
+The explorer also tracks transformed references such as `{{$base64:token}}`.
+An exact name declared in the workspace has priority over a transformation.
+A name collision cancels the entire rename. Restricted variables keep their
+allowed origins.
+
 ## Request preflight
 
 Choose **Request preflight** to check the active HTTP request locally.
@@ -87,14 +92,20 @@ Supply argument values in the variables editor before sending.
 
 ## Check a response against OpenAPI
 
-Open a request linked to an imported OpenAPI or Swagger operation and send it.
+Open a request linked to an OpenAPI or Swagger operation and send it.
+For existing requests, use **IMPORT** → **Attach OpenAPI** to link a local spec.
 Choose **Validate OpenAPI response** in the response toolbar. Getman uses the
 response status and media type to choose a stored schema and checks the JSON
 locally. A result such as `$.customer.id · integer ≠ string` shows the path,
 expected type and actual type.
 
 Checks cover JSON types, required properties, enums, nested objects, array
-items and additional properties. **Unchecked** marks unsupported keywords,
+items and additional properties. For `allOf`, every branch must match.
+For `anyOf`, one confirmed match is enough. For `oneOf`, exactly one branch
+must match. A result such as `$ · oneOf (≥ 2)` means multiple branches matched.
+
+Branches share a single evaluation budget. If an incomplete branch could
+change the result, Getman reports **Unchecked**. This also covers unsupported keywords,
 missing schemas, non-JSON responses and size or traversal limits. JSON checks
 are limited to 4 MiB of text. A partial check cannot confirm full compliance.
 To update the schema, use **Sync OpenAPI** under [[Import Export and Git Workspace|Import-Export-and-Git-Workspace]].

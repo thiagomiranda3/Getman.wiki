@@ -60,11 +60,30 @@ download the specification yourself and select **FILE**. Check the preview
 before choosing **IMPORT**. Opening the link alone does not fetch the spec,
 send a request to its API or save a collection.
 
+### Link requests from an older collection or a Git checkout
+
+1. Choose **IMPORT** → **Attach OpenAPI**, pick a collection and select the
+   JSON or YAML specification file.
+2. Enter the exact base URL used by the saved requests. For example, if a
+   request uses `{{host}}/v1/pets/42?view=short` and the spec defines
+   `GET /pets/{id}`, enter `{{host}}/v1`. Choose **PREVIEW**. Matching ignores
+   the query and fragment. Getman leaves variable tokens unexpanded.
+3. Review the checked one-to-one matches. When several saved requests or
+   operations match, choose one for each link. Choose **Attach OpenAPI** and
+   confirm to save the selected links locally. Cancelling leaves no links.
+
+Attaching keeps your request IDs, bodies, scripts and examples. It creates
+no duplicate requests. Links enable response checks and sync on this device.
+Repeat the attachment after a fresh Git checkout on another device.
+
+During import, attachment and sync, the preview shows both routes for a
+duplicate operation ID, missing parameter declarations and unresolved
+references with their operation. External references stay offline.
+
 ### Review changes to an imported specification
 
-1. Import the original specification as above. Getman stores local operation
-   links for selected requests. Older collections without links need a new
-   import before they support sync or response checks.
+1. Import or attach the original specification as above. Getman stores local
+   operation links for selected requests.
 2. Choose **IMPORT** → **Sync OpenAPI**, pick a collection and open an updated
    JSON or YAML file. Review additions, removals and changed fields. Getman
    matches operations by unique operation ID, then by method and path.
@@ -92,6 +111,25 @@ send a request to its API or save a collection.
 
 ## Postman import
 
+### Review a Postman v3 directory
+
+Choose **IMPORT** → **Postman v3 directory** on desktop. Select the collection
+root containing `*.request.yaml` files and any nested folders. Getman also
+accepts `.yml`. Optional `.resources/definition.yaml` files supply scope names,
+variables, ordering and inherited Basic, Bearer or API key authentication.
+
+Review the HTTP request count and skipped paths before choosing **IMPORT**.
+Text and JSON bodies, GraphQL, URL-encoded fields and multipart text fields
+are supported. Disabled query rows and headers remain disabled. Getman skips
+scripts, examples, file references, links and unsupported resources. It never
+runs imported scripts. **CANCEL** leaves the collection list unchanged.
+
+Rename sibling files and folders whose names differ only in case before
+importing. Directory scans are limited to 12,000 entries, 60 levels and
+32 MiB of input. Source ordering is saved locally.
+
+### Import a Postman v2.1 JSON file
+
 OAuth 2.0 client credentials and authorization code settings can be imported. Review the callback and configure PKCE for authorization code. Postman exports preserve secret variable references and omit literal OAuth client secrets and session tokens.
 
 Choose **Review Postman import** for a v2.1 file with scripts. The preview
@@ -105,7 +143,7 @@ the file. The regular **FROM POSTMAN** option keeps strict batch import.
 - Imported nodes get **fresh IDs**, so they never collide with what you already have.
 - Body types are preserved: `raw`, `urlencoded`, `formdata` (multipart, including file rows), and `file` (binary).
 - **Collection & folder variables** are imported from the Postman `variable` arrays (collection-level and per-folder); `secret`-typed values come in masked. See [[Environments and Variables#Collection variables]].
-- Only Postman **v2.1** schema is accepted; malformed files are rejected with a clear error.
+- The JSON importer accepts Postman **v2.1** and reports malformed files.
 - Empty pre-request/test hooks exported by Postman (for example, `script.exec: [""]`) do not block import. Hooks with missing or whitespace-only source are ignored. Actual Postman scripts remain unsupported.
 - Postman exports leave its auto-generated `Content-Type` out; the import adds the row the body implies (the raw editor's language hint — json / xml / html / javascript / text — is honoured), so the HEADERS tab and generated code show it.
 
@@ -131,7 +169,7 @@ Each request is a `*.req.json` file; each folder is a directory with a `.folder.
 
 ### What's omitted (on purpose)
 - **Response data** (body/headers/status/duration) — to avoid leaking responses into git and creating churny diffs.
-- **OpenAPI links and schemas** and imported Bruno order remain local.
+- **OpenAPI links and schemas** and imported Bruno and Postman v3 ordering remain local.
 - **Saved examples** — same reason; they're local-only.
 
 So the committed files describe **requests and structure**, not captured responses — clean diffs your team can review.

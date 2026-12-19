@@ -76,6 +76,12 @@ In **BODY → More actions → Filter with JSONPath**, enter a path and press
 Use `[0]` for the first element, `["a.b"]` for a key containing a dot, or
 `.*` for every value in an object. Results are always a JSON array.
 
+Pause after typing `$.orders[*].` to see keys from a sample of up to 32
+matching items. Choose a suggestion to replace the member at the cursor.
+For instance, picking `item.id` inserts `$.orders[*]["item.id"]`. Keys with
+spaces are quoted too. If a key is absent from the sample, you can still
+type it and run the filter.
+
 Choose **COPY** to copy those results or **CLOSE** to return to the original
 body. History, comparisons and file exports keep the original response.
 Results stop at 1,000 matches, roughly 128 Ki characters or 250,000 visited

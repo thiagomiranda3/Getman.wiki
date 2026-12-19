@@ -9,7 +9,7 @@ dropdown and press **INSERT**; **HELP** describes the API. Scripts execute only 
 dialog keeps a readable width; scroll the content in shorter windows. On narrow
 windows it opens as a full-screen reference, with **BACK** and **CLOSE** controls.
 
-## Shared pre-request scripts
+## Shared pre-request and post-response scripts
 
 Open a folder's **FOLDER DEFAULTS** → **PRE-REQUEST** and enter a script.
 For example, add a header to the outgoing copy of each linked HTTP request.
@@ -19,18 +19,24 @@ gm.request.headers.set('X-Client', 'Getman');
 console.info('Client header added');
 ```
 
+Use **POST-RESPONSE** to run a common check on each HTTP response.
+
+```javascript
+gm.test('Success', () => gm.expect(gm.response.status).to.equal(200));
+```
+
 Choose **SAVE**, then open a request under that folder. Go to **SCRIPTS** →
 **Review inherited scripts**. Read the folder sources and both request
 stages. Choose **TRUST EXACT CONTENT** only if you trust the entire chain.
 Moving a request to another chain or changing a source requires fresh review.
 
-The outermost folder runs first, then each nested folder, then the enabled
+At each stage the outermost folder runs first, then each nested folder, then the enabled
 request script. Each has a separate JavaScript scope. Pass data with
 `gm.variables` rather than JavaScript globals. **CONSOLE** and **TESTS** label
 the source. An error or failed pre-request test prevents the HTTP call and
 discards proposed environment writes from the chain.
 
-At most 32 pre-request scripts share one second of execution, 256 KiB of
+At most 32 scripts per stage share one second of execution, 256 KiB of
 source, 200 tests and 200 console messages totaling up to 64 KiB. The
 post-response stage has its own budget.
 
@@ -101,8 +107,9 @@ stage and source location. Running stages show **Running pre-request script** or
 
 A pre-request error or failed test blocks HTTP and discards that stage's variable
 patch. A post-response error preserves the HTTP response and completed diagnostics
-but discards its patch. Failed post-response assertions preserve the response and
-allow valid variable patches. HTTP 4xx/5xx responses run post-response scripts;
+but discards its patch. A failed assertion in an inherited post-response chain
+stops the chain and discards all pending writes from that stage. An assertion
+failure in a standalone post-response script still allows valid writes. HTTP 4xx/5xx responses run post-response scripts;
 network failures without an HTTP response do not.
 
 Cancellation, resend and closing a tab stop old work from publishing results or

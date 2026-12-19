@@ -45,12 +45,16 @@ keeps the original requests.
 
 ### Tags
 
-Choose **Tags** from the folder or request menu. Separate tags with commas.
-Folder tags apply to every descendant. To remove direct tags, clear the
-field and choose **SAVE**. Hover over a label icon to read the direct tags
-or type `#billing` in the tree search field. Universal search shows inherited
-tags too. Tags, saved queries and trash are local and included in encrypted
-backups. They stay out of the Git workspace.
+Choose **Tags** on a folder or request for private labels, or **Shared tags
+(Git)** for labels to include in the Git workspace. The two lists are
+independent. Separate tags with commas. Clear a list and choose **SAVE** to
+remove its direct tags. Folder tags apply to every descendant. Removing a
+tag from a folder leaves the same tag on a request that also defines it.
+
+Hover over a label icon to see direct tags, or type `#billing` in tree search.
+Universal search shows the source path and visibility of each matching
+request's tags, including inherited ones. Private tags, saved queries and
+trash stay local and are included in encrypted backups.
 
 ### Searching
 
@@ -78,11 +82,12 @@ Open a node's menu — **right-click / three-dot menu** on desktop, **long-press
 | **RENAME** | all | Rename (prompt, "SAVE") |
 | **EDIT DESCRIPTION** | all | Free-text notes; multi-line; empty clears it |
 | **ADD SUBFOLDER** | folders | Create a child folder ("ADD") |
-| **FOLDER DEFAULTS** | folders | Share HTTP auth settings, headers and a pre-request script |
+| **FOLDER DEFAULTS** | folders | Share HTTP auth settings, headers and scripts for both stages |
 | **VARIABLES** | folders | Collection-scoped `{{variables}}` for this folder and the requests inside it (see [[Environments and Variables#Collection variables]]) |
 | **MOVE TO…** | all (phone) | Pick a destination folder or **ROOT (TOP LEVEL)** |
 | **EXPORT TO POSTMAN** | all | Save as a Postman v2.1 `.json` (see [[Import Export and Git Workspace]]) |
-| **Tags** | all | Edit comma-separated tags |
+| **Tags** | all | Edit private tags |
+| **Shared tags (Git)** | all | Edit tags included in the Git workspace |
 | **DELETE** | all | See [Deleting](#deleting) below |
 
 ### Deleting
@@ -119,12 +124,12 @@ folder and its subfolders.
   **Inherited headers** to see each source folder. Select a header to add
   a disabled local row that suppresses it. Delete the row to inherit again.
   Configure `Authorization` in **AUTH**.
-- **PRE-REQUEST** runs before the request's own script. Review the chain
-  in **SCRIPTS** before sending. See [[JavaScript Scripts]].
+- **PRE-REQUEST** and **POST-RESPONSE** run before the request's own script
+  at the corresponding stage. Review the chain in **SCRIPTS** before sending. See [[JavaScript Scripts]].
 
 Moving a request changes which defaults it sees. The Git workspace stores
 defaults with the folder. Postman exports use standard authentication plus
-a Getman-specific extension for the headers and script.
+a Getman-specific extension for the headers and scripts.
 
 ## Descriptions
 

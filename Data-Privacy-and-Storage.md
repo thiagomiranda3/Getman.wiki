@@ -90,6 +90,15 @@ Because it's all local, you can:
 
 The hosted [web demo](https://thiagomiranda3.github.io/Getman/) stores data per-browser (IndexedDB) and is subject to browser limits (CORS, no custom WebSocket headers). See [[FAQ and Troubleshooting]].
 
+## Secret destinations and storage inspection
+
+[[Environments and Variables#Secret destinations|Secret destinations]] store
+a restricted value and its exact HTTPS origins with the local environment.
+Portable backups include the binding. Changing a destination rule leaves
+existing history and earlier backups untouched. In **Settings → WORKSPACE**,
+open **Inspect local storage** to see record counts and vault coverage
+without displaying stored values.
+
 ## Local vault
 
 In **Settings → WORKSPACE**, create a portable backup first. Under **Local

@@ -224,8 +224,15 @@ choose **Use query** to replace the query after reviewing it.
 Start typing inside a selection, such as `{ user { na`, to see fields on that
 type. **Option + Space** on macOS or **Ctrl + Space** on Windows and Linux
 opens the list manually. Use **Tab** or **Enter** to insert the selected
-field. **Unknown field** marks the first unrecognized name. It never blocks
-sending. Argument types and full fragment expansion are outside this check.
+field. Type `(` after a field for unused arguments. After an argument's
+colon, type `$` for compatible variables declared in this operation.
+For example, a declaration of `$key: ID!` makes `$key` available for
+`lookup(id: $key)` when the field expects `ID!`.
+
+**Missing required argument** flags an omitted non-null argument with
+no default. **Unknown field** marks the first unrecognized name.
+Both warnings are advisory. Typing stays offline. The editor skips
+unresolved fragments and does not fully validate argument values.
 
 Changing the URL, credentials, headers or variables can require another
 **Load schema**. Getman keeps up to four loaded tab schemas in memory and
