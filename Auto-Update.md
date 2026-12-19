@@ -50,6 +50,15 @@ Choosing **UPDATE NOW** behaves differently depending on your platform.
 
 ### macOS
 
+**Opt-in Sparkle builds** use the same **CHECK FOR UPDATES ON STARTUP**
+toggle and **CHECK FOR UPDATES** button. On these builds Sparkle handles
+the check, download and installation. An eligible update can download in
+the background and install when you quit. A smaller download may be
+available for your installed version. If it fails, Sparkle can retry with
+the full archive. You do not need to replace the app by hand in this mode.
+
+**Standard macOS builds** still use the browser flow below.
+
 The download opens in your **browser** instead of running in-app — Getman
 can't safely download an update itself while unsigned, so it hands that off
 to your browser. Once the **`.dmg`** finishes downloading, mount it and drag
