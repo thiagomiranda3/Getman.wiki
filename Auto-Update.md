@@ -57,7 +57,17 @@ the background and install when you quit. A smaller download may be
 available for your installed version. If it fails, Sparkle can retry with
 the full archive. You do not need to replace the app by hand in this mode.
 
-**Standard macOS builds** still use the browser flow below.
+**Standard macOS builds** use the browser flow below.
+
+With separate installers, **UPDATE NOW** chooses the architecture of the
+running Getman app. Apple Silicon builds request `arm64`. Intel builds request
+`x86_64`, including when running under Rosetta. If the matching installer is
+missing, Getman opens the release page and stays open.
+
+**Upgrading an older universal build on Intel?** The old updater always
+looks for the `arm64` filename. Download `-macos-x86_64.dmg` manually from
+[Releases](https://github.com/thiagomiranda3/Getman/releases/latest) for the
+first upgrade. Subsequent updates select the Intel installer automatically.
 
 The download opens in your **browser** instead of running in-app — Getman
 can't safely download an update itself while unsigned, so it hands that off

@@ -10,9 +10,14 @@ Getman ships as a native binary per platform. Grab the latest from the
 | Platform | File | How to install |
 |----------|------|----------------|
 | **macOS 12+** (Apple Silicon) | `getman-vX.Y.Z-macos-arm64.dmg` | Open the disk image and drag `getman.app` into `/Applications`. |
+| **macOS 12+** (Intel) | `getman-vX.Y.Z-macos-x86_64.dmg` | Open the disk image and drag `getman.app` into `/Applications`. |
 | **Windows** (x64) | `getman-vX.Y.Z-windows-x64.zip` | Unzip the **whole folder** anywhere, run `getman.exe`. |
 | **Linux** (x64) | `getman-vX.Y.Z-linux-x64.tar.gz` | `tar -xzf getman-*.tar.gz && ./getman` |
 | **Web** | — | Use the [live demo](https://thiagomiranda3.github.io/Getman/) (note browser [[FAQ and Troubleshooting|limitations]]). |
+
+For releases with two macOS installers, open **Apple menu → About This Mac**.
+Choose `arm64` for an Apple chip or `x86_64` for an Intel processor. If the
+release has no Intel DMG, see [[Building from Source]].
 
 ### First-launch security warnings
 

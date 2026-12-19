@@ -36,6 +36,11 @@ fvm flutter build linux --release     # build/linux/x64/release/bundle/
 fvm flutter build web --release       # build/web/
 ```
 
+To make both macOS installers from a universal build, run
+`bash tool/package_macos.sh v0.0.0-dev` in the repository root. The Apple
+Silicon and Intel DMGs appear in `build/macos/installers/`. The universal
+app stays in the original build directory.
+
 > **You can only build the binary for the OS you're on** — Flutter desktop builds are host-locked. To produce all platforms at once, push a `v*.*.*` tag and let CI build macOS/Windows/Linux/web and publish a GitHub Release. See `docs/BUILD.md` and the repo's Releasing section.
 
 ## Verify

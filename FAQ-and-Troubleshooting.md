@@ -12,7 +12,7 @@ Click **More info** → **Run anyway**. (Same reason — no code-signing cert.)
 Ship/keep the **whole** `Release` folder — `getman.exe` needs its sibling DLLs and `data/` folder.
 
 **Is there an Intel macOS / Linux ARM build?**
-Official releases are Apple-Silicon (arm64) macOS and x86-64 Linux. For other architectures, [[Building from Source|build from source]] on that machine.
+On Intel Macs, look for the `-macos-x86_64.dmg` installer on the [Releases page](https://github.com/thiagomiranda3/Getman/releases/latest). The `-macos-arm64.dmg` installer is for Apple Silicon. Linux releases target x86-64. If there is no installer for your machine, see [[Building from Source]].
 
 **Auto-update?**
 Yes! Getman checks [[Auto-Update|GitHub releases]] on startup (toggleable in [[Settings]] → GENERAL; you can also tap **CHECK FOR UPDATES**). On macOS, **UPDATE NOW** opens the download in your browser. On Windows/Linux, it downloads the installer in-app and relaunches after closing the app. See [[Auto-Update]] for details.
