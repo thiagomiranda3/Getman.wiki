@@ -67,3 +67,20 @@ setting needs to be enabled. Audio/video support initializes when first used.
 If startup fails after the loading window appears, it shows
 **Unable to start Getman. Please restart the app.** Your saved data is not
 cleared automatically.
+
+## Keep Getman running between sessions
+
+Start the desktop app with `--keep-running` to minimize the window when you
+close it. Restore it from the Dock or taskbar to reuse the running process.
+This keeps the current workspace in memory and active connections can
+continue in the background. The default launch behavior stays unchanged.
+
+| Platform | Launch command |
+|---|---|
+| macOS | `open -a getman --args --keep-running` |
+| Windows, from the installation folder | `.\getman.exe --keep-running` |
+| Linux, from the AppImage folder | `./getman-*.AppImage --keep-running` |
+
+Start with Getman fully quit so the new process receives the option.
+To exit, use **Quit** on macOS or hold **Shift** while closing the window.
+On Linux you can also close the minimized window from the taskbar.
