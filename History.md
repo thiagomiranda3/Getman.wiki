@@ -15,14 +15,16 @@ Getman records every request you send, automatically. History lives in the
 ## Using history
 
 - **Open an entry:** tap a row to open it in a new **unlinked** tab (a scratch copy — editing it won't change anything saved).
-- Each row shows the URL, a colour-coded method badge, and (if captured) the status code.
+- Each row shows the URL, method and, when available, the status code and local send time.
+- **SEARCH HISTORY...** accepts multiple terms in any order. For example, `get orders 200` finds entries containing all three terms across the URL, method and status code. Matching ignores case. Headers, bodies and responses stay out of this search.
+- Press **Esc** in the search field or click its **×** to clear the filter immediately. This leaves your history intact.
 - **Grouped by day:** entries are sectioned under **TODAY**, **YESTERDAY**, a **weekday + date** header (e.g. `MON, JUL 20`) for anything older this week or before, and a trailing **EARLIER** group — all newest-first within each group.
 - Before your first request, the list shows **No requests sent yet**. A search with no matches shows **NO RESULTS FOUND**.
 
 ## Deleting entries
 
-- **Hover a row** (desktop) to reveal a small **✕** — click it to delete that entry **instantly**, followed by a 5-second **UNDO** snackbar to put it back.
-- **CLEAR ALL** (in the toolbar next to the search field, disabled when history is already empty) confirms first ("CLEAR ALL HISTORY — Clear all history?"), then clears everything and offers the same 5-second **UNDO** snackbar to restore the whole list.
+- Hover over a row or focus it with the keyboard to reveal its **✕**. On phones and tablets the button is always visible. It deletes just that entry. Use **UNDO** within five seconds to put it back.
+- The trash icon beside the search field opens **CLEAR ALL HISTORY**. **CLEAR** removes the entire history, including rows hidden by a filter. **UNDO** restores the list as it stood when you confirmed. The trash icon is disabled when history is empty.
 
 ## Saving responses in history
 

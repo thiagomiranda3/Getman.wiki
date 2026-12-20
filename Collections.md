@@ -62,6 +62,8 @@ The search field above the tree matches a node's **name, URL, or HTTP method** �
 
 ### Collapse all
 
+When nothing matches, the sidebar shows **NO RESULTS FOUND**. Press **Esc** in the search field or click its **×** to clear the query immediately. Folders return to their previous expanded or collapsed state.
+
 The **collapse-all** button (next to the search field) folds every expanded folder in one click. It's disabled — with a **"Collapse all (clear search first)"** tooltip — while a search query is active, since collapsing during a filtered view would fight with the search's own auto-expansion.
 
 When you focus a tab that was opened from a saved request, Getman highlights

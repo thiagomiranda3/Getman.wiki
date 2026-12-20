@@ -3,7 +3,8 @@
 Choose one of 19 themes in **SETTINGS → APPEARANCE → THEME** or use the
 **[[Command Palette]]** (`Cmd/Ctrl+K`). The change takes effect immediately
 and persists across restarts. **DARK MODE** and **COMPACT MODE** work with
-every theme. New installations start with **CLASSIC**.
+every theme. New installations start with **CLASSIC**. Changing themes on
+desktop keeps the selected sidebar tab and its search text in place.
 
 Use **PREVIEW** in **APPEARANCE** to compare the request and response
 styles as you change settings. The sample JSON reflects your current
