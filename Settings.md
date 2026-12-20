@@ -45,7 +45,7 @@ request or using your history.
 | Setting | Type | Default | What it does |
 |---------|------|---------|--------------|
 | **DARK MODE** | toggle | off | Light ↔ dark variant of the active theme. |
-| **THEME** | dropdown | CLASSIC | Choose one of 18 themes. See the gallery in [[Themes and Appearance]]. |
+| **THEME** | dropdown | CLASSIC | Choose one of 19 themes. See the gallery in [[Themes and Appearance]]. |
 | **COMPACT MODE** | toggle | off | Denser spacing, smaller fonts/icons. |
 
 ## Network
