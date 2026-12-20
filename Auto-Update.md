@@ -84,6 +84,14 @@ open. **LATER** and **SKIP THIS VERSION** do not close the app.
 
 ### Windows / Linux with signed updates
 
+The first installation must come from a trusted source such as the
+[official Getman releases](https://github.com/thiagomiranda3/Getman/releases).
+Once you have a build with signed updates, Getman checks the publisher's
+Ed25519 signature and the installer contents before opening the installer.
+This check is separate from Windows code signing. If verification fails,
+leave the installer closed and retry from Getman. Never install a file
+from a message that asks you to work around a verification error.
+
 If the dialog mentions a signed update, choose **UPDATE NOW** and then
 **DOWNLOAD AND CLOSE**. Getman verifies the download in private storage,
 saves your work, checks that the release is still available and opens the
@@ -136,11 +144,10 @@ The standard Windows and Linux builds use your **Downloads** folder.
 Publisher verification is separate from operating system code signing. An
 unsigned build may trigger a warning. Only open software from a source you trust.
 
-- **macOS (Gatekeeper)** — if you see *"Getman can't be opened because Apple
-  cannot check it for malicious software,"* **right-click (or Control-click) the
-  app → Open**, then confirm. You only need to do this once per version.
-- **Windows (SmartScreen)** — if you see *"Windows protected your PC,"* click
-  **More info → Run anyway**.
+- **macOS (Gatekeeper)** — if macOS cannot verify Getman, cancel and
+  check the source of the download before proceeding.
+- **Windows (SmartScreen)** — if Windows cannot verify the publisher,
+  cancel and check the source of the download before proceeding.
 
 ## Notes
 
