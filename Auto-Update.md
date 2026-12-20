@@ -11,7 +11,7 @@ When **CHECK FOR UPDATES ON STARTUP** is on (the default), Getman checks
 it launches. If a newer version is available, the **UPDATE AVAILABLE** dialog
 appears. If you're already up to date, the check is silent.
 
-In standard builds since 1.13.1, if the GitHub API is unavailable or rate limited,
+In builds using the older update flow since 1.13.1, if the GitHub API is unavailable or rate limited,
 Getman checks the public release page automatically. If both checks fail,
 Getman tries again once after five minutes while the app is open. You can
 check manually during that time without waiting for the retry.
@@ -96,12 +96,25 @@ If the dialog mentions a signed update, choose **UPDATE NOW** and then
 **DOWNLOAD AND CLOSE**. Getman verifies the download in private storage,
 saves your work, checks that the release is still available and opens the
 Windows installer or replaces and restarts the running Linux AppImage.
-Keep the AppImage in a folder you can write to. The progress ring fills
-as the download proceeds. A required update hides **SKIP THIS VERSION**.
+Keep the AppImage in a folder you can write to. A required update hides
+**SKIP THIS VERSION**.
+
+The percentage includes data reused from a previous installer. The speed
+measures network traffic. The time estimate assumes all remaining bytes
+will be downloaded. Once verification finishes, Getman shows how much of
+the full download you saved. Reopening an already verified download may
+require no new installer data.
+
+Stable installations only check stable updates. A Windows or Linux x64
+numbered beta such as `1.15.0-beta.2` checks a separate beta feed.
+To join, install an official numbered beta from Releases. To leave,
+install a newer stable version. The app does not change channels on its own.
 
 If verification or saving fails, Getman stays open. Retry from **SETTINGS →
 GENERAL → CHECK FOR UPDATES**. Signed builds only accept the configured
 publisher's releases. They do not switch to the unsigned download page.
+If another instance is updating, close it before retrying. For disk errors,
+free some space and check write permission in the installation folder.
 
 ### Offline portable edition
 
@@ -114,7 +127,7 @@ within 45 seconds so Getman can finish opening the editor. If the new
 version fails during startup, the launcher can reopen the previous version
 and its saved profile. External workspace files have their own history.
 
-### Standard Windows / Linux
+### Windows / Linux using the older updater
 
 **UPDATE NOW** first opens a confirmation box titled **CLOSE AND UPDATE?**,
 explaining that Getman will download the update to your **Downloads** folder
@@ -137,7 +150,7 @@ From there, follow the installer's prompts: on **Windows** it updates your
 existing install and can relaunch Getman; on **Linux** the AppImage is a
 portable app, so run it in place of your old one.
 
-The standard Windows and Linux builds use your **Downloads** folder.
+The older Windows and Linux builds use your **Downloads** folder.
 
 ## Unsigned-app warning (important)
 
