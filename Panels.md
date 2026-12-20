@@ -30,6 +30,10 @@ On narrow/compact screens (see [Responsive layouts](The-Interface#responsive-lay
 there's no horizontal tab bar — the panels live at the top of the **tab switcher
 bottom-sheet** instead (the chip that shows e.g. `Panel 2 · 2/5`). Tap a panel chip
 to switch, the pencil to rename, or **`+ New panel`** to add one.
+You can open the switcher even when the active panel is empty. Tap the
+**×** on a panel chip to close that panel. The last panel stays open.
+Closing a panel uses the same save prompts as on desktop. Cancelling the
+review returns you to the switcher.
 
 ## Moving a tab to another panel
 

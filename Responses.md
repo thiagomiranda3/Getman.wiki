@@ -131,7 +131,7 @@ A size prefixed with `>` is a lower bound, since the remaining body was not deco
 
 Lists every response header as name → value. Shows "NO RESPONSE HEADERS" when empty.
 
-- A magnifier toggles a **filter field** that narrows the list to headers whose name or value contains your query (case-insensitive); no matches shows "NO MATCHES". Clearing/closing the filter restores every row.
+- A magnifier toggles a **filter field** that narrows the list to headers whose name or value contains your query (case-insensitive); no matches shows "NO MATCHES". Press **Esc** in the field to close it and restore all rows. Wider panes show the matching row count and the total. In narrow panes, the copy icon keeps the **COPY ALL** action available.
 - **COPY ALL** copies every header (unfiltered — all of them, regardless of what the filter shows) as `Key: value` lines, one per row, in original wire casing.
 - Hover a row to reveal a small **copy icon** that puts that row's value on the clipboard ("Value copied"); the text is also selectable for a manual copy/drag.
 
@@ -139,7 +139,7 @@ Lists every response header as name → value. Shows "NO RESPONSE HEADERS" when 
 
 Parses the response's `Set-Cookie` header(s) and lists each cookie with its name, value, and attributes (e.g. `Max-Age`, `Path`, `Secure`, `HttpOnly`). Shows "NO COOKIES" when none. These cookies are also stored in the [[Cookies|cookie jar]] and re-sent automatically on matching requests.
 
-Same toolbar as HEADERS: a magnifier-toggled **filter field** (name/value match) and a **COPY ALL** button that copies every cookie regardless of the active filter. Hover a row for the same **copy-value** icon.
+Same toolbar as HEADERS: a magnifier-toggled **filter field** (name/value match) and a **COPY ALL** button that copies every cookie regardless of the active filter. Press **Esc** in the field to restore all cookies. Hover a row for the same **copy-value** icon.
 
 ## TESTS and CONSOLE tabs
 

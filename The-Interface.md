@@ -78,11 +78,11 @@ Right-click a tab (desktop) for: **CLOSE**, **CLOSE OTHERS**, **CLOSE TO THE LEF
 
 ### Open tabs list (desktop/tablet)
 
-A list-icon button in the tab strip (tooltip **OPEN TABS**) opens a searchable dropdown of **every open tab across every panel**, grouped under a panel-name header with a count. Type to filter by title; click a row to jump straight to that tab (switching panels if needed). Each row shows a method badge and a dirty-star, same as the tab strip itself. `Esc` or clicking outside closes it. On compact/phone widths, the [[Panels|tab switcher bottom-sheet]] already lists every tab, so this button isn't shown there.
+A list-icon button in the tab strip (tooltip **OPEN TABS**) opens a searchable dropdown of **every open tab across every panel**, grouped under a panel-name header with a count. Search by title, HTTP method or URL. Click a row to open that tab, or press **Enter** to open the first match. Getman switches panels if needed. If nothing matches, the field stays focused so you can edit the query. You can resize the window and keep your search while the tab strip remains visible. Each row shows a method badge and a dirty-star, same as the tab strip itself. `Esc` or clicking outside closes it. On compact/phone widths, the [[Panels|tab switcher bottom-sheet]] lists the active panel’s tabs and lets you switch panels.
 
 ## Themes
 
-Three themes ship in the box (Brutalist, Editorial, Arcane Quest), each with light/dark and a compact density mode. Switch them in [[Settings]] or the [[Command Palette]]. See [[Themes and Appearance]].
+Getman includes 19 themes, each with light, dark and compact modes. Switch them in [[Settings]] or the [[Command Palette]]. See [[Themes and Appearance]].
 
 ## Tab groups, Quick switcher and Zen mode
 
