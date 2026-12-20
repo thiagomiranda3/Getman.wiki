@@ -27,17 +27,26 @@ Clicking **Compare response** opens a picker with up to three sections of target
 - **RECENT (this request)** — recent [[History|history]] entries whose **HTTP
   method and URL match** the current request.
 
-A section with no targets shows *None*. Pick a target to open the diff.
+A section with no targets shows *None*. Click a target, or move to it with
+**Tab** and press **Enter** to open the diff.
+
+Previous responses use the same numbering as **HISTORY**. For example,
+**HISTORY: #2** is the second most recent response. The response you're
+viewing is omitted. Two sends with identical results are still
+separate choices, so you can confirm that nothing changed. If you open an
+older response, you can compare it with **Latest**.
 
 ## Reading the diff
 
 The diff view shows:
 
-- **A summary header** — both source labels, the two status codes shown as
-  `left → right` badges, and a header-delta line (*Headers match*, or
+- **A summary header** — each response has its own status badge next to
+  its label. The current response comes first, followed by the selected
+  target. A line below summarizes the headers (*Headers match* or
   *N header(s) changed*). When headers differ, each changed/added/removed header
-  is listed (`+` added on the target, `-` removed from the current response,
-  `~` changed).
+  is listed with `+` for additions, `-` for removals or `~` for changes.
+  For example, `~ ETag: v2 → v1` shows the current value followed by the
+  selected target’s value. Scroll past long header lists to reach the body.
 - **A unified body diff** — the two **pretty-printed** bodies, line by line.
   Added lines and removed lines are tinted in the theme's diff colours (green /
   red by convention), each with a `+` / `-` gutter glyph; unchanged lines are
