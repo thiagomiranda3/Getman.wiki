@@ -37,10 +37,15 @@ The General tab also has an **UPDATES** row showing the current version with a
 
 ## Appearance
 
+**PREVIEW** shows a sample request and JSON response. Change the theme,
+dark mode or compact mode to see the badges, colors, code font and spacing
+update immediately. Getman builds the example locally without sending a
+request or using your history.
+
 | Setting | Type | Default | What it does |
 |---------|------|---------|--------------|
 | **DARK MODE** | toggle | off | Light ↔ dark variant of the active theme. |
-| **THEME** | dropdown | CLASSIC | Choose one of 18 themes. See the gallery in [[Themes and Appearance]]. |
+| **THEME** | dropdown | CLASSIC | Choose one of 19 themes. See the gallery in [[Themes and Appearance]]. |
 | **COMPACT MODE** | toggle | off | Denser spacing, smaller fonts/icons. |
 
 ## Network

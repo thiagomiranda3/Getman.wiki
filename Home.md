@@ -31,7 +31,7 @@ This wiki documents **every feature** and how to use it. Use the sidebar (→) o
 | **[[Developer Toolbox]]** | Local conversions, JWT decoding, UUIDs, timestamps, hashes and HMAC |
 | **[[Command Palette]]** | `Cmd/Ctrl+K` fuzzy jump to requests, environments, themes |
 | **[[Keyboard Shortcuts]]** | Fully keyboard-driven workflow |
-| **[[Themes and Appearance]]** | 18 themes with light, dark and compact modes, plus a visual gallery |
+| **[[Themes and Appearance]]** | 19 themes with light, dark and compact modes, plus a visual gallery |
 | **[[Settings]]** | Timeouts, redirects, SSL verify, proxy, mTLS client certs, and more |
 | **[[Import Export and Git Workspace]]** | Postman v2.1 import/export + git-friendly workspace mirror |
 | **[[Data Privacy and Storage]]** | What's stored, where, and the privacy model |
