@@ -31,20 +31,21 @@ theme, dark mode and compact mode.
 | **OCEAN** | Rounded controls over shafts of underwater light, ripples and rising bubbles. |
 | **LOFI** | Rain on the window, coffee and a sleeping cat that occasionally stretches. Local time sets the daylight, sunset or lamplight, independently of the interface mode. |
 | **CIRCUIT BOARD** | Copper traces connect chips and solder pads. Pulses travel along the traces and a glow follows the pointer. |
-| **AXIOM 3D** | A floating gyroscope, an illuminated crystal and menus that unfold in perspective. |
+| **AXIOM 3D** | A suspended icosahedron, faceted panels and menus that unfold in perspective. |
 
 ## Axiom 3D
 
 Select **AXIOM 3D** in **SETTINGS → APPEARANCE → THEME**. Move the
-pointer across the workspace to tilt the gyroscope. The three rings,
-the dial and the floor move at different depths. Open the panel selector,
+pointer across the workspace to rotate the 20 triangular plates around
+a glowing core. The floating platform, mountains and beveled panels shift
+at different depths. Open the panel selector,
 the list of open tabs or the HTTP method menu to see the perspective
 transition.
 
-The instrument appears in **PREVIEW** and in an empty HTTP response pane
+The icosahedron appears in **PREVIEW** and in an empty HTTP response pane
 with enough space. Sending a request replaces it with a small activity
 indicator, then the response. The system's reduced motion preference
-keeps the instrument still and skips the theme's folding animations.
+keeps the model and panels still and skips the theme's folding animations.
 
 | Light mode | Dark mode |
 | --- | --- |
