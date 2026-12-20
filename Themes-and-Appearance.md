@@ -14,7 +14,7 @@ every theme. New installations start with **CLASSIC**.
 | **EDITORIAL** | Quieter, long-form reading aesthetic |
 | **ARCANE QUEST** | Tongue-in-cheek fantasy RPG skin |
 | **DRACULA** | The popular dark palette — clean, flat, purple-and-pink accents |
-| **LIQUID GLASS** | Apple-inspired theme — translucent frosted-glass panels with real backdrop blur, generous rounded corners, hairline highlight edges, and Apple system-blue accent. Ships a light **Clear** variant and a dark **Smoked** variant. |
+| **LIQUID GLASS** | Floating navigation with curved reflections, a blue **SEND** button and solid editors. Available in both light and dark modes. |
 | **AURIS** | Augmentation-era sci-fi **HUD** — warm amber on a near-black void, chamfered/angled panels, glowing targeting brackets, drifting scanlines, and technical monospace readouts. AURIS goes furthest: built on the open-source [`auris`](https://pub.dev/packages/auris) UI kit, it swaps in a whole different **widget set** (HUD panels, status badges, chamfered switches, and a live terminal-style log). Light + dark. |
 | **MATRIX** | Neon green on black in dark mode, deep green on pale mint in light mode. Columns of symbols fall behind the workspace. The code editors have a solid background for readability. |
 | **OUTRUN** | A striped sun, neon mountains and a scrolling grid. The horizon follows the pointer and an equalizer moves while you wait. |
@@ -27,6 +27,23 @@ every theme. New installations start with **CLASSIC**.
 | **OCEAN** | Rounded controls over shafts of underwater light, ripples and rising bubbles. |
 | **LOFI** | Rain on the window, coffee and a sleeping cat that occasionally stretches. Local time sets the daylight, sunset or lamplight, independently of the interface mode. |
 | **CIRCUIT BOARD** | Copper traces connect chips and solder pads. Pulses travel along the traces and a glow follows the pointer. |
+
+## Liquid Glass
+
+Choose **LIQUID GLASS** under **SETTINGS → APPEARANCE → THEME**. The sidebar,
+open tabs and URL bar float over the workspace. Move the pointer across
+a toolbar or press a control to see the edge lighting respond. Dialogs blur
+what is behind them. Request and response data stay on solid backgrounds.
+
+Getman renders this Apple-inspired effect in Flutter. The curved edges
+refract the workspace wallpaper. The system reduced motion preference
+turns off interactive highlights. High contrast makes the glass solid.
+
+These screenshots show the same sample request with **DARK MODE** off and on.
+
+| Light mode | Dark mode |
+| --- | --- |
+| ![Liquid Glass light mode](https://raw.githubusercontent.com/wiki/thiagomiranda3/Getman/images/liquid-glass-light.png) | ![Liquid Glass dark mode](https://raw.githubusercontent.com/wiki/thiagomiranda3/Getman/images/liquid-glass-dark.png) |
 
 ## Theme gallery
 
@@ -47,7 +64,7 @@ indicators. Other themes include the following components.
 
 - **BRUTALIST** — hard "ink-stamp" method/status badges and slab panels with a stuck-on header label, a chunky switch that snaps across its track, printed key/value rows, and a fanfold line-printer realtime log.
 - **ARCANE QUEST** — runic-framed parchment panels, a faceted **gem** status badge, a grimoire-style log, an enchanted-lever toggle, "runestone" metric chips, and a summoning-ring loading spinner.
-- **LIQUID GLASS** — frosted glass tiles, translucent lozenge badges, a switch with a glossy liquid thumb, and a blurred terminal-style log (building on the theme's real backdrop blur).
+- **LIQUID GLASS** uses rounded segmented controls, Cupertino switches and a small activity indicator. Colored dots identify methods and status codes.
 - **EDITORIAL** — a print-magazine treatment: hairline "article" panels with serif headings, quiet small-caps tags, footnote-style metrics, reference-list rows, and a restrained dispatch-style log (all static, by design).
 - **DRACULA** — a neon **dev-console**: panels with a `// comment` header and a soft purple glow, neon capsule badges, a REPL-style log (`→ ← ✓ ✗`), and a blinking-cursor "awaiting response" line.
 - **AURIS** — the sci-fi HUD widget set built on the external `auris` kit (see the table above).
