@@ -92,7 +92,9 @@ are excluded. The list comes from [[History]] and clears with it.
 
 ## Enable/disable a row (params & headers)
 
-Every row (except the trailing auto-add blank one) has a leading **checkbox**. Uncheck it to disable the row without deleting it:
+The last row keeps its drag handle, checkbox, duplicate button and trash icon visible but disabled while empty. Enter a key to activate the controls. If you type a value first, the trash icon becomes available so you can discard the draft.
+
+Uncheck a row's **checkbox** to disable it without deleting it.
 
 - **Disabled rows are greyed out** and excluded from the URL / outgoing headers — and from every code-gen target — at send time.
 - **PARAMS:** a disabled row is "parked" outside the query string but keeps its display position — re-checking the box puts it right back where it was, live in the URL again. A parked row is read-only until you re-enable it.
@@ -101,7 +103,7 @@ Every row (except the trailing auto-add blank one) has a leading **checkbox**. U
 
 ## Drag-to-reorder & duplicate (params & headers)
 
-Every row also gets a **drag handle** (left edge) and a **duplicate button** (next to delete) — disabled/parked rows don't get either, since dragging or copying a parked row has nowhere consistent to go:
+Each row has a **drag handle** on the left and a **duplicate button** next to the trash icon. Both stay visible but inactive on unchecked rows. You can still re-enable or delete those rows.
 
 - **Drag** a row by its handle to reorder it among the other enabled rows.
 - **Duplicate** inserts a copy directly below the source row. On PARAMS the copy is an exact duplicate (query strings allow repeated keys); on HEADERS — where keys must be unique in the map — the copy's key gets a `-copy` suffix, incremented (`-copy-copy`, …) until it's unique.
