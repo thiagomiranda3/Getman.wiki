@@ -13,12 +13,13 @@ You can also see the cookies a single response set in the [[Responses|COOKIES ta
 
 ## The cookie manager
 
-Open **[[Settings]] → COOKIES → MANAGE** to inspect and prune the jar.
+Open **[[Settings]] → NETWORK → COOKIES → MANAGE** to inspect and prune the jar.
 
 - Cookies are **grouped by domain** (alphabetical), then by name/path. Expired cookies are pruned automatically — the list only ever shows cookies that can still be sent.
-- Each cookie shows `name = value` and its flags: `path=…`, `Secure`, `HttpOnly`, and `session` (no expiry).
-- **Delete one:** click the trash icon on a cookie ("Delete cookie?" confirm).
-- **Clear all:** the **CLEAR ALL** button wipes the whole jar ("Clear cookies?" confirm).
+- Each row shows the name, path and flags such as `Secure`, `HttpOnly` and `session`. The manager hides values by default. Click **Reveal value** to inspect and select a value or **Hide value** to conceal it again. Opening another value, filtering or closing the manager hides the previous value.
+- **FILTER...** matches part of a name, domain or path, ignoring case. Cookie values are excluded. Press **Esc** in the field or click its **×** to clear the filter.
+- To delete a cookie, click its trash icon. The **Delete cookie?** dialog includes the domain and path so you can distinguish cookies with the same name.
+- **CLEAR ALL** asks for confirmation before removing the entire jar. It is disabled when the jar is empty or a filter is active.
 
 There's also a **CLEAR** button directly in the Settings COOKIES row to empty the jar without opening the manager.
 
