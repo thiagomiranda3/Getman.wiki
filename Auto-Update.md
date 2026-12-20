@@ -11,7 +11,7 @@ When **CHECK FOR UPDATES ON STARTUP** is on (the default), Getman checks
 it launches. If a newer version is available, the **UPDATE AVAILABLE** dialog
 appears. If you're already up to date, the check is silent.
 
-Starting with 1.13.1, if the GitHub API is unavailable or rate limited,
+In standard builds since 1.13.1, if the GitHub API is unavailable or rate limited,
 Getman checks the public release page automatically. If both checks fail,
 Getman tries again once after five minutes while the app is open. You can
 check manually during that time without waiting for the retry.
@@ -22,8 +22,7 @@ launch); you can still check by hand anytime with the button below.
 ## The update prompt
 
 When a newer version is found, the dialog shows the new version number, the
-release notes, and a reminder about the unsigned-app step (below). It offers
-three choices:
+release notes, and instructions for your build. The usual choices are
 
 - **UPDATE NOW** — start installing the update. What happens next depends on
   your platform (see [Installing the update](#installing-the-update)).
@@ -83,7 +82,31 @@ browser's download progress. If the browser cannot be opened, or Getman can
 only open the release page because no installer asset was found, it stays
 open. **LATER** and **SKIP THIS VERSION** do not close the app.
 
-### Windows / Linux
+### Windows / Linux with signed updates
+
+If the dialog mentions a signed update, choose **UPDATE NOW** and then
+**DOWNLOAD AND CLOSE**. Getman verifies the download in private storage,
+saves your work, checks that the release is still available and opens the
+Windows installer or replaces and restarts the running Linux AppImage.
+Keep the AppImage in a folder you can write to. The progress ring fills
+as the download proceeds. A required update hides **SKIP THIS VERSION**.
+
+If verification or saving fails, Getman stays open. Retry from **SETTINGS →
+GENERAL → CHECK FOR UPDATES**. Signed builds only accept the configured
+publisher's releases. They do not switch to the unsigned download page.
+
+### Offline portable edition
+
+Open **GetmanLauncher** in the portable folder. The launcher manages
+updates, so the in-app update controls are hidden. Keep the entire folder
+together. Your portable profile is separate from the installed app.
+
+After an offline update is staged, launch as usual. Unlock your vault
+within 45 seconds so Getman can finish opening the editor. If the new
+version fails during startup, the launcher can reopen the previous version
+and its saved profile. External workspace files have their own history.
+
+### Standard Windows / Linux
 
 **UPDATE NOW** first opens a confirmation box titled **CLOSE AND UPDATE?**,
 explaining that Getman will download the update to your **Downloads** folder
@@ -106,13 +129,12 @@ From there, follow the installer's prompts: on **Windows** it updates your
 existing install and can relaunch Getman; on **Linux** the AppImage is a
 portable app, so run it in place of your old one.
 
-The download lands in your **Downloads** folder on every platform.
+The standard Windows and Linux builds use your **Downloads** folder.
 
 ## Unsigned-app warning (important)
 
-Getman is **not code-signed**, so the first time you open an updated build your
-OS will warn you. This is expected — the update still works, you just have to
-allow it:
+Publisher verification is separate from operating system code signing. An
+unsigned build may trigger a warning. Only open software from a source you trust.
 
 - **macOS (Gatekeeper)** — if you see *"Getman can't be opened because Apple
   cannot check it for malicious software,"* **right-click (or Control-click) the
