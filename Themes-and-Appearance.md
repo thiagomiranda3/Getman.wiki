@@ -5,6 +5,10 @@ Choose one of 18 themes in **SETTINGS → APPEARANCE → THEME** or use the
 and persists across restarts. **DARK MODE** and **COMPACT MODE** work with
 every theme. New installations start with **CLASSIC**.
 
+Use **PREVIEW** in **APPEARANCE** to compare the request and response
+styles as you change settings. The sample JSON reflects your current
+theme, dark mode and compact mode.
+
 ## Themes
 
 | Theme (picker label) | Vibe |
