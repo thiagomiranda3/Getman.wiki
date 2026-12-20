@@ -1,8 +1,9 @@
 # Themes and Appearance
 
-Getman ships eight full visual themes, each with light/dark and a density toggle.
-Change them in **[[Settings]]** or via the **[[Command Palette]]** (`Cmd/Ctrl+K`).
-Theme changes apply instantly (no restart).
+Choose one of 18 themes in **SETTINGS → APPEARANCE → THEME** or use the
+**[[Command Palette]]** (`Cmd/Ctrl+K`). The change takes effect immediately
+and persists across restarts. **DARK MODE** and **COMPACT MODE** work with
+every theme. New installations start with **CLASSIC**.
 
 ## Themes
 
@@ -16,12 +17,33 @@ Theme changes apply instantly (no restart).
 | **LIQUID GLASS** | Apple-inspired theme — translucent frosted-glass panels with real backdrop blur, generous rounded corners, hairline highlight edges, and Apple system-blue accent. Ships a light **Clear** variant and a dark **Smoked** variant. |
 | **AURIS** | Augmentation-era sci-fi **HUD** — warm amber on a near-black void, chamfered/angled panels, glowing targeting brackets, drifting scanlines, and technical monospace readouts. AURIS goes furthest: built on the open-source [`auris`](https://pub.dev/packages/auris) UI kit, it swaps in a whole different **widget set** (HUD panels, status badges, chamfered switches, and a live terminal-style log). Light + dark. |
 | **MATRIX** | Neon green on black in dark mode, deep green on pale mint in light mode. Columns of symbols fall behind the workspace. The code editors have a solid background for readability. |
+| **OUTRUN** | A striped sun, neon mountains and a scrolling grid. The horizon follows the pointer and an equalizer moves while you wait. |
+| **SAKURA** | Ink branches on textured paper. Falling petals drift around the pointer and blossoms turn while a request is pending. |
+| **PIXEL QUEST** | A pixel landscape cycles through day and night. Clouds drift past walking characters. The buttons use original pixel lettering. |
+| **INTERSTELLAR** | A bright disk rotates around a black hole. Moving the pointer closer bends the surrounding star field. |
+| **PIP-BOY** | A radar sweep and scanlines in green phosphor or amber. A battery fills while a request is pending. |
+| **WINDOWS 95** | Raised controls, blue selection bars and a still teal desktop. An hourglass turns while you wait. |
+| **VHS** | Analog grain, tracking bands, color separation and a running tape counter. Two reels spin while sending. |
+| **OCEAN** | Rounded controls over shafts of underwater light, ripples and rising bubbles. |
+| **LOFI** | Rain on the window, coffee and a sleeping cat that occasionally stretches. Local time sets the daylight, sunset or lamplight, independently of the interface mode. |
+| **CIRCUIT BOARD** | Copper traces connect chips and solder pads. Pulses travel along the traces and a glow follows the pointer. |
 
-All eight share the same engine and features — only the look changes. The chosen theme is remembered across restarts. (Existing installs keep whatever theme you last selected; only fresh installs default to **CLASSIC**.)
+## Theme gallery
+
+These samples show the backgrounds, method badges and buttons of the ten
+new themes. The workspace tints the backgrounds behind panels and keeps
+code editors opaque. The system reduced motion preference freezes the
+illustrations and waiting indicators.
+
+| Dark mode | Light mode |
+| --- | --- |
+| ![Ten dark theme samples](https://raw.githubusercontent.com/wiki/thiagomiranda3/Getman/images/themes-dark.png) | ![Ten light theme samples](https://raw.githubusercontent.com/wiki/thiagomiranda3/Getman/images/themes-light.png) |
 
 ## Original components per theme
 
-Themes don't just recolour the same widgets — **every theme except Classic renders its own bespoke component set** (panels, method/status badges, switches, the realtime log, the response metadata chips, the loading state…), so each can feel like a different product rather than a re-skin:
+Themes customize different parts of the workspace. The ten themes in the
+gallery have their own action styles, method and status badges and waiting
+indicators. Other themes include the following components.
 
 - **BRUTALIST** — hard "ink-stamp" method/status badges and slab panels with a stuck-on header label, a chunky switch that snaps across its track, printed key/value rows, and a fanfold line-printer realtime log.
 - **ARCANE QUEST** — runic-framed parchment panels, a faceted **gem** status badge, a grimoire-style log, an enchanted-lever toggle, "runestone" metric chips, and a summoning-ring loading spinner.
@@ -36,15 +58,13 @@ It's the same app underneath; only the rendering changes.
 
 ## Motion across the app
 
-The loud themes (Brutalist, Arcane Quest, Liquid Glass, AURIS, Matrix) bring the workspace to life with ambient backgrounds, while the calm themes (Classic, Editorial, Dracula) stay deliberately still — the contrast is intentional.
+Animated backgrounds respond to the pointer and dim after inactivity.
+For a still background, choose **CLASSIC**, **EDITORIAL**, **DRACULA** or
+**WINDOWS 95**. The latter still shows its hourglass while waiting.
 
-- **Collections drag-and-drop juice** — dragging a [[Collections|collection]] node shows a themed "carried" chip under the cursor, the folder you're about to drop into lights up and snaps as it accepts, and expanding/collapsing a folder gives a small themed flourish. All themes get this.
-- **Living, interactive backgrounds** — the animated wallpapers on loud themes respond to you. Your **cursor exerts a gentle force** on the field (ARCANE QUEST motes scatter away, the LIQUID GLASS sheen and blobs lean toward it, BRUTALIST dots shift, AURIS nodes track, MATRIX columns shift slightly). The field also follows your **session rhythm**: it calms and dims when you've been idle, and intensifies during a burst of sends. (Pointer effects are desktop/web only.)
-- **Theme-switch transition** — changing themes plays a brief sweep transition.
-
-The SEND button shows a circular progress indicator while a request is in flight. All themes use the same subtle press effect on interactive elements.
-
-> **Note:** Calm themes (Classic/Editorial/Dracula) have static backgrounds — no animated wallpaper, no drag-drop flourishes, no session rhythm — by design. The contrast is what makes the loud themes stand out.
+- **Collections** use themed drag feedback, drop highlights and folder animations in motion-enabled themes.
+- **Theme changes** play a short sweep.
+- The **SEND** button shows a circular progress indicator in flight. The response panel shows the theme's waiting indicator.
 
 ## Matrix
 
